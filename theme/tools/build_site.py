@@ -31,9 +31,9 @@ R2=[("Identity systems, product launches and motion-first websites for founders 
 ('Framer ↗','Instagram ↗'),('Contra ↗','LinkedIn ↗'),('X ↗','Behance ↗'),('Built in Framer','Bahrain — serving the GCC')]
 CSS=('<style id="brandweave-overrides">#__framer-badge-container,.__framer-badge{display:none!important;visibility:hidden!important}'
  '.framer-1mit8ub{display:none!important}.framer-1r2bgon{padding-top:18px}@media (max-width:809px){.framer-1r2bgon{padding-top:0}.framer-f2i5kc{margin-bottom:32px}.framer-1xsrjv1{width:100%!important;max-width:100%!important;left:auto!important;right:auto!important;transform:none!important}.framer-1ll5gsh{flex-wrap:wrap!important;column-gap:16px!important;row-gap:8px!important}}'
- '.framer-184scwh p.framer-styles-preset-1t29u6p,.framer-1x1enno p.framer-styles-preset-1t29u6p{--framer-font-size:240px!important}'
- '@media (max-width:1199px) and (min-width:810px){.framer-184scwh p.framer-styles-preset-1t29u6p,.framer-1x1enno p.framer-styles-preset-1t29u6p{--framer-font-size:150px!important}}'
- '@media (max-width:809px){.framer-184scwh p.framer-styles-preset-1t29u6p,.framer-1x1enno p.framer-styles-preset-1t29u6p{--framer-font-size:62px!important}}</style>')
+ '.framer-184scwh p.framer-styles-preset-1t29u6p,.framer-1x1enno p.framer-styles-preset-1t29u6p{--framer-font-size:200px!important}.framer-v2h3vb .framer-styles-preset-uia1cm,.framer-v2h3vb .framer-styles-preset-uia1cm *{--framer-text-transform:none!important;text-transform:none!important}'
+ '@media (max-width:1199px) and (min-width:810px){.framer-184scwh p.framer-styles-preset-1t29u6p,.framer-1x1enno p.framer-styles-preset-1t29u6p{--framer-font-size:124px!important}}'
+ '@media (max-width:809px){.framer-184scwh p.framer-styles-preset-1t29u6p,.framer-1x1enno p.framer-styles-preset-1t29u6p{--framer-font-size:54px!important}.framer-10eqm40{flex-wrap:wrap!important;column-gap:16px!important;row-gap:6px!important;justify-content:flex-start!important}}</style>')
 def f2(p,s):
     for a,b in R2: s=s.replace(a,b)
     s=s.replace('children:`'+LABEL+'`','children:``').replace('children:`Brands that refuse to blend in`','children:`Weaving Ideas Into Digital Excellence`')
