@@ -92,9 +92,12 @@ def build(svc,others):
         if c.get('class') and 'ssr-variant' in c.get('class'): continue  # spacers/footer gaps
         if c.get('data-framer-name','').startswith('Lenis'): c.decompose(); continue
         c.decompose()
+    num=keep_detail.find(attrs={'data-framer-name':'Number'})
+    if num: num.decompose()
     # breadcrumb + pricing after detail
     crumb=BeautifulSoup(f'<nav class="bw-crumb" aria-label="Breadcrumb"><a href="/services">Services</a><span>/</span><span aria-current="page">{e(svc["name"])}</span></nav>','html.parser')
-    keep_detail.insert_before(crumb)
+    keep_detail.insert(0,crumb)
+    keep_detail['class']=keep_detail.get('class',[])+['bw-dtop']+(['bw-dark'] if svc['detail'] in ('Branding - Detail','Social Media - Detail') else [])
     keep_detail.insert_after(BeautifulSoup(pricing(svc),'html.parser'))
     more=''.join(f'<a href="/services/{o["slug"]}"><span class="bw-mn">{o["num"]}</span><span class="bw-mt">{e(o["name"])}</span><i>{ARROW}</i></a>' for o in others)
     process.insert_after(BeautifulSoup(faq(svc),'html.parser'))
