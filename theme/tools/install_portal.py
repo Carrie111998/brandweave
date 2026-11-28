@@ -9,7 +9,8 @@ for p in ['account/index.html','admin/index.html','login.html','signup.html','re
     if not os.path.exists(f): continue
     s=open(f,encoding='utf8').read()
     if 'bw-portal.css' in s: continue
-    s=s.replace('</head>',FONTS+'<link rel="stylesheet" href="/bw-portal.css?v=8"></head>',1).replace('</body>','<script src="/bw-portal.js?v=4" defer></script><script src="/bw-home.js?v=1" defer></script></body>',1)
+    s=s.replace(' and a password that resets every 24 hours','',1).replace('Each file has its own share link.','Download or share each file with its own link.',1)
+    s=s.replace('</head>',FONTS+'<link rel="stylesheet" href="/bw-portal.css?v=9"></head>',1).replace('</body>','<script src="/bw-portal.js?v=4" defer></script><script src="/bw-home.js?v=2" defer></script></body>',1)
     open(f,'w',encoding='utf8').write(s); n+=1
 print('portal themed',n)
 

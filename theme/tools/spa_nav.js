@@ -1,0 +1,12 @@
+const { chromium } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const base=process.argv[2];
+ const p=await b.newPage({viewport:{width:1440,height:900}}); const errs=[]; p.on('pageerror',e=>errs.push(e.message.slice(0,100))); const cms=[];
+ p.on('request',r=>{if(/framercms/.test(r.url()))cms.push(r.url().slice(-60))});
+ await p.goto(base+'/blogs',{waitUntil:'load'}); await p.waitForTimeout(3000);
+ await p.getByText('How Much Does a Website Cost in Bahrain? A Business Budget Guide').first().click(); await p.waitForTimeout(4500);
+ console.log('url',p.url().replace(base,'')); const t=await p.evaluate(()=>[...new Set(document.body.innerText.split('\n').map(x=>x.trim()).filter(Boolean))].join(' | ')); console.log(t.slice(0,420));
+ console.log('cms requests',cms.length,cms.slice(0,4),'errs',errs);
+ await p.goto(base+'/work',{waitUntil:'load'}); await p.waitForTimeout(2500);
+ await p.getByText('Static social content for a pigment studio').first().click(); await p.waitForTimeout(4500);
+ console.log('url',p.url().replace(base,'')); const t2=await p.evaluate(()=>[...new Set(document.body.innerText.split('\n').map(x=>x.trim()).filter(Boolean))].join(' | ')); console.log(t2.slice(0,360)); console.log('cms requests',cms.length,'errs',errs);
+ await b.close(); })();

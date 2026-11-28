@@ -152,3 +152,19 @@ body.bwx-on #subscriptions .tbl-wrap,body.bwx-on #subscriptions table{display:no
 @media (max-width:1023px){.pa-side{z-index:95!important;padding-top:calc(14px + env(safe-area-inset-top))!important;overflow-y:auto}.pa-scrim{z-index:90!important}
  body:has(.pa-side.is-open) #bwx-tabs{display:none}}
 .pa-side .bwp-em{display:block;font-size:12px;color:#f4efe899!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+.bwx-n{font-style:normal;font:600 13px "Geist Mono",monospace;background:#f4efe8;border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle;letter-spacing:0}
+.bwx-ord{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.bwx-oc{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(12,12,12,.08);border-radius:16px;padding:12px 14px;color:#0b0b0b;text-decoration:none}
+.bwx-oc .bwx-si{width:44px;height:44px;border-radius:12px}.bwx-ob{flex:1;display:flex;flex-direction:column;min-width:0}.bwx-ob b{font:600 16px "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bwx-ob small{color:rgba(11,11,11,.55)}
+.bwx-none{margin:0;color:rgba(11,11,11,.55)}.bwx-none a{color:#ff4d1d}
+.bwx-grp{margin:14px 0 2px;font:600 18px "Inter Tight",sans-serif;letter-spacing:-.03em}
+.bwx-done{opacity:.75}
+/* files: no numbers, no passwords, two per row */
+.st__num{display:none!important}
+.st-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
+@media (max-width:420px){.st-grid{gap:10px}.st__title{font-size:15px}.st__body{padding:10px 12px 12px}.st__cta{padding:7px 8px 7px 10px}}
+/* profile picture */
+.bwx-photo{display:flex;align-items:center;gap:16px;padding:14px;margin:0 0 16px;border:1px solid rgba(12,12,12,.08);border-radius:16px;background:#faf7f2}
+.bwx-av{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;overflow:hidden;background:#0b0b0b;color:#f4efe8;font:600 24px "Inter Tight",sans-serif}.bwx-av img{width:100%;height:100%;object-fit:cover}
+.bwx-photo b{display:block;font:600 16px "Inter Tight",sans-serif}.bwx-photo small{display:block;color:rgba(11,11,11,.55)}.bwx-pa{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}.bwx-pa .bwx-btn{padding:8px 12px;font-size:13px}
+.pa-me img{object-fit:cover}

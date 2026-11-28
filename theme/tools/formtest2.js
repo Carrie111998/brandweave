@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const B='http://127.0.0.1:8799'; const errs=[];
+ const p=await b.newPage({viewport:{width:1440,height:1000}}); p.on('pageerror',e=>errs.push(e.message.slice(0,150)));
+ const calls=[]; await p.route('**/rlcijvatywomigbxizop.supabase.co/**',r=>{calls.push(r.request().url().split('/auth/v1/')[1]);const u=r.request().url();
+   if(u.includes('/otp'))return r.fulfill({status:200,contentType:'application/json',body:'{}'});
+   if(u.includes('/verify'))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({access_token:'a',refresh_token:'b',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,token_type:'bearer',user:{id:'u1',email:'t@example.com',aud:'authenticated'}})});
+   if(u.includes('/user'))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({id:'u1',email:'t@example.com',aud:'authenticated'})});
+   r.fulfill({status:200,body:'{}'})});
+ await p.goto(B+'/contact#quote',{waitUntil:'load'}); await p.waitForTimeout(800);
+ for(const s of ['web-design','content-creatives']){ await p.selectOption('[data-service]',s); await p.waitForTimeout(200); console.log(s, await p.$$eval('[data-extra] .cf-l',x=>x.map(e=>e.textContent))); }
+ await p.selectOption('[data-service]','web-design'); await p.screenshot({path:'FM_web.png',fullPage:true});
+ await p.fill('#panel-quote [name=name]','Test'); await p.fill('#panel-quote [name=email]','t@example.com'); await p.selectOption('[data-countries]','Germany'); await p.selectOption('[data-package]',{index:1});
+ await p.fill('[name=x_category]','Café & restaurant'); await p.fill('[name=x_domain]','www.test.com'); await p.fill('#panel-quote [name=message]','Hello');
+ await p.click('#panel-quote .cf-submit'); await p.waitForTimeout(2500);
+ console.log('popup visible',await p.$eval('.cf-pop',e=>!e.hidden)); await p.screenshot({path:'FM_pop1.png'});
+ await p.fill('[data-otp]','123456'); await p.click('[data-verify]'); await p.waitForTimeout(1500); await p.fill('[data-pw]','password123'); await p.click('[data-setpw]'); await p.waitForTimeout(1500); await p.screenshot({path:'FM_pop3.png'});
+ console.log('calls',calls); 
+ const sub=require('fs').readdirSync('deploy3/forms/data').length; console.log('saved dirs',sub);
+ await p.goto(B+'/services',{waitUntil:'load'}); await p.waitForTimeout(3500); const y=await p.evaluate(()=>document.querySelector('[data-framer-name="Service Index"]').getBoundingClientRect().top+scrollY); await p.evaluate(y=>scrollTo(0,y-100),y); await p.waitForTimeout(800); await p.screenshot({path:'FM_idx.png'});
+ console.log('errs',errs); await b.close(); })();
