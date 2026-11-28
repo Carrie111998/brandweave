@@ -103,7 +103,7 @@ for i,p in enumerate(posts):
 print('blog article pages',len(posts))
 
 # ------------ work case studies ------------
-TITLE={'things':'Brand identity for a hardware label','lunar':'Marketing website for a sleep-tracking app','asterisk':'SEO & GEO for a strategy consultancy',
+TITLE={'things':'Brand identity for a hardware label','lunar':'Marketing website for a sleep-tracking app','asterisk':'Search visibility for a strategy consultancy',
        'kroma':'Static social content for a pigment studio','zypher':'Startup Kit for a young energy founder','grotesks':'Rebrand for an independent type foundry'}
 ORDER=['things','lunar','asterisk','kroma','zypher','grotesks']; SPAN=[7,5,5,7,7,5]
 Wk={w['slug']:w for w in C['work']}

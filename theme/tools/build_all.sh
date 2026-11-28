@@ -9,4 +9,5 @@ mkdir -p ../deploy3/media && cp media/* ../deploy3/media/
 python3 -I gen_pages.py
 cd .. && python3 -I tools/finish_site.py
 cp tools/range.php deploy3/cms/range.php
+python3 -I tools/portal_labels.py deploy3
 echo BUILD OK

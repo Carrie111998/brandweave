@@ -36,6 +36,8 @@ SENT=[
  ("Bahrain, GCC","Worldwide"),
  ("[ Studio address ], Worldwide","[ Studio address ], Bahrain"),
  ("Arabic and English ready","Multilingual ready"),
+ ("SEO & GEO and social media plans with no long contracts","Search visibility and content creative plans with no long contracts"),
+ ("SEO & GEO for a strategy consultancy","Search visibility for a strategy consultancy"),
  ("New businesses, growing companies, online stores","New businesses, growing companies, online stores"),
 ]
 # 2) service labels: exact text nodes only

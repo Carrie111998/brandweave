@@ -78,7 +78,7 @@ for p in posts:
       ('pUuQfNy5G',R(rich(p['body'])))]))
 n1=build('blog','R3dKy605z.B9MMz59C.mjs','R3dKy605z',chain(keyed,None,'blog'))
 # ---------------- WORK ----------------
-TITLE={'things':'Brand identity for a hardware label','lunar':'Marketing website for a sleep-tracking app','asterisk':'SEO & GEO for a strategy consultancy',
+TITLE={'things':'Brand identity for a hardware label','lunar':'Marketing website for a sleep-tracking app','asterisk':'Search visibility for a strategy consultancy',
        'kroma':'Static social content for a pigment studio','zypher':'Startup Kit for a young energy founder','grotesks':'Rebrand for an independent type foundry'}
 ORDER=['things','lunar','asterisk','kroma','zypher','grotesks']; SPAN=[7,5,5,7,7,5]
 W={w['slug']:w for w in C['work']}
