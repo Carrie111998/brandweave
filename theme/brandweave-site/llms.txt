@@ -1,6 +1,6 @@
 # Brandweave
 
-> Brandweave is a digital agency based in Bahrain, working with clients worldwide. Web design & development, visual identity, search visibility (SEO and AI search), content creatives and an all-in-one Startup Kit for small businesses and first-time founders. Prices are in USD.
+> Brandweave is a digital agency working with clients worldwide. Web design & development, visual identity, search visibility (SEO and AI search), content creatives and an all-in-one Startup Kit for small businesses and first-time founders. Prices are in USD.
 
 ## Services
 - Web Design & Dev: fast, modern websites with a free domain, business email and hosting for the first year. Starting from $349.
