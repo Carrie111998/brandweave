@@ -16,8 +16,11 @@
   '[data-framer-name="Phone Open"] a[href$="signup.html"],[data-framer-name="Phone Open"] a[href$="signup.html"] *,[data-framer-name="Phone Open"] a[data-bw-dash],[data-framer-name="Phone Open"] a[data-bw-dash] *{color:#ff4d1d!important;--framer-text-color:#ff4d1d!important}'+
   '.bwpl{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;vertical-align:-3px;border-radius:5px;transition:transform .25s,background .25s,color .25s;cursor:pointer}'+
   '[data-bw-open] .bwpl,.bwpl.on{transform:rotate(45deg);color:#ff4d1d}'+
-  '@media (min-width:1200px){[data-framer-name="Service Index"] [data-bw-five]{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}[data-framer-name="Service Index"] [data-bw-five]>*{width:auto!important;min-width:0!important;max-width:none!important}}'+
-  '[data-framer-name="Service Index"] .framer-42vxbf{height:auto!important;align-self:stretch!important;--border-style:solid!important;--border-color:rgba(12,12,12,.12)!important;--border-top-width:0px!important;--border-left-width:0px!important}'+'@media (max-width:1199.98px){[data-framer-name="Service Index"] .framer-42vxbf{--border-bottom-width:1px!important;--border-right-width:0px!important}[data-framer-name="Service Index"] .framer-42vxbf:nth-child(odd){--border-right-width:1px!important}[data-framer-name="Service Index"] .framer-42vxbf:nth-child(5){grid-column:1/-1;--border-right-width:0px!important;--border-bottom-width:0px!important}}'+'@media (min-width:1200px){[data-framer-name="Service Index"] .framer-42vxbf{--border-bottom-width:0px!important;--border-right-width:1px!important}[data-framer-name="Service Index"] .framer-42vxbf:last-child{--border-right-width:0px!important}}'+
+  '[data-bw-other] h3,[data-bw-other] h4,[data-bw-other] h5,[data-bw-other] h3 *,[data-bw-other] h4 *{color:#ff4d1d!important}'+
+  '[data-framer-name="Service Index"] [data-bw-five]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}'+
+  '[data-framer-name="Service Index"] [data-bw-five]>*{width:100%!important;flex:none!important;box-sizing:border-box!important;min-width:0!important;max-width:none!important;height:auto!important;align-self:stretch!important;grid-column:auto!important;--border-style:solid!important;--border-color:rgba(12,12,12,.12)!important;--border-top-width:0px!important;--border-left-width:0px!important;--border-right-width:0px!important;--border-bottom-width:1px!important}'+
+  '[data-framer-name="Service Index"] [data-bw-five]>:nth-child(odd){--border-right-width:1px!important}[data-framer-name="Service Index"] [data-bw-five]>:nth-child(n+5){--border-bottom-width:0px!important}'+
+  '@media (min-width:1200px){[data-framer-name="Service Index"] [data-bw-five]{grid-template-columns:repeat(3,minmax(0,1fr))!important}[data-framer-name="Service Index"] [data-bw-five]>*{--border-right-width:1px!important;--border-bottom-width:0px!important}[data-framer-name="Service Index"] [data-bw-five]>:nth-child(3n){--border-right-width:0px!important}[data-framer-name="Service Index"] [data-bw-five]>:nth-child(-n+3){--border-bottom-width:1px!important}}'+
   '.bwdd{position:fixed;z-index:2147483000;width:380px;padding:8px;background:#151515;border:1px solid #f4efe814;border-radius:14px;box-shadow:0 24px 50px -20px #000a;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .22s,transform .22s;font-family:"Inter Tight",sans-serif}'+
   '.bwdd.on{opacity:1;transform:none;pointer-events:auto}.bwdd a{display:flex;align-items:center;gap:14px;padding:12px;border-radius:9px;color:#f4efe8;text-decoration:none}.bwdd a:hover{background:#f4efe80f}'+
   '.bwdd .n{font:400 12px "Geist Mono",monospace;color:#f4efe873}.bwdd .t{flex:1;font-size:17px;font-weight:600;letter-spacing:-.03em}.bwdd .p{font:400 11px "Geist Mono",monospace;text-transform:uppercase;color:#f4efe88c}'+
@@ -73,7 +76,14 @@
         var tw=document.createTreeWalker(cc,NodeFilter.SHOW_TEXT),n;while((n=tw.nextNode())){var v=n.nodeValue.trim();if(v==='(04)')n.nodeValue='(05)';else if(v==='Content Creatives')n.nodeValue=KIT.name;else if(/^Starting from/i.test(v))n.nodeValue=KIT.price}
         if(cc.tagName==='A')cc.setAttribute('href','#startup-launch-kit');else cc.querySelectorAll('a').forEach(function(a){a.setAttribute('href','#startup-launch-kit')});
         cc.addEventListener('click',function(e){var t=document.getElementById('startup-launch-kit');if(t){e.preventDefault();e.stopPropagation();t.scrollIntoView({behavior:'smooth'})}},true);
-        card.parentElement.appendChild(cc);card.parentElement.setAttribute('data-bw-five','')}
+        card.parentElement.appendChild(cc);card.parentElement.setAttribute('data-bw-five','');
+        var o=cc.cloneNode(true);o.setAttribute('data-bw-kit','other');o.removeAttribute('data-bw-kit');o.setAttribute('data-bw-other','');
+        var tw2=document.createTreeWalker(o,NodeFilter.SHOW_TEXT),m2;while((m2=tw2.nextNode())){var v2=m2.nodeValue.trim();if(v2==='(05)')m2.nodeValue='(06)';else if(v2===KIT.name)m2.nodeValue='Your service not listed here?';else if(/^Starting from/i.test(v2))m2.nodeValue='Contact us →'}
+        if(o.tagName==='A')o.setAttribute('href','/contact');o.querySelectorAll('a').forEach(function(a){a.setAttribute('href','/contact')});
+        o.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();location.href='/contact'},true);
+        card.parentElement.appendChild(o)}
+    // price on its own line
+    if(idx)[].forEach.call(idx.querySelectorAll('p,span'),function(el){if(el.childElementCount||el.__bwbr)return;var m=/^\s*(Starting from)\s+(\$[\d,]+(?:\/mo)?)\s*$/i.exec(el.textContent);if(!m)return;el.__bwbr=1;el.textContent='';el.appendChild(document.createTextNode(m[1]));el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(m[2]))});
     }
   }
   function kitHome(){
