@@ -1,7 +1,7 @@
 /* File tiles (Framer "Component 01" layout), shared by the dashboard and the shared-download page.
    window.bwTile(file, index, {download, share}) returns the card HTML. */
 (function () {
-  var ACCENTS = ["#C9C2FF", "#BFD4FF", "#DFFF8F", "#FFC8A9"];
+  var ACCENTS = ["#FFE3D6", "#EFE8DE", "#FBD2BF", "#E7E0D5"];
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var ARROW = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 

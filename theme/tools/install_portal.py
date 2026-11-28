@@ -9,6 +9,18 @@ for p in ['account/index.html','admin/index.html','login.html','signup.html','re
     if not os.path.exists(f): continue
     s=open(f,encoding='utf8').read()
     if 'bw-portal.css' in s: continue
-    s=s.replace('</head>',FONTS+'<link rel="stylesheet" href="/bw-portal.css?v=1"></head>',1).replace('</body>','<script src="/bw-portal.js?v=1" defer></script></body>',1)
+    s=s.replace('</head>',FONTS+'<link rel="stylesheet" href="/bw-portal.css?v=3"></head>',1).replace('</body>','<script src="/bw-portal.js?v=2" defer></script></body>',1)
     open(f,'w',encoding='utf8').write(s); n+=1
 print('portal themed',n)
+
+# file tiles: brand light shades instead of pastel blue/lavender/lime
+ft=f'{root}/js/file-tiles.js'
+if os.path.exists(ft):
+    t=open(ft,encoding='utf8').read()
+    t=t.replace('var ACCENTS = ["#C9C2FF", "#BFD4FF", "#DFFF8F", "#FFC8A9"];','var ACCENTS = ["#FFE3D6", "#EFE8DE", "#FBD2BF", "#E7E0D5"];')
+    open(ft,'w',encoding='utf8').write(t)
+for pg in ['account/index.html','download.html','admin/index.html']:
+    f=f'{root}/{pg}'
+    if os.path.exists(f):
+        t=open(f,encoding='utf8').read().replace('file-tiles.js?v=2','file-tiles.js?v=3'); open(f,'w',encoding='utf8').write(t)
+print('file tile colours updated')
