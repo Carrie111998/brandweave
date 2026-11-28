@@ -74,6 +74,9 @@ RewriteRule ^resources(/.*)?$ https://brandweave.digital/ [L,R=301]
 
 # Framer pages are served without a trailing slash (links inside the pages are relative to that)
 RewriteRule ^(work|services|blogs|contact|legal|studio)(/[A-Za-z0-9-]+)?/$ https://brandweave.digital/$1$2 [L,R=301]
+RewriteRule ^blogs/?$ cms-api/blogs.php [L]
+RewriteRule ^blogs/([a-z0-9-]+)$ cms-api/blog.php?slug=$1 [L,QSA]
+RewriteRule ^sitemap\.xml$ cms-api/sitemap.php [L]
 RewriteRule ^(work|services|blogs|contact|legal|studio)(/[A-Za-z0-9-]+)?$ $1$2/index.html [L]
 </IfModule>
 

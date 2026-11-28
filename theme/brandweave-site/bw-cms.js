@@ -28,6 +28,7 @@
    '.bwfq{border-top:1px solid rgba(12,12,12,.12);font-family:"Inter Tight",sans-serif;width:100%}.bwfq details{border-bottom:1px solid rgba(12,12,12,.12)}.bwfq summary{list-style:none;display:flex;align-items:center;gap:30px;padding:22px 0;cursor:pointer}.bwfq summary::-webkit-details-marker{display:none}'+
    '.bwfq .n{flex:none;width:16px;font:400 13px "Geist Mono",monospace;color:#6b6a66}.bwfq .q{flex:1;font-size:clamp(20px,2.1vw,29px);font-weight:600;letter-spacing:-.045em;line-height:1.15;color:#0b0b0b}.bwfq .i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1px solid rgba(12,12,12,.12)}.bwfq .i svg{transition:transform .25s}'+
    '.bwfq details[open] .i{background:#ff4d1d;border-color:#ff4d1d}.bwfq details[open] .i svg{transform:rotate(45deg)}.bwfq .a{padding:0 64px 26px 46px;margin:0;font-size:17px;line-height:1.55;color:#6b6a66}@media (max-width:809px){.bwfq summary{gap:16px}.bwfq .a{padding:0 0 22px 32px}}'+
+   '[data-framer-name="Body"] a{color:#ff4d1d;text-decoration:underline;text-underline-offset:3px}[data-framer-name="Body"] strong{font-weight:600;color:inherit}'+
    '.bw-price .bw-act{font-size:20px;color:#6b6a66;text-decoration:line-through;padding-bottom:7px;font-weight:500}.bw-pop .bw-price .bw-act{color:#f4efe880}';
   document.head.appendChild(css);
   // ---------- images: swap defaults for CMS images wherever they appear ----------
@@ -43,6 +44,8 @@
   document.querySelectorAll('.bwdd a[href^="/services/"],.bwsub a[href^="/services/"]').forEach(function(a){var s=svc(a.getAttribute('href').split('/').pop());if(!s)return;var f=fromPrice(s);if(!f)return;var p=a.querySelector('.p')||a.querySelector('span:last-child');if(p)p.textContent='Starts @ '+f.replace(/\/(mo|yr)$/,'');var t=a.querySelector('.t')||a.querySelector('span:first-child');if(t&&s.name)t.textContent=s.name})}
   // ---------- service detail sections (/services and each service page) ----------
   function detail(){Object.keys(SEC).forEach(function(slug){var s=svc(slug);if(!s)return;document.querySelectorAll('section[data-framer-name="'+SEC[slug]+'"]').forEach(function(sec){
+    if(s.lead){var h6=sec.querySelector('h6');if(h6&&h6.textContent!==s.lead){var sp=h6.querySelector('span')||h6;sp.textContent=s.lead}}
+    if(s.body){var ds=sec.querySelector('[data-framer-name="Description"] p');if(ds&&ds.textContent!==s.body)ds.textContent=s.body}
     var inc=s.included||[];var rows=[];for(var k=1;k<=20;k++){var r=sec.querySelector('[data-framer-name="Row '+k+'"]');if(r)rows.push(r)}
     if(!rows.length||sec.__bwinc===JSON.stringify(inc))return;sec.__bwinc=JSON.stringify(inc);
     while(rows.length<inc.length){var c=rows[rows.length-1].cloneNode(true);c.removeAttribute('data-framer-name');c.setAttribute('data-bw-row','');c.style.display='';rows[rows.length-1].parentNode.insertBefore(c,rows[rows.length-1].nextSibling);rows.push(c)}

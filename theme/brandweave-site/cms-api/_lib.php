@@ -16,3 +16,17 @@ function require_admin() {
   if ($code !== 200 || empty($u['email']) || !in_array(strtolower($u['email']), ADMINS, true)) json_out(['ok' => false, 'error' => 'Admin access only.'], 403);
   return $u['email'];
 }
+// Saved content merged with defaults: sections added in later site updates appear without losing the admin's edits.
+function load_content() {
+  $def = json_decode(file_get_contents(__DIR__ . '/defaults.json'), true) ?: [];
+  $f = store_dir() . '/content.json';
+  if (!is_file($f)) return $def;
+  $d = json_decode(file_get_contents($f), true);
+  if (!is_array($d)) return $def;
+  foreach ($def as $k => $v) if (!array_key_exists($k, $d)) $d[$k] = $v;
+  foreach (['home', 'footer'] as $sec) if (isset($def[$sec]) && is_array($d[$sec] ?? null)) foreach ($def[$sec] as $k => $v) if (!array_key_exists($k, $d[$sec])) $d[$sec][$k] = $v;
+  $byslug = []; foreach ($def['services'] ?? [] as $s) $byslug[$s['slug']] = $s;
+  foreach ($d['services'] as $i => $s) if (isset($byslug[$s['slug'] ?? ''])) foreach ($byslug[$s['slug']] as $k => $v) if (!array_key_exists($k, $s)) $d['services'][$i][$k] = $v;
+  $have = array_column($d['services'], 'slug'); foreach ($def['services'] ?? [] as $s) if (!in_array($s['slug'], $have, true)) $d['services'][] = $s;
+  return $d;
+}

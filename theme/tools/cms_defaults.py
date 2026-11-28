@@ -9,15 +9,35 @@ COMMON={'web-design':['Free domain for 1 year','Free business email','Free Hosti
  'visual-identity':['Brand consultation','Logo design','Colour palette and fonts','All file formats (PNG, SVG, PDF)'],
  'search-visibility':['Free SEO and AI visibility audit','Keyword research and targeting','On-page optimisation','Regular progress reports'],
  'content-creatives':['Free content calendar','Static post designs every month','Designs for multiple platforms','Captions and hashtags']}
+from bs4 import BeautifulSoup
+_sp=BeautifulSoup(open(root+'/services/index.html',encoding='utf8').read(),'lxml')
+SECN={'web-design':'Website - Detail','visual-identity':'Branding - Detail','search-visibility':'SEO & GEO - Detail','content-creatives':'Social Media - Detail'}
+def _lb(slug):
+    sec=_sp.find(attrs={'data-framer-name':SECN.get(slug,'-')})
+    if not sec: return '',''
+    h=sec.find('h6'); d=sec.find(attrs={'data-framer-name':'Description'})
+    return (h.get_text(' ',strip=True) if h else ''),(d.get_text(' ',strip=True) if d else '')
 services=[]
 for s in SERVICES:
     monthly=s['period']=='/month'
-    services.append({'slug':s['slug'],'name':s['name'],'image':IMG[s['slug']],'included':s.get('included') or COMMON[s['slug']],
+    services.append({'slug':s['slug'],'name':s['name'],'lead':s.get('lead') or _lb(s['slug'])[0],'body':s.get('body') or _lb(s['slug'])[1],'image':IMG[s['slug']],'included':s.get('included') or COMMON[s['slug']],
       'note':s['note'],'faq':[{'q':q,'a':a} for q,a in FAQS[s['slug']]],
       'packages':[{'tag':'Most popular' if p.get('popular') else '','title':p['name'],'subtitle':p['aud'],'line':p['blurb'],
          'price':num(p['price']),'discount':'','ptype':'monthly' if monthly else 'one-time',
          'terms':'Month-to-month · Cancel anytime' if monthly else '100% fixed price · No hidden costs','cta':p['cta'],'features':p['feats']} for p in s['packages']]})
-work=json.load(open(here+'/../cmsb/content.json',encoding='utf8'))['work']
+CJ=json.load(open(here+'/../cmsb/content.json',encoding='utf8'))
+work=CJ['work']
+def md(body):
+    out=[]
+    for t,v in body:
+        if t=='h2': out.append('## '+v)
+        elif t=='h3': out.append('### '+v)
+        elif t=='ul': out.append('\n'.join('- '+x for x in v))
+        else: out.append(v)
+    return '\n\n'.join(out)
+blog=[{'slug':b['slug'],'title':b['title'],'category':b['cat'],'date':b['date'],'read':b['read'],'excerpt':b['excerpt'],'desc':b['desc'],'cover':'/media/'+b['img'],'cover_alt':b['alt'],'body':md(b['body'])} for b in CJ['posts']]
+LEAD={'web-design':('Fast, modern websites for growing businesses, launched with a free domain, business email and hosting for the first year.','We design and build fast, secure, mobile-first websites for businesses around the world. Whether you need a company website, an online store or a multilingual site, every package includes your domain name, a business email address and Hostinger hosting — free for the first year — so you can launch without juggling providers.')}
+
 D={'version':1,
  'home':{'about_photo':'','logos':[{'name':n,'img':''} for n in ['halden','NORRA/LABS','Pulse','ORBIT RECORDS','ember','FIELDNOTE','Kiln&Co','VELA']],
    'testimonials':[
@@ -33,6 +53,7 @@ D={'version':1,
     {'q':'Do you work with clients in other countries?','a':'Yes. We work with clients worldwide, with calls, reviews and approvals online.'}]},
  'work':[{'slug':w['slug'],'image':'/media/work-'+w['slug']+'.webp','category':w['cat']} for w in work],
  'services':services,
+ 'blog':blog,
  'footer':{'resources':[{'name':'Blog','url':'/blogs'},{'name':'Website cost guide','url':'/blogs/website-cost-business-budget'},{'name':'Launch checklist','url':'/blogs/start-a-business-digital-launch-checklist'}]}}
 os.makedirs(root+'/cms-api',exist_ok=True)
 json.dump(D,open(root+'/cms-api/defaults.json','w',encoding='utf8'),ensure_ascii=False,indent=1)

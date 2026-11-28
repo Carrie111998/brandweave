@@ -2,8 +2,8 @@
 import sys,os,glob,shutil
 root=sys.argv[1]; here=os.path.dirname(os.path.abspath(__file__))
 os.makedirs(root+'/cms-api',exist_ok=True)
-for f in ('_lib.php','get.php','save.php','upload.php','file.php'): shutil.copy(f'{here}/cmsapi/{f}',f'{root}/cms-api/{f}')
-open(root+'/cms-api/.htaccess','w').write('<Files "_lib.php">\nRequire all denied\n</Files>\n<Files "defaults.json">\nHeader set Cache-Control "no-cache"\n</Files>\n')
+for f in ('_lib.php','_blog.php','get.php','save.php','upload.php','file.php','blog.php','blogs.php','sitemap.php'): shutil.copy(f'{here}/cmsapi/{f}',f'{root}/cms-api/{f}')
+open(root+'/cms-api/.htaccess','w').write('<FilesMatch "^(_.*\\.php|tpl_.*|.*\\.json)$">\nRequire all denied\n</FilesMatch>\n<Files "get.php">\nRequire all granted\n</Files>\n<Files "defaults.json">\nHeader set Cache-Control "no-cache"\n</Files>\n')
 for f in ('website.html','website.css','website.js'): shutil.copy(f'{here}/cmsapi/{f}',f'{root}/admin/{f}')
 shutil.copy(here+'/bw-cms.js',root+'/bw-cms.js')
 TAG='<script src="/bw-cms.js" defer></script>'; n=0

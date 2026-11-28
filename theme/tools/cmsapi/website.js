@@ -25,6 +25,8 @@ const S = {
     { id: 'services', title: 'Services', sub: 'One place for every service. Changes update the menu, /services, the homepage, each service page and the contact form.', sections: [
       { key: 'services', title: 'Services', hint: 'Open a service to edit it.', type: 'list', fixed: true, closed: true, label: i => i.name, item: [
         { k: 'name', t: 'text', l: 'Service name' },
+        { k: 'lead', t: 'textarea', l: 'Headline sentence (bold intro under the title)' },
+        { k: 'body', t: 'textarea', l: 'Description paragraph' },
         { k: 'image', t: 'image', l: 'Service image', size: '900 × 1200 px · portrait JPG or WebP' },
         { k: 'included', t: 'strings', l: 'What’s included (common to all packages)' },
         { k: 'packages', t: 'list', l: 'Packages', label: p => (p.title || 'Package') + (p.tag ? ' · ' + p.tag : ''), blank: { tag: '', title: '', subtitle: '', line: '', price: '', discount: '', ptype: 'one-time', terms: TERMS[0], cta: 'Get started', features: [] }, item: [
@@ -36,6 +38,15 @@ const S = {
         { k: 'note', t: 'textarea', l: 'Note under the packages' },
         { k: 'faq', t: 'list', l: 'FAQ', label: f => f.q || 'Question', blank: { q: '', a: '' }, item: [{ k: 'q', t: 'text', l: 'Question' }, { k: 'a', t: 'textarea', l: 'Answer' }] },
       ]},
+    ]},
+    { id: 'blog', title: 'Blog', sub: 'Articles on /blogs. New posts get their own page automatically.', sections: [
+      { key: 'blog', title: 'Posts', hint: 'Newest date shows first. Body formatting: blank line = new paragraph, “## ” heading, “### ” small heading, “- ” bullet, **bold**, [link text](https://…).', type: 'list', closed: true, label: p => (p.draft ? '[Draft] ' : '') + (p.title || 'New post'),
+        blank: { slug: '', title: '', category: 'Web Design & Dev', date: new Date().toISOString().slice(0, 10), read: '5 min', excerpt: '', desc: '', cover: '', cover_alt: '', body: '', draft: true },
+        item: [{ k: 'title', t: 'text', l: 'Title' }, { row: [{ k: 'slug', t: 'slug', l: 'URL slug (brandweave.digital/blogs/…)' }, { k: 'category', t: 'select', l: 'Category', o: () => DATA.services.map(s => s.name).concat(['Other']) }] },
+          { row3: [{ k: 'date', t: 'date', l: 'Published date' }, { k: 'read', t: 'text', l: 'Read time' }, { k: 'draft', t: 'bool', l: 'Status' }] },
+          { k: 'cover', t: 'image', l: 'Cover image', size: '1600 × 900 px · JPG or WebP' }, { k: 'cover_alt', t: 'text', l: 'Cover image description (for accessibility)' },
+          { k: 'excerpt', t: 'textarea', l: 'Summary (shown under the title)' }, { k: 'desc', t: 'textarea', l: 'Search engine description (about 150 characters)' },
+          { k: 'body', t: 'textarea', l: 'Article body', tall: true }] },
     ]},
     { id: 'footer', title: 'Footer', sub: 'Footer on every page.', sections: [
       { key: 'footer.resources', title: 'Resources', hint: 'Links open in a new tab.', type: 'list', label: i => i.name || 'Link', item: [{ row: [{ k: 'name', t: 'text', l: 'Name' }, { k: 'url', t: 'text', l: 'URL' }] }], blank: { name: '', url: 'https://' } },
@@ -56,10 +67,12 @@ function field(def, obj) {
   if (def.t === 'image') { wrap.innerHTML = `<span>${esc(def.l)}</span>`; wrap.appendChild(image(def, obj, def.k)); return wrap; }
   wrap.innerHTML = `<span>${esc(def.l)}</span>`;
   let el;
-  if (def.t === 'textarea') { el = document.createElement('textarea'); el.value = v ?? ''; }
+  if (def.t === 'textarea') { el = document.createElement('textarea'); el.value = v ?? ''; if (def.tall) el.style.minHeight = '420px'; }
   else if (def.t === 'select') { el = document.createElement('select'); el.innerHTML = def.o().map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join(''); }
   else if (def.t === 'combo') { el = document.createElement('input'); el.value = v ?? ''; const id = 'dl' + Math.random().toString(36).slice(2); el.setAttribute('list', id); const dl = document.createElement('datalist'); dl.id = id; dl.innerHTML = def.o().map(o => `<option value="${esc(o)}">`).join(''); wrap.appendChild(dl); }
-  else { el = document.createElement('input'); el.type = def.t === 'number' ? 'number' : 'text'; if (def.t === 'number') el.step = 'any'; el.value = v ?? ''; }
+  else if (def.t === 'bool') { el = document.createElement('select'); el.innerHTML = `<option value="0"${!v ? ' selected' : ''}>Published</option><option value="1"${v ? ' selected' : ''}>Draft (hidden)</option>`; el.addEventListener('input', () => { obj[def.k] = el.value === '1'; mark(); }); wrap.appendChild(el); return wrap; }
+  else if (def.t === 'slug') { el = document.createElement('input'); el.value = v ?? ''; el.placeholder = 'my-new-article'; el.addEventListener('input', () => { el.value = el.value.toLowerCase().replace(/[^a-z0-9-]+/g, '-'); }); }
+  else { el = document.createElement('input'); el.type = def.t === 'number' ? 'number' : def.t === 'date' ? 'date' : 'text'; if (def.t === 'number') el.step = 'any'; el.value = v ?? ''; }
   el.addEventListener('input', () => { obj[def.k] = def.t === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value; mark(); });
   wrap.appendChild(el); return wrap;
 }
@@ -111,6 +124,8 @@ function renderPage(id) {
   try { localStorage.setItem('bwcms-tab', id); } catch (e) {}
 }
 async function save() {
+  const bad = (DATA.blog || []).filter(p => !p.draft && (!p.slug || !p.title)); if (bad.length) { toast('Each published post needs a title and URL slug.'); return; }
+  const seen = {}; for (const p of DATA.blog || []) { if (p.slug && seen[p.slug]) { toast('Two posts use the slug “' + p.slug + '”.'); return; } seen[p.slug] = 1; }
   $('[data-save]').disabled = true; $('[data-status]').textContent = 'Saving…';
   const { data } = await sb.auth.getSession(); token = data.session?.access_token || token;
   try { const r = await fetch('/cms-api/save.php', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(DATA) }); const j = await r.json(); if (!j.ok) throw new Error(j.error);
