@@ -1,7 +1,7 @@
 import sys,os,re,html,json,shutil
 from bs4 import BeautifulSoup
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from svc_packages import SERVICES
+from svc_packages import SERVICES, FAQS
 root=sys.argv[1]; here=os.path.dirname(os.path.abspath(__file__))
 SRC=open(root+'/services/index.html',encoding='utf8').read()
 e=html.escape
@@ -40,6 +40,16 @@ def pricing(svc):
  <p class="bw-note">{e(svc['note'])}</p>
 </section>'''
 
+PLUS='<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg>'
+def faq(svc):
+    items=''.join(f'<details class="bw-q"{" open" if i==0 else ""}><summary><span class="bw-qn">{i+1:02d}</span><span class="bw-qt">{e(q)}</span><span class="bw-qi">{PLUS}</span></summary><div class="bw-qa"><p>{e(a)}</p></div></details>' for i,(q,a) in enumerate(FAQS[svc['slug']]))
+    return f'''<section class="bw-faq" id="faq" aria-labelledby="bw-fq">
+ <div class="bw-faq-l"><p class="bw-eyebrow">[ FAQ’s ]</p><h2 id="bw-fq">Need answers<span class="bw-dot">?</span></h2>
+  <p class="bw-faq-sub">Common questions about {e(svc['name'].lower())}. Still curious? We reply within two working days.</p>
+  <a class="bw-btn bw-btn-inline" href="/contact"><span>Ask a question</span><i>{ARROW}</i></a></div>
+ <div class="bw-faq-r">{items}</div>
+</section>'''
+
 def strip_appear(el):
     for a in el.find_all(lambda t: t.has_attr('data-framer-appear-id') or re.search(r'opacity:\s*0(\.0+1)?\s*(;|$)',t.get('style',''))):
         st=a.get('style','')
@@ -66,6 +76,8 @@ def build(svc,others):
         "provider":{"@type":"Organization","name":"Brandweave","url":"https://brandweave.digital"},"areaServed":"Worldwide",
         "offers":[{"@type":"Offer","name":p['name'],"price":p['price'].replace('$','').replace(',',''),"priceCurrency":"USD","url":url+'#packages'} for p in svc['packages']]}
     s_ld=soup.new_tag('script',type='application/ld+json'); s_ld.string=json.dumps(ld); head.append(s_ld)
+    fq={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQS[svc['slug']]]}
+    s_fq=soup.new_tag('script',type='application/ld+json'); s_fq.string=json.dumps(fq,ensure_ascii=False); head.append(s_fq)
     lk=soup.new_tag('link',rel='stylesheet',href='/bw-site.css'); head.append(lk)
     main=soup.find(id='main')
     del main['data-framer-hydrate-v2']
@@ -85,7 +97,8 @@ def build(svc,others):
     keep_detail.insert_before(crumb)
     keep_detail.insert_after(BeautifulSoup(pricing(svc),'html.parser'))
     more=''.join(f'<a href="/services/{o["slug"]}"><span class="bw-mn">{o["num"]}</span><span class="bw-mt">{e(o["name"])}</span><i>{ARROW}</i></a>' for o in others)
-    process.insert_after(BeautifulSoup(f'<section class="bw-more"><p class="bw-eyebrow">[ More services ]</p><div class="bw-more-grid">{more}</div></section>','html.parser'))
+    process.insert_after(BeautifulSoup(faq(svc),'html.parser'))
+    process.find_next_sibling('section',class_='bw-faq').insert_after(BeautifulSoup(f'<section class="bw-more"><p class="bw-eyebrow">[ More services ]</p><div class="bw-more-grid">{more}</div></section>','html.parser'))
     # detail CTA -> packages anchor
     for a in keep_detail.find_all('a'):
         a['href']='#packages'

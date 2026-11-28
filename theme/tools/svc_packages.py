@@ -53,3 +53,41 @@ SERVICES=[
   ],
   note='Covers static posts and carousels. Paid ad spend is billed directly by the platform. All prices in USD.'),
 ]
+
+FAQS={
+ 'web-design':[
+  ('How much does a website cost?','Our packages start from $349 for Starter, $699 for Business and $1,499 for E-commerce, all in USD. The final price depends on the number of pages, whether you need an online store and extras such as multilingual content. We confirm everything in an official quotation before we start.'),
+  ('How long does it take to build a website?','The Starter package is delivered in 7–10 days once we have your content. Larger sites with more pages or an online store take longer, and the timeline is written into your quotation.'),
+  ('What is included in the free domain, email and hosting?','Every website package includes a domain name, business email and Hostinger hosting with SSL, free for the first 12 months. After that they renew at the provider’s standard rates, and we remind you before anything renews.'),
+  ('Can you build a multilingual website?','Yes. We build sites in more than one language, including right-to-left layouts such as Arabic. Tell us which languages you need when you ask for a quote, because translation and content affect the timeline.'),
+  ('Will my website work on mobile phones?','Yes. Every site is mobile-responsive and tested on iPhone and Android as well as on desktop browsers before launch.'),
+  ('Can I sell products online from my website?','Yes. The E-commerce package includes an online store with up to 100 products, secure checkout, shipping and tax settings. Payment options depend on your payment provider, so tell us which one you plan to use.'),
+  ('Will I be able to update the website myself?','Yes. The Business package includes a blog / news section you can manage, and we show you how to edit text and images. Post-launch support runs for 30–60 days depending on the package.'),
+  ('Do you work with clients outside your country?','Yes. We work with clients worldwide. Calls, reviews and approvals all happen online.')],
+ 'visual-identity':[
+  ('How much does logo and brand design cost?','Logo Essentials starts from $199, Brand Identity from $549 and Complete Brand from $1,299, all in USD. Larger packages cost more because they include guidelines, stationery and templates.'),
+  ('What do I receive at the end of a project?','Every project includes your final logo in all common file formats (PNG, SVG, PDF) plus your colour palette and fonts. Brand Identity and Complete Brand also include brand guidelines and templates.'),
+  ('What is the difference between a logo and a brand identity?','A logo is one mark. A brand identity is the complete system around it: colours, typography, imagery style, tone of voice and the rules for using them, so your business looks consistent everywhere.'),
+  ('How long does a branding project take?','Logo Essentials is delivered in 5–7 days. Larger identity and rebrand projects take longer, and the timeline is set out in your quotation.'),
+  ('How many logo concepts and revisions are included?','Logo Essentials includes 3 initial concepts and 2 rounds of revisions. Brand Identity includes 3 rounds of revisions.'),
+  ('Do you offer rebranding for an existing business?','Yes. We start with a brand audit, keep the elements your customers already recognise and modernise the rest, so you don’t lose existing recognition.'),
+  ('Can you design a logo in more than one language?','Yes. We can design logo versions for different scripts, such as English and Arabic, and a combined lockup so your brand reads clearly in each.'),
+  ('Do you also design packaging and signage?','The Complete Brand package includes packaging or signage mock-ups. Production of packaging and signage is quoted separately.')],
+ 'search-visibility':[
+  ('What is the difference between SEO and GEO?','SEO (search engine optimisation) helps your pages rank in Google results. GEO (generative engine optimisation) helps AI assistants such as ChatGPT, Gemini and Perplexity understand your business well enough to mention it in their answers. They share foundations, so we plan them together.'),
+  ('How long does it take to see results?','Search visibility builds over time. Many sites see meaningful movement within 3–6 months, but nobody can promise a ranking, and results depend on your market and competitors. We report progress regularly.'),
+  ('What does the free SEO and AI visibility audit include?','We review your website, competitors, rankings and how AI assistants currently describe your business, then tell you the most valuable fixes. It’s free with every plan.'),
+  ('Do you help with Google Business Profile and Google Maps?','Yes. The Local plan includes Google Business Profile optimisation and local citations, which help you appear in Maps and “near me” searches.'),
+  ('Can you target customers in more than one country or language?','Yes. We can plan separate pages and keywords for each country and language you serve, so every audience finds a page written for them.'),
+  ('Are there long contracts?','No. All search visibility plans are month-to-month.'),
+  ('What will I see in the reports?','A plain-language summary of the work completed, ranking and traffic movement, and the next steps we recommend.')],
+ 'content-creatives':[
+  ('What is included in a monthly plan?','Each plan includes a set number of static post designs per month, captions and hashtags, and a free content calendar. Higher plans add carousels, profile covers, static ad creatives and scheduling.'),
+  ('Which social platforms do you design for?','The Starter plan covers 2 platforms, Growth covers 3 and Premium covers all major platforms such as Instagram, Facebook, LinkedIn and X.'),
+  ('Can you plan content around key dates?','Yes. We build your calendar around the seasonal moments, holidays and key dates that matter in your market.'),
+  ('Do you create posts in more than one language?','Yes. Tell us which languages you want, and we design and caption accordingly.'),
+  ('Do you manage my accounts and reply to comments?','Our plans cover design, captions and planning, and the Premium plan includes scheduling and posting. Community management and paid advertising management are not included.'),
+  ('How many revisions do I get?','The Starter plan includes 1 round of revisions. Revision limits for other plans are set out in your quotation.'),
+  ('Do you create videos or reels?','Our plans focus on static posts and carousels. Contact us if you need video and we’ll tell you whether we can help.'),
+  ('Can I cancel any time?','Yes. Monthly plans are billed at the start of each month with no long-term contract.')],
+}

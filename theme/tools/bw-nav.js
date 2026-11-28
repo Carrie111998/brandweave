@@ -34,6 +34,9 @@
   }
 
 
+
+  // FAQ accordion on service pages: one open at a time
+  document.addEventListener('toggle',function(ev){var d=ev.target;if(!d.classList||!d.classList.contains('bw-q')||!d.open)return;var all=document.querySelectorAll('.bw-q[open]');for(var i=0;i<all.length;i++)if(all[i]!==d)all[i].open=false},true);
   // /services detail CTAs "View all packages" -> that service's page
   var SEC={"Website - Detail":0,"Branding - Detail":1,"SEO & GEO - Detail":2,"Social Media - Detail":3};
   document.addEventListener('click',function(ev){if(!FR)return;var a=ev.target.closest&&ev.target.closest('a');if(!a||!/View all packages/i.test(a.textContent))return;

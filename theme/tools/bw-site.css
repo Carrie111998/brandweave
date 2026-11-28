@@ -56,3 +56,22 @@
 @media (max-width:1100px){.bw-grid{grid-template-columns:1fr;max-width:520px}.bw-pop{transform:none}.bw-blurb{min-height:0}}
 @media (max-width:809px){.bw-crumb{padding:120px 16px 0}.bw-pricing{padding:80px 16px 72px}.bw-head{margin-bottom:40px}.bw-offer{flex-direction:column;gap:8px;padding:10px 14px;border-radius:16px;font-size:13px}
  .bw-more{padding:10px 16px 80px}.bw-more-grid{grid-template-columns:1fr}.bw-more-grid a+a{padding-left:4px;border-left:0}.bw-amt{font-size:48px}}
+/* FAQ (matches theme FAQ) */
+.bw-faq{width:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:60px;padding:110px 40px 120px;background:var(--bw-bg);font-family:"Inter Tight",sans-serif;color:var(--bw-ink)}
+.bw-faq-l{align-self:start;position:sticky;top:120px}
+.bw-faq h2{font-weight:600;font-size:clamp(56px,7vw,104px);line-height:.92;letter-spacing:-.06em;margin:0}
+.bw-faq-sub{margin:28px 0 26px;max-width:430px;font-size:16px;line-height:1.45;color:var(--bw-mut)}
+.bw-btn-inline{display:inline-flex;gap:14px;margin-top:0}
+.bw-faq-r{border-top:1px solid var(--bw-line)}
+.bw-q{border-bottom:1px solid var(--bw-line)}
+.bw-q summary{list-style:none;display:flex;align-items:center;gap:30px;padding:22px 0;cursor:pointer}
+.bw-q summary::-webkit-details-marker{display:none}
+.bw-qn{flex:none;width:16px;font:400 13px "Geist Mono",monospace;color:var(--bw-mut)}
+.bw-qt{flex:1;font-size:clamp(20px,2.1vw,29px);font-weight:600;letter-spacing:-.045em;line-height:1.15}
+.bw-qi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1px solid var(--bw-line);background:#fff6;transition:background .25s,color .25s,transform .25s,border-color .25s}
+.bw-q[open] .bw-qi{background:var(--bw-or);border-color:var(--bw-or);color:var(--bw-ink)}.bw-qi svg{transition:transform .25s}.bw-q[open] .bw-qi svg{transform:rotate(45deg)}
+.bw-q summary:hover .bw-qt{color:#333}
+.bw-qa{padding:0 64px 28px 46px}
+.bw-qa p{margin:0;font-size:17px;line-height:1.55;color:var(--bw-mut);letter-spacing:-.01em}
+@media (max-width:1000px){.bw-faq{grid-template-columns:1fr;gap:40px}.bw-faq-l{position:static}}
+@media (max-width:809px){.bw-faq{padding:72px 16px 80px}.bw-q summary{gap:16px;padding:18px 0}.bw-qa{padding:0 0 22px 32px}.bw-qi{width:34px;height:34px}}
