@@ -1,40 +1,78 @@
-/* Brandweave: Services dropdown (desktop) + service links in the mobile menu */
+/* Brandweave nav: Services +/× toggle with dropdown (desktop) and sliding list (mobile),
+   orange Signup button that becomes Dashboard when logged in, plus small page helpers. */
 (function(){
   var FR=!!document.querySelector('script[data-framer-bundle],[data-framer-hydrate-v2],#__framer__handoverData');
-  var S=[["01","Web Design & Dev","/services/web-design","From $349"],["02","Visual Identity","/services/visual-identity","From $199"],["03","Search Visibility","/services/search-visibility","From $179/mo"],["04","Content Creatives","/services/content-creatives","From $149/mo"]];
+  var S=[["01","Web Design & Dev","/services/web-design","Starts @ $349"],["02","Visual Identity","/services/visual-identity","Starts @ $199"],["03","Search Visibility","/services/search-visibility","Starts @ $179"],["04","Content Creatives","/services/content-creatives","Starts @ $149"]];
   var AR='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 7l10 10M17 8v9H8"/></svg>';
-  var css='.bwdd{position:fixed;z-index:2147483000;width:380px;padding:8px;background:#151515;border:1px solid #f4efe814;border-radius:14px;box-shadow:0 24px 50px -20px #000a;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s;font-family:"Inter Tight",sans-serif}'+
-  '.bwdd.on{opacity:1;transform:none;pointer-events:auto}.bwdd a{display:flex;align-items:center;gap:14px;padding:12px 12px;border-radius:9px;color:#f4efe8;text-decoration:none}.bwdd a:hover{background:#f4efe80f}'+
+  var PLUS='<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg>';
+  // ---- login state (Supabase session saved by the portal) ----
+  var DASH=null;
+  try{var raw=localStorage.getItem('sb-rlcijvatywomigbxizop-auth-token');if(raw){var j=JSON.parse(raw);var exp=j&&(j.expires_at||(j.currentSession&&j.currentSession.expires_at));var em=j&&j.user&&j.user.email;
+    if(j&&(j.access_token||j.currentSession)&&(!exp||exp*1000>Date.now()-7*864e5))DASH=(em&&em.toLowerCase()==='admin@brandweave.digital')?'/admin.html':'/account.html';}}catch(e){}
+  var css=
+  '[data-framer-name="Nav"] a[name="CTA"]{background-color:#ff4d1d!important}'+
+  '[data-framer-name="Nav"] a[name="CTA"] [data-framer-name="Icon Tile"]{background-color:#f4efe8!important}'+
+  '[data-framer-name="Nav"] a[name="CTA"] p{color:#0b0b0b!important}'+
+  '[data-framer-name="Phone Open"] a[href$="signup.html"],[data-framer-name="Phone Open"] a[href$="signup.html"] *,[data-framer-name="Phone Open"] a[data-bw-dash],[data-framer-name="Phone Open"] a[data-bw-dash] *{color:#ff4d1d!important;--framer-text-color:#ff4d1d!important}'+
+  '.bwpl{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;vertical-align:-3px;border-radius:5px;transition:transform .25s,background .25s,color .25s;cursor:pointer}'+
+  '[data-bw-open] .bwpl,.bwpl.on{transform:rotate(45deg);color:#ff4d1d}'+
+  '.bwdd{position:fixed;z-index:2147483000;width:380px;padding:8px;background:#151515;border:1px solid #f4efe814;border-radius:14px;box-shadow:0 24px 50px -20px #000a;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .22s,transform .22s;font-family:"Inter Tight",sans-serif}'+
+  '.bwdd.on{opacity:1;transform:none;pointer-events:auto}.bwdd a{display:flex;align-items:center;gap:14px;padding:12px;border-radius:9px;color:#f4efe8;text-decoration:none}.bwdd a:hover{background:#f4efe80f}'+
   '.bwdd .n{font:400 12px "Geist Mono",monospace;color:#f4efe873}.bwdd .t{flex:1;font-size:17px;font-weight:600;letter-spacing:-.03em}.bwdd .p{font:400 11px "Geist Mono",monospace;text-transform:uppercase;color:#f4efe88c}'+
   '.bwdd .i{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:#ff4d1d;color:#0b0b0b;transition:transform .2s}.bwdd a:hover .i{transform:rotate(-45deg)}'+
   '.bwdd .all{margin-top:4px;border-top:1px solid #f4efe814;border-radius:0 0 9px 9px;font:400 12px "Geist Mono",monospace;text-transform:uppercase;color:#f4efe8b3}'+
-  '.bwcaret{display:inline-block;margin-left:6px;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);opacity:.7}'+
-  '.bwsub{display:flex;flex-direction:column;gap:2px;margin:6px 0 10px;width:calc(100vw - 56px);max-width:440px}.bwsub a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px;color:#f4efe8;text-decoration:none;font:400 13px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid #f4efe814}.bwsub a span:last-child{color:#ff4d1d}'+
-  '.bwmp{position:fixed;inset:0;z-index:2147483001;background:#0b0b0b;display:none;flex-direction:column;padding:96px 24px 32px;font-family:"Inter Tight",sans-serif;overflow:auto}.bwmp.on{display:flex}.bwmp>a{color:#f4efe8;text-decoration:none;font-size:40px;font-weight:600;letter-spacing:-.05em;padding:8px 0}'+
+  '.bwrow{display:flex;align-items:center;gap:12px}.bwtg{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid #f4efe833;background:transparent;color:#f4efe8;padding:0;cursor:pointer;transition:background .25s,border-color .25s}'+
+  '[data-bw-tgbox]{position:relative!important;overflow:visible!important}.bwtg.abs{position:absolute;left:100%;top:50%;margin:-17px 0 0 14px}.bwtg svg{transition:transform .25s}.bwtg.on svg{transform:rotate(45deg)}.bwtg.on{background:#ff4d1d;border-color:#ff4d1d;color:#0b0b0b}'+
+  '.bwsub{display:flex;flex-direction:column;gap:0;width:calc(100vw - 56px);max-width:440px;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .25s ease,margin .35s ease;margin:0}'+
+  '.bwsub.on{max-height:320px;opacity:1;margin:6px 0 10px}'+
+  '.bwsub a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;color:#f4efe8;text-decoration:none;font:400 13px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid #f4efe814}.bwsub a span:last-child{color:#ff4d1d;white-space:nowrap}'+
+  '.bwmp{position:fixed;inset:0;z-index:2147483001;background:#0b0b0b;display:none;flex-direction:column;padding:96px 24px 32px;font-family:"Inter Tight",sans-serif;overflow:auto}.bwmp.on{display:flex}.bwmp .big{color:#f4efe8;text-decoration:none;font-size:40px;font-weight:600;letter-spacing:-.05em;padding:8px 0}'+
+  '.bwmp .cta{margin-top:18px;align-self:flex-start;display:inline-flex;align-items:center;gap:16px;background:#ff4d1d;color:#0b0b0b;text-decoration:none;border-radius:10px;padding:8px 8px 8px 18px;font:500 13px "Geist Mono",monospace;text-transform:uppercase}.bwmp .cta i{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:#f4efe8;font-style:normal}'+
   '.bwmp .x{position:absolute;top:28px;right:28px;width:44px;height:44px;border-radius:10px;background:#f4efe8;color:#0b0b0b;border:0;font-size:22px}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  function subHTML(){return S.map(function(s){return '<a href="'+s[2]+'"><span>'+s[1]+'</span><span>'+s[3]+'</span></a>'}).join('')}
+  // ---- desktop dropdown ----
   var dd=document.createElement('div');dd.className='bwdd';dd.setAttribute('role','menu');
   dd.innerHTML=S.map(function(s){return '<a role="menuitem" href="'+s[2]+'"><span class="n">'+s[0]+'</span><span class="t">'+s[1]+'</span><span class="p">'+s[3]+'</span><span class="i">'+AR+'</span></a>'}).join('')+'<a class="all" href="/services"><span class="t" style="font:inherit">All services</span><span class="i">'+AR+'</span></a>';
-  var hideT=null,cur=null;
-  function show(a){clearTimeout(hideT);cur=a;var r=a.getBoundingClientRect();dd.style.left=Math.max(12,Math.min(window.innerWidth-392,r.left+r.width/2-190))+'px';dd.style.top=(r.bottom+22)+'px';dd.classList.add('on')}
-  function hide(){hideT=setTimeout(function(){dd.classList.remove('on')},180)}
+  var hideT=null,cur=null,pinned=false;
+  function show(a){clearTimeout(hideT);cur=a;var r=a.getBoundingClientRect();dd.style.left=Math.max(12,Math.min(window.innerWidth-392,r.left+r.width/2-190))+'px';dd.style.top=(r.bottom+22)+'px';dd.classList.add('on');a.setAttribute('data-bw-open','')}
+  function hideNow(){dd.classList.remove('on');pinned=false;document.querySelectorAll('[data-bw-open]').forEach(function(x){x.removeAttribute('data-bw-open')})}
+  function hide(){if(pinned)return;hideT=setTimeout(hideNow,180)}
   dd.addEventListener('mouseenter',function(){clearTimeout(hideT)});dd.addEventListener('mouseleave',hide);
+  document.addEventListener('click',function(e){if(pinned&&!dd.contains(e.target)&&!(e.target.closest&&e.target.closest('.bwpl')))hideNow()});
   function isSvc(a){var h=a.getAttribute('href')||'';return /^(https:\/\/brandweave\.digital)?\/services\/?$/.test(h)||h==='./services'}
+  function isSignup(a){return /signup\.html$/.test(a.getAttribute('href')||'')||a.hasAttribute('data-bw-dash')}
   function bind(){
     if(!dd.parentNode)document.body.appendChild(dd);
     var links=document.querySelectorAll('a');
-    for(var i=0;i<links.length;i++){var a=links[i];if(a.__bw||!isSvc(a))continue;var r=a.getBoundingClientRect();if(r.top>140||r.width===0)continue;
-      a.__bw=1;a.addEventListener('mouseenter',function(){if(window.innerWidth>=810)show(this)});a.addEventListener('mouseleave',hide);
-      a.addEventListener('focus',function(){if(window.innerWidth>=810)show(this)});}
-    // mobile open menu (Framer nav): add service sub-links under the Services link
-    if(window.innerWidth<810&&FR){for(var j=0;j<links.length;j++){var b=links[j];if(!isSvc(b))continue;if(!b.closest('[data-framer-name="Phone Open"]'))continue;
-      var box=b.closest('[data-framer-component-type="RichTextContainer"]')||b;var host=box.parentElement;if(!host||host.querySelector('.bwsub'))continue;var sub=document.createElement('div');sub.className='bwsub';
-      sub.innerHTML=S.map(function(s){return '<a href="'+s[2]+'"><span>'+s[1]+'</span><span>'+s[3]+'</span></a>'}).join('');
-      if(box.nextSibling)host.insertBefore(sub,box.nextSibling);else host.appendChild(sub);}}
+    for(var i=0;i<links.length;i++){var a=links[i];
+      // Signup -> Dashboard when logged in (nav + phone menu)
+      if(DASH&&isSignup(a)&&a.closest('[data-framer-name="Nav"],.bwmp')){if(a.getAttribute('href')!==DASH){a.setAttribute('href',DASH);a.setAttribute('data-bw-dash','')}
+        var lp=a.querySelector('p')||a;var walker=document.createTreeWalker(lp,NodeFilter.SHOW_TEXT);var tn;while((tn=walker.nextNode())){if(/Signup|Sign up/.test(tn.nodeValue))tn.nodeValue=tn.nodeValue.replace(/Sign ?up/,'Dashboard')}}
+      if(!isSvc(a))continue;var r=a.getBoundingClientRect();
+      // desktop: + beside Services
+      if(window.innerWidth>=810&&r.top<140&&r.width>0&&!a.closest('[data-framer-name="Phone Open"]')){
+        var tgt=a.querySelector('p')||a;
+        if(!tgt.querySelector('.bwpl')){var pl=document.createElement('span');pl.className='bwpl';pl.innerHTML=PLUS;pl.setAttribute('aria-label','Show services');tgt.appendChild(pl)}
+        if(!a.__bw){a.__bw=1;a.addEventListener('mouseenter',function(){if(window.innerWidth>=810)show(this)});a.addEventListener('mouseleave',hide);
+          a.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.bwpl')){ev.preventDefault();ev.stopPropagation();if(dd.classList.contains('on')&&pinned){hideNow()}else{show(this);pinned=true}}},true)}
+      }
+    }
+    // mobile (Framer phone menu): + toggle beside Services, list slides open
+    if(window.innerWidth<810&&FR){for(var j=0;j<links.length;j++){var b=links[j];if(!isSvc(b)||!b.closest('[data-framer-name="Phone Open"]'))continue;
+      var box=b.closest('[data-framer-component-type="RichTextContainer"]')||b;var host=box.parentElement;if(!host||host.querySelector('.bwsub'))continue;
+      mountMobile(host,box)}}
   }
-
-
-
+  function mountMobile(host,box){
+    var tg=document.createElement('button');tg.type='button';tg.className='bwtg';tg.setAttribute('aria-label','Show services');tg.setAttribute('aria-expanded','false');tg.innerHTML=PLUS;
+    var anchorEl;
+    if(FR){ // never move React-managed nodes: put the toggle inside the text box, absolutely positioned
+      box.setAttribute('data-bw-tgbox','');tg.classList.add('abs');box.appendChild(tg);anchorEl=box;
+    }else{var row=document.createElement('div');row.className='bwrow';host.insertBefore(row,box);row.appendChild(box);row.appendChild(tg);anchorEl=row}
+    var sub=document.createElement('div');sub.className='bwsub';sub.innerHTML=subHTML();
+    if(anchorEl.nextSibling)host.insertBefore(sub,anchorEl.nextSibling);else host.appendChild(sub);
+    tg.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var on=!sub.classList.contains('on');sub.classList.toggle('on',on);tg.classList.toggle('on',on);tg.setAttribute('aria-expanded',on);tg.setAttribute('aria-label',on?'Hide services':'Show services')});
+  }
   // FAQ accordion on service pages: one open at a time
   document.addEventListener('toggle',function(ev){var d=ev.target;if(!d.classList||!d.classList.contains('bw-q')||!d.open)return;var all=document.querySelectorAll('.bw-q[open]');for(var i=0;i<all.length;i++)if(all[i]!==d)all[i].open=false},true);
   // /services detail CTAs "View all packages" -> that service's page
@@ -46,15 +84,16 @@
     var sec=a.closest('section')||document;var best=null;var tags=sec.querySelectorAll('p,span');
     for(var i=0;i<tags.length;i++){var m=/^\s*0([1-4])\s+[—-]\s+/.exec(tags[i].textContent);if(!m||tags[i].childElementCount)continue;var r=tags[i].getBoundingClientRect();if(r.width&&r.height&&getComputedStyle(tags[i]).visibility!=='hidden'){best=+m[1];break}}
     if(best){ev.preventDefault();ev.stopPropagation();location.href=S[best-1][2]}},true);
-  window.addEventListener('scroll',function(){if(dd.classList.contains('on')){dd.classList.remove('on')}},{passive:true});
+  window.addEventListener('scroll',function(){if(dd.classList.contains('on'))hideNow()},{passive:true});
   var pend=0;var mo=new MutationObserver(function(){if(pend)return;pend=setTimeout(function(){pend=0;bind();setTimeout(bind,350);setTimeout(bind,900)},80)});
   window.__bwbind=bind;function start(){bind();mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-framer-name']})}
-  // static pages (no Framer runtime): own mobile menu
+  // static pages (no Framer runtime): own phone menu
   if(!FR){
     document.addEventListener('click',function(ev){var m=ev.target.closest&&ev.target.closest('[data-framer-name="Menu Button"]');if(!m)return;ev.preventDefault();
       var p=document.querySelector('.bwmp');if(!p){p=document.createElement('div');p.className='bwmp';
-        p.innerHTML='<button class="x" aria-label="Close menu">✕</button><a href="/work">Work</a><a href="/services">Services</a><div class="bwsub">'+S.map(function(s){return '<a href="'+s[2]+'"><span>'+s[1]+'</span><span>'+s[3]+'</span></a>'}).join('')+'</div><a href="/blogs">Blog</a><a href="/contact">Contact</a><a href="/signup.html">Signup</a>';
-        document.body.appendChild(p);p.querySelector('.x').onclick=function(){p.classList.remove('on')}}
+        p.innerHTML='<button class="x" aria-label="Close menu">✕</button><a class="big" href="/work">Work</a><div class="bwrow"><a class="big" href="/services">Services</a></div><a class="big" href="/blogs">Blog</a><a class="big" href="/contact">Contact</a><a class="cta" href="'+(DASH||'/signup.html')+'"><span>'+(DASH?'Dashboard':'Signup')+'</span><i>'+AR+'</i></a>';
+        document.body.appendChild(p);p.querySelector('.x').onclick=function(){p.classList.remove('on')};
+        var row=p.querySelector('.bwrow');var box=row.firstChild;row.parentNode.insertBefore(box,row);row.parentNode.removeChild(row);mountMobile(p,box)}
       p.classList.add('on')});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
