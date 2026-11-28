@@ -70,3 +70,24 @@ body.pa a:not(.pa-logo)>img[src*="brandweave-logo"]{content:url("data:image/svg+
 .st__cta{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#0b0b0b;color:#f4efe8;border:0;border-radius:9px;padding:9px 10px 9px 14px;font:500 11px "Geist Mono",monospace;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .st__arrow{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:#ff4d1d;color:#0b0b0b}.st__arrow svg{width:14px;height:14px}
 .st__more{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.st__btn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(12,12,12,.12);background:#f4efe8;border-radius:8px;padding:6px 9px;font:500 11px "Geist Mono",monospace;text-transform:uppercase;cursor:pointer}
+/* top bar like the website header: menu, logo | chat, notifications */
+.pa-top{display:flex!important;align-items:center;gap:10px;position:sticky;top:10px;z-index:40;margin:10px 12px 0;padding:8px 10px 8px 12px!important;background:#2a2826!important;border:0!important;border-radius:16px;box-shadow:0 14px 30px -18px #0009;color:#f4efe8}
+.pa-top>a:not(.bwp-ic) img{display:none!important}
+.pa-top .bwp-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#f4efe8;font:600 21px/1 "Inter Tight",sans-serif;letter-spacing:-.05em}
+.pa-top .bwp-logo::before{content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23FF4D1D'%3E%3Crect x='10.4' y='1' width='3.2' height='22' rx='1.6'/%3E%3Crect x='10.4' y='1' width='3.2' height='22' rx='1.6' transform='rotate(45 12 12)'/%3E%3Crect x='10.4' y='1' width='3.2' height='22' rx='1.6' transform='rotate(90 12 12)'/%3E%3Crect x='10.4' y='1' width='3.2' height='22' rx='1.6' transform='rotate(135 12 12)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.pa-top [data-menu]{background:#f4efe8!important;color:#0b0b0b!important;border:0!important;border-radius:10px!important;width:40px;height:40px}
+.pa-top .bwp-sp{flex:1}
+.pa-top .bwp-ic,.pa-top .bell,.pa-top .chat-fab{position:relative!important;inset:auto!important;width:40px!important;height:40px!important;border-radius:10px!important;display:grid!important;place-items:center;background:#f4efe814!important;color:#f4efe8!important;border:0!important;box-shadow:none!important;margin:0!important;text-decoration:none;cursor:pointer}
+.pa-top .bwp-ic[hidden],.pa-top .bell[hidden],.pa-top .chat-fab[hidden]{display:none!important}
+.pa-top .bwp-ic:hover,.pa-top .bell:hover{background:#ff4d1d!important;color:#0b0b0b!important}
+.pa-top .badge,.pa-top .bell__badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:99px;background:#ff4d1d;color:#0b0b0b;font:700 10px/18px "Geist Mono",monospace;text-align:center;padding:0 4px}
+@media (min-width:1024px){.pa-top [data-menu]{display:none!important}.pa-top{margin:12px 16px 0}}
+/* sidebar: profile on top, no logo */
+.pa-side .pa-logo{display:none!important}
+.pa-side .pa-me{order:-1;margin:0 0 14px!important;padding:12px!important;border-radius:14px;background:#f4efe80d;border:1px solid #f4efe814}
+.pa-side .pa-me *{color:#f4efe8}
+.pa-side .pa-me small,.pa-side .pa-me .muted,.pa-side .pa-me span+span{color:#f4efe899!important}
+/* dashboard: no service list */
+#top-services{display:none!important}
+body.pa .bell:not(.bwp-ic){display:none!important}
+li.empty::before,li.empty::after{display:none!important}

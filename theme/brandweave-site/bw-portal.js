@@ -10,11 +10,19 @@
   function svcHTML(){return (D.services||[]).map(function(s){return '<a href="/services/'+s.slug+'" target="_blank" rel="noopener"><img src="'+abs(s.image)+'" alt=""><span class="b"><span class="n">'+String(s.name).replace(/</g,'&lt;')+'</span><span class="p">Starting from '+from(s)+'</span><span class="c">View packages ↗</span></span></a>'}).join('')}
   function grid(){if(!D||!/\/account/.test(location.pathname))return;
     var top=document.getElementById('top-services');
-    if(top&&!top.classList.contains('bwp-done')){top.classList.add('bwp-done');top.removeAttribute('data-xc');top.innerHTML='<div class="bwp-head"><h2>Start something new</h2><p>Choose a service to see packages and request a quotation.</p></div><div class="bwp-svc">'+svcHTML()+'</div>'}
     var sv=document.getElementById('services');
     if(sv&&!sv.querySelector('.bwp-svc')){var w=document.createElement('div');w.innerHTML='<div class="bwp-head"><h2>All services</h2><p>Choose a service to see packages and request a quotation.</p></div><div class="bwp-svc">'+svcHTML()+'</div>';sv.insertBefore(w,sv.firstChild)}}
   function adminNote(){if(!/\/admin/.test(location.pathname))return;var pr=document.getElementById('prices');if(pr&&!pr.querySelector('.bwp-note')){var n=document.createElement('div');n.className='bwp-note';n.innerHTML='<span>Website services, packages and prices are managed in the Website CMS. This page only affects older portal quotes.</span><a href="/admin/website.html">Open Website CMS →</a>';pr.insertBefore(n,pr.firstChild)}}
-  function run(){rename();grid();adminNote()}
+  function topbar(){var t=document.querySelector('.pa-top');if(!t||t.__bw)return;t.__bw=1;
+    var la=[].filter.call(t.querySelectorAll('a'),function(a){return a.querySelector('img')})[0];if(la){la.classList.add('bwp-logo');la.appendChild(document.createTextNode('Brandweave'))}
+    var sp=document.createElement('span');sp.className='bwp-sp';(la||t.firstChild).after(sp);
+    var admin=/\/admin/.test(location.pathname);
+    var chat=document.querySelector('.pa-shell>a.chat-fab');
+    if(!chat){chat=document.createElement('a');chat.href=admin?'#chats':'#chat';chat.setAttribute('aria-label','Messages');chat.innerHTML='<span class="ms" aria-hidden="true">forum</span>';}
+    chat.className='bwp-ic';t.appendChild(chat);
+    var bell=document.querySelector('.pa-shell>button.notif-fab')||t.querySelector('.bell');if(bell){bell.classList.remove('chat-fab','notif-fab');bell.classList.add('bwp-ic');t.appendChild(bell)}
+    var me=document.querySelector('.pa-side .pa-me'),side=document.getElementById('pa-side');if(me&&side)side.insertBefore(me,side.firstChild)}
+  function run(){topbar();rename();grid();adminNote()}
   fetch('/cms-api/get.php',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){D=j;run()}).catch(function(){});
   var pend=0;new MutationObserver(function(){if(pend)return;pend=setTimeout(function(){pend=0;run()},200)}).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
