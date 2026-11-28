@@ -23,7 +23,7 @@
 .bw-per{font-size:15px;color:var(--bw-mut);padding-bottom:6px}
 .bw-was{margin:10px 0 0;font:400 12px/1.4 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.01em;color:var(--bw-mut)}
 .bw-was s{opacity:.8}
-.bw-btn{margin-top:26px;display:flex;align-items:center;justify-content:space-between;background:var(--bw-ink);color:var(--bw-cream);text-decoration:none;border-radius:10px;padding:8px 8px 8px 18px;font:500 13px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;transition:transform .25s,background .25s}
+.bw-btn{margin-top:26px;display:flex;align-items:center;justify-content:space-between;background:var(--bw-ink);color:var(--bw-cream);text-decoration:none;border-radius:10px;padding:6px 6px 6px 18px;font:500 13px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;transition:transform .25s,background .25s}
 .bw-btn i{display:grid;place-items:center;width:36px;height:36px;border-radius:7px;background:var(--bw-or);color:var(--bw-ink);font-style:normal;transition:transform .25s}
 .bw-btn:hover{transform:translateY(-1px)}.bw-btn:hover i{transform:rotate(-45deg)}
 .bw-fine{margin:12px 0 0;text-align:center;font-size:13px;color:var(--bw-mut)}

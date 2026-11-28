@@ -168,3 +168,24 @@ body.bwx-on #subscriptions .tbl-wrap,body.bwx-on #subscriptions table{display:no
 .bwx-av{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;overflow:hidden;background:#0b0b0b;color:#f4efe8;font:600 24px "Inter Tight",sans-serif}.bwx-av img{width:100%;height:100%;object-fit:cover}
 .bwx-photo b{display:block;font:600 16px "Inter Tight",sans-serif}.bwx-photo small{display:block;color:rgba(11,11,11,.55)}.bwx-pa{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}.bwx-pa .bwx-btn{padding:8px 12px;font-size:13px}
 .pa-me img{object-fit:cover}
+/* ===== uniform controls (one system: r10, Geist Mono 13 uppercase) ===== */
+.btn{border-radius:10px!important;font:600 13px/1 "Geist Mono",monospace!important;text-transform:uppercase;letter-spacing:.02em;min-height:40px}
+.btn--sm{min-height:36px!important;padding-top:0!important;padding-bottom:0!important}
+.btn--icon{min-height:40px}
+.bwx-btn{border-radius:10px;font:600 13px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;min-height:40px;padding:0 14px;justify-content:center}
+.bwx-btn.bwx-pay{font-weight:700}
+.bwx-pa .bwx-btn{min-height:36px;padding:0 12px;font-size:12px}
+.st__cta{border-radius:10px;min-height:36px;font-size:12px;font-weight:600}
+[data-file-share]{border-radius:10px!important;min-height:36px;font-size:12px!important}
+.bwx-stat,.st{border-radius:16px!important}
+.card,.bwx-sub{border-color:rgba(12,12,12,.1)!important}
+.bwx-stat,.bwx-oc,.bwx-photo{border-color:rgba(12,12,12,.1)!important}
+select,input,textarea{border-radius:10px}
+/* login / signup / reset */
+html body button.au-btn,html body a.au-btn{border-radius:10px!important;min-height:48px;font:600 13px/1 "Geist Mono",monospace!important;text-transform:uppercase;letter-spacing:.02em}
+html body button.cc__btn{border-radius:10px!important;font:600 12px/1 "Geist Mono",monospace!important;text-transform:uppercase;min-height:40px}
+.au-field input,.au-field select{border-radius:10px!important}
+html body .au-eye{border-radius:10px!important}
+html body .pa-logout,html body .pa-pay{font-family:"Geist Mono",monospace!important;font-size:13px!important;letter-spacing:.02em}
+html body button.au-btn,html body a.au-btn{height:48px!important}html body .au-btn *,html body .cc__btn *{font:inherit!important}html body .cc__btn{font-family:"Geist Mono",monospace!important}
+.st__media img,.st__img img,.st img{filter:grayscale(1) sepia(.18) contrast(.95)}

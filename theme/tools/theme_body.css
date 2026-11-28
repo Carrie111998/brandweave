@@ -1,6 +1,6 @@
 :root{--background:37 38% 94%;--foreground:0 0% 4%;--card:37 40% 97%;--card-foreground:0 0% 4%;--popover:37 40% 97%;--popover-foreground:0 0% 4%;--primary:14 100% 55%;--primary-foreground:0 0% 100%;--secondary:37 25% 89%;--secondary-foreground:0 0% 4%;--muted:37 25% 90%;--muted-foreground:30 6% 36%;--accent:14 100% 55%;--accent-foreground:0 0% 100%;--destructive:0 72% 45%;--destructive-foreground:0 0% 100%;--border:0 0% 4% / .14;--input:0 0% 4% / .18;--ring:14 100% 55%;--radius:.75rem;
 --ink:#0b0b0b;--paper:#f4efe8;--blue:#ff4d1c;--muted:rgb(11 11 11 / .66);--line:rgb(11 11 11 / .14);
---c-tech:#ff4d1c;--c-navy:#0b0b0b;--c-grey:#f4efe8;--c-white:#fff;--btn-blue:#ff4d1c;--btn-dark:#0b0b0b;--btn-radius:12px;
+--c-tech:#ff4d1c;--c-navy:#0b0b0b;--c-grey:#f4efe8;--c-white:#fff;--btn-blue:#ff4d1c;--btn-dark:#0b0b0b;--btn-radius:10px;
 --labsus:radial-gradient(120% 90% at 12% 85%,rgb(255 77 28 / .95) 0%,rgb(255 77 28 / .55) 28%,transparent 60%),linear-gradient(135deg,#ff4d1c 0%,#0b0b0b 55%,#0b0b0b 100%);
 --font-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-heading:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-title:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-body:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 html,body{background:#f4efe8;color:#0b0b0b}
@@ -17,19 +17,19 @@ h1,.page-title{line-height:.92!important}
 #site-header .logo-link,#mobile-menu .bw-logo,.ff .bw-logo{color:#f4efe8}
 .nav-desktop a:not([data-auth-cta]){font-family:"Geist Mono",ui-monospace,monospace!important;font-size:12px!important;letter-spacing:.06em!important;color:#f4efe8!important;opacity:.92;text-transform:uppercase}
 .nav-desktop a:not([data-auth-cta]):hover,.nav-desktop a[aria-current="page"]{color:#ff4d1c!important;opacity:1}
-.nav-desktop [data-auth-cta]{display:inline-flex!important;align-items:center;gap:14px;background:#f4efe8!important;color:#0b0b0b!important;border:0!important;border-radius:12px!important;padding:8px 8px 8px 18px!important;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.nav-desktop [data-auth-cta]{display:inline-flex!important;align-items:center;gap:14px;background:#f4efe8!important;color:#0b0b0b!important;border:0!important;border-radius:10px!important;padding:8px 8px 8px 18px!important;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .nav-desktop [data-auth-cta]::after{content:"↘";display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#ff4d1c;color:#0b0b0b;font-size:15px;line-height:1}
 .nav-desktop [data-auth-cta]:hover{background:#fff!important}
-.nav-toggle{border-color:rgba(244,239,232,.3)!important;color:#f4efe8;border-radius:12px!important}
+.nav-toggle{border-color:rgba(244,239,232,.3)!important;color:#f4efe8;border-radius:10px!important}
 #mobile-menu{background:#0b0b0b!important;color:#f4efe8}
 #mobile-menu a{color:#f4efe8}
 #mobile-menu .border-border{border-color:rgba(244,239,232,.16)!important}
 #mobile-menu .text-muted-foreground,#mobile-menu a.font-mono{color:rgba(244,239,232,.6)!important}
 #mobile-menu button{color:#f4efe8;border-color:rgba(244,239,232,.3)!important}
-#mobile-menu [data-auth-cta]{background:#f4efe8!important;color:#0b0b0b!important;border:0!important;border-radius:12px!important}
+#mobile-menu [data-auth-cta]{background:#f4efe8!important;color:#0b0b0b!important;border:0!important;border-radius:10px!important}
 main{padding-top:104px!important}
 /* ---- buttons / cards ---- */
-.btn-r,[class*="btn"],button.cc__btn{border-radius:12px!important}
+.btn-r,[class*="btn"],button.cc__btn{border-radius:10px!important}
 a.btn-r.bg-primary,.btn-primary{background:#ff4d1c!important;color:#0b0b0b!important}
 /* ---- footer: dark rounded block with big wordmark ---- */
 .ff{margin:12px!important;border-radius:28px!important;overflow:hidden;background:#0b0b0b!important;color:#f4efe8!important}
