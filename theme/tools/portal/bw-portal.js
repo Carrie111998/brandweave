@@ -22,7 +22,9 @@
     chat.className='bwp-ic';t.appendChild(chat);
     var bell=document.querySelector('.pa-shell>button.notif-fab')||t.querySelector('.bell');if(bell){bell.classList.remove('chat-fab','notif-fab');bell.classList.add('bwp-ic');t.appendChild(bell)}
     var me=document.querySelector('.pa-side .pa-me'),side=document.getElementById('pa-side');if(me&&side)side.insertBefore(me,side.firstChild)}
-  function run(){topbar();rename();grid();adminNote()}
+  function meEmail(){var me=document.querySelector('.pa-side .pa-me');if(!me||/@/.test(me.textContent))return;var em='';try{var t=JSON.parse(localStorage.getItem('sb-rlcijvatywomigbxizop-auth-token')||'{}');em=(t.user&&t.user.email)||''}catch(x){}
+    if(!em)return;var tx=me.querySelector('small,p:last-child,span:last-child');var el=document.createElement('small');el.className='bwp-em';el.textContent=em;(tx&&tx.parentElement||me).appendChild(el)}
+  function run(){meEmail();topbar();rename();grid();adminNote()}
   fetch('/cms-api/get.php',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){D=j;run()}).catch(function(){});
   var pend=0;new MutationObserver(function(){if(pend)return;pend=setTimeout(function(){pend=0;run()},200)}).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
