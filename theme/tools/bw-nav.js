@@ -9,6 +9,11 @@
   var DASH=null;
   try{var raw=localStorage.getItem('sb-rlcijvatywomigbxizop-auth-token');if(raw){var j=JSON.parse(raw);var exp=j&&(j.expires_at||(j.currentSession&&j.currentSession.expires_at));var em=j&&j.user&&j.user.email;
     if(j&&(j.access_token||j.currentSession)&&(!exp||exp*1000>Date.now()-7*864e5))DASH=(em&&em.toLowerCase()==='admin@brandweave.digital')?'/admin.html':'/account.html';}}catch(e){}
+  // restore SVG icon sprites if the page engine removed them (keeps logo mark and button arrows visible)
+  function sprites(){var t=document.getElementById('bw-sprites-tpl');if(!t)return;var first=t.content.querySelector('[id]');if(!first||document.querySelector('body #'+CSS.escape(first.id)))return;
+    var d=document.getElementById('bw-sprites');if(!d){d=document.createElement('div');d.id='bw-sprites';d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden;bottom:0;left:0';}
+    d.innerHTML=t.innerHTML;document.body.appendChild(d)}
+  sprites();new MutationObserver(function(){sprites()}).observe(document.documentElement,{childList:true,subtree:false});setInterval(sprites,1500);
   var css=
   '[data-framer-name="Nav"] a[name="CTA"]{background-color:#ff4d1d!important}'+
   '[data-framer-name="Nav"] a[name="CTA"] [data-framer-name="Icon Tile"]{background-color:#f4efe8!important}'+

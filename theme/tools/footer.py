@@ -41,3 +41,13 @@ for i in '1234': shutil.copy(f'{here}/procbg/proc-{i}.webp',f'{root}/media/proce
 for d in glob.glob(root+'/work/*/'):
     shutil.rmtree(d)
 print('work detail pages removed')
+# keep a protected copy of the SVG icon sprites (Framer clears #svg-templates on some breakpoints)
+n=0
+for p in glob.glob(root+'/**/*.html',recursive=True):
+    s=open(p,encoding='utf8').read()
+    if 'bw-sprites-tpl' in s: continue
+    m=re.search(r'<div id="svg-templates"[^>]*>(.*?)</div>',s,re.S)
+    if not m or 'id="svg-' not in m.group(1): continue
+    s=s.replace('</head>','<template id="bw-sprites-tpl">'+m.group(1)+'</template></head>',1)
+    open(p,'w',encoding='utf8').write(s); n+=1
+print('sprite backup added to',n)
