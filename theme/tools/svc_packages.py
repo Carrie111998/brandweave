@@ -91,3 +91,32 @@ FAQS={
   ('Do you create videos or reels?','Our plans focus on static posts and carousels. Contact us if you need video and we’ll tell you whether we can help.'),
   ('Can I cancel any time?','Yes. Monthly plans are billed at the start of each month with no long-term contract.')],
 }
+
+SERVICES.append(dict(slug='startup-launch-kit',name='Startup Launch Kit',detail='Startup - Detail',clone_from='Website - Detail',num='05',
+  title='Startup Launch Kit — Brand, Website & Launch Package | Brandweave',
+  desc='Everything a new business needs to launch: logo, website, domain, business email, hosting and launch content in one package. Kits starting from $449.',
+  period='/one-time',
+  lead='Your business, launched properly from day one — brand, website, email and launch content in one package.',
+  body='Starting a business is exciting — and overwhelming. The Startup Launch Kit combines all our services for students, young entrepreneurs and first-time founders: visual identity, web design & development, search visibility and launch content, in one affordable package. We guide you through every step so you can focus on your idea.',
+  included=['Free startup consultation','Free domain, business email & hosting for 1 year','Logo and brand colours','Launch-ready website','Launch social media posts'],
+  image='/media/work-zypher.webp',
+  sub='Three kits that bring your brand, website and launch content together. Pick one, or talk to us and we’ll shape it around you.',
+  packages=[
+   dict(aud='For testing an idea',name='Launch',blurb='For founders testing an idea or launching a side business.',price='$449',was='',save='',cta='Start with Launch',
+        feats=['Free 30-min startup consultation','Free domain for 1 year','Free business email (1 account)','Free Hostinger hosting for 1 year','Logo & colour palette','1-page landing website','Social media profile kit','8 launch posts (static)']),
+   dict(aud='For young businesses',name='Grow',blurb='For young businesses ready to launch with confidence.',price='$899',was='',save='',cta='Choose Grow',popular=True,
+        feats=['Free 30-min startup consultation','Free domain for 1 year','Free business email (3 accounts)','Free Hostinger hosting for 1 year','Free Google Business Profile setup','Logo & mini brand guide','Up to 5-page website','Basic SEO setup','12 launch posts (static)']),
+   dict(aud='For ambitious founders',name='Scale',blurb='For ambitious founders preparing to grow and pitch.',price='$1,599',was='',save='',cta='Go for Scale',
+        feats=['Free 30-min startup consultation','Free domain for 1 year','Free business email (5 accounts)','Free Hostinger hosting for 1 year','Free 1:1 mentoring call after launch','Full brand identity','Up to 10-page website or small store','Search visibility setup (SEO & AI search)','1 month of social media (20 posts)','Pitch deck template']),
+  ],
+  note='Every Startup Launch Kit can be paid in 2 instalments: 50% to start and 50% at launch. Free domain, email and hosting renew at standard provider rates after the first year. All prices in USD.'))
+FAQS['startup-launch-kit']=[
+  ('What is included in the Startup Launch Kit?','Every kit combines a logo and brand basics, a website, a free domain, business email and Hostinger hosting for the first year, and launch social media content. The Grow and Scale kits add search visibility setup, more pages and extra support.'),
+  ('Who is the Startup Launch Kit for?','Students, young entrepreneurs and first-time founders who want a brand, website, business email and social presence in one affordable package.'),
+  ('Can I pay in instalments?','Yes. Every kit can be paid in 2 instalments: 50% to start and 50% at launch.'),
+  ('How long does it take to launch?','It depends on the kit and how quickly you send us content and feedback. The timeline is set out in your quotation before work begins.'),
+  ('Do I need a registered business before I start?','Not to begin the design work. Registration rules differ in every country, so check the requirements for your business with the relevant authority, and tell us if you need your registration details on the website.'),
+  ('Can you build my brand and website in more than one language?','Yes. Tell us which languages you need and we will plan the logo and website layouts for each.'),
+  ('What happens after the first year of free hosting and domain?','The domain, email and hosting renew at the provider’s standard rates. We remind you before anything renews.'),
+  ('Can I upgrade later?','Yes. You can add services such as Search Visibility or monthly Content Creatives as your business grows.'),
+]

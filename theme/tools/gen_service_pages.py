@@ -34,7 +34,7 @@ def pricing(svc):
  <div class="bw-head">
   <p class="bw-eyebrow">[ Packages &amp; pricing ]</p>
   <h2 id="bw-ph">Choose your package<span class="bw-dot">.</span></h2>
-  <p class="bw-sub">Three clear packages for {e(svc['name'].lower())}. Pick one, or talk to us and we’ll shape it around you.</p>
+  <p class="bw-sub">{e(svc.get('sub') or 'Three clear packages for '+svc['name'].lower()+'. Pick one, or talk to us and we’ll shape it around you.')}</p>
  </div>
  <div class="bw-grid">{''.join(card(p,svc) for p in svc['packages'])}</div>
  <p class="bw-note">{e(svc['note'])}</p>
@@ -49,6 +49,29 @@ def faq(svc):
   <a class="bw-btn bw-btn-inline" href="/contact"><span>Ask a question</span><i>{ARROW}</i></a></div>
  <div class="bw-faq-r">{items}</div>
 </section>'''
+
+
+def make_detail_from(sec,svc,soup):
+    """Turn a copy of an existing detail section into the section for a service that has none."""
+    sec['data-framer-name']=svc['detail']
+    h2=sec.find('h2'); spans=h2.find_all('span',recursive=False)
+    word_style=spans[0].find('span')['style'] if spans and spans[0].find('span') else ''
+    spans[0].clear()
+    for k,w in enumerate(svc['name'].split()):
+        if k: spans[0].append(' ')
+        t=soup.new_tag('span',style=word_style); t.string=w; spans[0].append(t)
+    h6=sec.find('h6'); (h6.find('span') or h6).string=svc['lead']
+    d=sec.find(attrs={'data-framer-name':'Description'}); d.find('p').string=svc['body']
+    for k in range(1,7):
+        r=sec.find(attrs={'data-framer-name':f'Row Text {k}'})
+        if not r: continue
+        if k<=len(svc['included']): r.find('p').string=svc['included'][k-1]
+        else: r.find_parent(attrs={'data-framer-name':f'Row {k}'}).decompose()
+    img=sec.find('img')
+    if img:
+        img['src']='https://brandweave.digital'+svc['image']; img['alt']=svc['name']
+        if img.has_attr('srcset'): del img['srcset']
+    return sec
 
 def strip_appear(el):
     for a in el.find_all(lambda t: t.has_attr('data-framer-appear-id') or re.search(r'opacity:\s*0(\.0+1)?\s*(;|$)',t.get('style',''))):
@@ -86,6 +109,8 @@ def build(svc,others):
     rootdiv=main.find('div',class_='framer-F4O9y')
     inner=rootdiv.find('div',class_='framer-dKZj7')
     keep_detail=inner.find(attrs={'data-framer-name':svc['detail']})
+    if keep_detail is None and svc.get('clone_from'):
+        keep_detail=make_detail_from(inner.find(attrs={'data-framer-name':svc['clone_from']}),svc,soup)
     process=inner.find(attrs={'data-framer-name':'Process'})
     for c in list(inner.find_all(recursive=False)):
         if c is keep_detail or c is process: continue

@@ -5,6 +5,7 @@ cd $S && python3 -I tools/build_site.py
 python3 -I tools/content.py deploy3 >/dev/null
 python3 -I tools/globalize.py deploy3
 python3 -I tools/svc_images.py deploy3
+python3 -I tools/testimonial_logos.py deploy3
 python3 -I tools/svc_common.py deploy3
 python3 -I tools/process.py deploy3
 python3 -I tools/remove_sections.py deploy3

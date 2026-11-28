@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+body{margin:0;background:#888}
+.t{width:1200px;height:1200px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:"Inter Tight",sans-serif}
+.cap{position:absolute;left:0;right:0;text-align:center;bottom:150px;font:500 30px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.grain:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,#ffffff22,transparent 45%);pointer-events:none}
+/* Halden */
+#halden{background:#ff4d1d;color:#0b0b0b}
+#halden .w{font-weight:700;font-size:190px;letter-spacing:-.07em}
+#halden .w i{font-style:normal;display:inline-block;width:46px;height:46px;border-radius:50%;background:#0b0b0b;margin-left:8px;vertical-align:baseline}
+/* Norra */
+#norra{background:#0b0b0b;color:#f4efe8}
+#norra .w{font-weight:800;font-size:150px;letter-spacing:-.05em}
+#norra .w b{color:#ff4d1d;font-weight:800;margin:0 6px}
+/* Orbit */
+#orbit{background:#f4efe8;color:#0b0b0b}
+#orbit .w{display:flex;align-items:center;gap:40px;transform:scale(.8)}
+#orbit .ring{width:230px;height:230px;border-radius:50%;border:34px solid #0b0b0b;box-sizing:border-box;position:relative}
+#orbit .ring:after{content:"";position:absolute;width:62px;height:62px;border-radius:50%;background:#ff4d1d;right:-44px;top:-26px}
+#orbit .tx{font-weight:800;font-size:140px;line-height:.86;letter-spacing:-.05em}
+#orbit .tx small{display:block;font:500 46px "Geist Mono",monospace;letter-spacing:.32em;margin-top:22px}
+/* Pulse */
+#pulse{background:radial-gradient(circle at 70% 30%,#ff4d1d 0,#a3260a 38%,#0b0b0b 80%);color:#f4efe8}
+#pulse .w{text-align:left;transform:scale(.72)}
+#pulse .w .p{font-weight:700;font-size:260px;letter-spacing:-.07em;line-height:.9;display:flex;align-items:center}
+#pulse .w svg{margin-right:20px}
+#pulse .w small{display:block;font:500 46px "Geist Mono",monospace;letter-spacing:.42em;margin:18px 0 0 12px}
+/* Ember */
+#ember{background:#151515;color:#f4efe8}
+#ember .w{font-family:"Instrument Serif",serif;font-style:italic;font-size:250px;letter-spacing:-.03em;line-height:1}
+#ember .w span{color:#ff4d1d}
+#ember .glow{position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(closest-side,#ff4d1d66,transparent);left:220px;top:260px;filter:blur(20px)}
+</style></head><body>
+<div class="t grain" id="halden"><div class="w">halden<i></i></div><div class="cap">Halden</div></div>
+<div class="t grain" id="norra"><div class="w" style="text-align:center;line-height:.9">NORRA<b>/</b><br>LABS</div><div class="cap" style="color:#f4efe8">Norra Labs</div></div>
+<div class="t" id="orbit"><div class="w"><div class="ring"></div><div class="tx">ORBIT<small>RECORDS</small></div></div><div class="cap">Orbit Records</div></div>
+<div class="t" id="pulse"><div class="w"><div class="p"><svg width="170" height="170" viewBox="0 0 100 100" fill="none" stroke="#f4efe8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M6 54h20l10-26 16 50 12-36 8 12h22"/></svg>Pulse</div><small>FINANCE</small></div><div class="cap">Pulse Finance</div></div>
+<div class="t" id="ember"><div class="glow"></div><div class="w" style="position:relative">ember<span>.</span></div><div class="cap" style="color:#f4efe8">Ember Energy</div></div>
+</body></html>

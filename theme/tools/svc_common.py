@@ -21,6 +21,7 @@ for sec,(old,new,hid,meta,cta,slug) in ROWS.items():
     for i,n in enumerate(new):
         if old[i]!=n: pairs.append((old[i],n))
     pairs.append((cta,'View all packages'))
+pairs.append(('(4 services ↓)','(5 services ↓)'))
 css='<style id="bw-svc-common">'+','.join('.'+c for c in hide)+'{display:none!important}</style>'
 nf=0
 for p in glob.glob(root+'/framerusercontent.com/**/*.mjs',recursive=True)+[root+'/services/index.html']:
