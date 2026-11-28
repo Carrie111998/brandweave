@@ -26,4 +26,5 @@ python3 -I tools/footer.py deploy3
 python3 -I tools/cms_defaults.py deploy3
 python3 -I tools/install_cms.py deploy3
 python3 -I tools/gen_blog_templates.py deploy3
+python3 -I tools/install_portal.py deploy3
 echo BUILD OK
