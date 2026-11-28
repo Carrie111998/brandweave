@@ -23,7 +23,7 @@ def card(p,svc):
   <h3 class="bw-name">{e(p['name'])}</h3>
   <p class="bw-blurb">{e(p['blurb'])}</p>
   <div class="bw-price"><span class="bw-amt">{e(p['price'])}</span><span class="bw-per">{e(svc['period'])}</span></div>
-  <a class="bw-btn" href="/contact"><span>{e(p['cta'])}</span><i>{ARROW}</i></a>
+  <a class="bw-btn" href="/contact?service={svc['slug']}&amp;package={e(p['name'])}#quote"><span>{e(p['cta'])}</span><i>{ARROW}</i></a>
   <p class="bw-fine">{'Month-to-month · Cancel anytime' if svc['period']=='/month' else 'Fixed price · No hidden costs'}</p>
  </div>
  <div class="bw-feats"><p class="bw-fh">What’s included</p><ul>{''.join(feat(f) for f in p['feats'])}</ul></div>

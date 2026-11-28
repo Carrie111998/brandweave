@@ -75,3 +75,39 @@
 .bw-qa p{margin:0;font-size:17px;line-height:1.55;color:var(--bw-mut);letter-spacing:-.01em}
 @media (max-width:1000px){.bw-faq{grid-template-columns:1fr;gap:40px}.bw-faq-l{position:static}}
 @media (max-width:809px){.bw-faq{padding:72px 16px 80px}.bw-q summary{gap:16px;padding:18px 0}.bw-qa{padding:0 0 22px 32px}.bw-qi{width:34px;height:34px}}
+/* Contact forms */
+@media (min-width:1000px){.bw-cwrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;gap:72px!important;align-items:start!important}.bw-cwrap>.cf{margin-top:56px}}
+.cf{width:100%;box-sizing:border-box;font-family:"Inter Tight",sans-serif;color:var(--bw-ink);background:#fff;border:1px solid var(--bw-line);border-radius:22px;padding:8px;box-shadow:0 18px 40px -28px #0b0b0b40}
+.cf-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bw-bg);border-radius:15px;padding:5px}
+.cf-tabs button{border:0;background:transparent;border-radius:11px;padding:13px 10px;font:500 13px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;color:var(--bw-mut);cursor:pointer;transition:background .2s,color .2s}
+.cf-tabs button[aria-selected=true]{background:var(--bw-ink);color:var(--bw-cream);box-shadow:0 6px 14px -8px #0b0b0b99}
+.cf-form,.cf-done{padding:26px 22px 22px}
+.cf-intro{margin:0 0 22px;font-size:16px;line-height:1.5;color:var(--bw-mut)}
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.cf-f{display:flex;flex-direction:column;gap:8px;min-width:0}.cf-full{grid-column:1/-1}
+.cf-l{font:400 12px/1.2 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;color:var(--bw-mut)}.cf-l i{color:var(--bw-or);font-style:normal}
+.cf input:not([type=file]),.cf select,.cf textarea{width:100%;box-sizing:border-box;border:1px solid var(--bw-line);background:var(--bw-bg);border-radius:10px;padding:13px 14px;font:400 16px/1.4 "Inter Tight",sans-serif;color:var(--bw-ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
+.cf select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%230b0b0b' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.cf select:disabled{opacity:.55}
+.cf textarea{resize:vertical;min-height:130px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--bw-ink);background:#fff;box-shadow:0 0 0 3px #ff4d1d26}
+.cf [aria-invalid=true]{border-color:var(--bw-or)!important;background:#fff4f0!important}
+.cf-drop{display:flex;align-items:center;gap:14px;border:1.5px dashed #0b0b0b33;border-radius:12px;padding:16px;background:var(--bw-bg);cursor:pointer;transition:border-color .2s,background .2s;color:var(--bw-ink)}
+.cf-drop:hover,.cf-drop.on{border-color:var(--bw-or);background:#fff4f0}
+.cf-drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cf-drop-t{font-size:15px;line-height:1.4}.cf-drop-t b{font-weight:600;text-decoration:underline;text-underline-offset:3px}.cf-drop-t small{color:var(--bw-mut);font-size:12.5px}
+.cf-files{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.cf-files li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:var(--bw-bg);font-size:14px}
+.cf-files li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cf-files small{font:400 11px "Geist Mono",monospace;color:var(--bw-mut)}
+.cf-files button{border:0;background:transparent;cursor:pointer;color:var(--bw-mut);font-size:13px}
+.cf-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.cf-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.cf-msg{margin:0;font-size:14px;line-height:1.4;color:var(--bw-mut)}.cf-msg.err{color:#c8350f}
+.cf-submit{margin-top:0;border:0;cursor:pointer;gap:18px;min-width:220px}
+.cf-submit.busy{opacity:.6;pointer-events:none}
+.cf-done{text-align:center;padding:56px 24px}
+.cf-done-i{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--bw-or);color:var(--bw-ink);font-size:24px;font-weight:700}
+.cf-done h3{margin:18px 0 8px;font-size:34px;font-weight:600;letter-spacing:-.045em}.cf-done p{margin:0 auto 22px;max-width:380px;color:var(--bw-mut);line-height:1.5}
+.cf-again{border:1px solid var(--bw-line);background:var(--bw-bg);border-radius:10px;padding:12px 18px;font:500 12px "Geist Mono",monospace;text-transform:uppercase;cursor:pointer}
+@media (max-width:999px){.bw-cwrap>.cf{margin-top:40px}}
+@media (max-width:600px){.cf-grid{grid-template-columns:1fr}.cf-form{padding:22px 14px 16px}.cf-foot{flex-direction:column-reverse;align-items:stretch}.cf-submit{min-width:0}.cf-tabs button{font-size:11.5px;padding:12px 6px}}

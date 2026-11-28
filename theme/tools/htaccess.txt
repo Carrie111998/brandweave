@@ -19,6 +19,7 @@ RewriteRule ^cms/bw/([A-Za-z0-9._-]+\.framercms)$ cms/range.php?f=$1 [QSA,L]
 # Old URLs -> the matching page of the new site (keeps existing links and rankings working)
 RewriteRule ^blog/?$ https://brandweave.digital/blogs [L,R=301]
 RewriteRule ^blog/([A-Za-z0-9-]+)\.html$ https://brandweave.digital/blogs/$1 [L,R=301]
+RewriteRule ^forms/data(/.*)?$ - [F,L]
 RewriteRule ^blog/.+$ https://brandweave.digital/blogs [L,R=301]
 RewriteRule ^services\.html$ https://brandweave.digital/services [L,R=301]
 RewriteRule ^services/development\.html$ https://brandweave.digital/services/web-design [L,R=301]

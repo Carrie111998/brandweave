@@ -14,5 +14,6 @@ cd .. && python3 -I tools/finish_site.py
 cp tools/range.php deploy3/cms/range.php
 python3 -I tools/portal_labels.py deploy3
 python3 -I tools/gen_service_pages.py deploy3
+python3 -I tools/gen_contact.py deploy3
 python3 -I tools/post_services.py deploy3
 echo BUILD OK
