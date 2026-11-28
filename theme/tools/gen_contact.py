@@ -63,7 +63,7 @@ main=soup.find(id='main')
 for k in list(main.attrs):
     if k.startswith('data-framer'): del main[k]
 for c in main.find_all(attrs={'data-framer-name':re.compile('^Lenis')}): c.decompose()
-studio=main.find('div',class_='framer-puoc31')
+studio=main.find('div',class_='framer-1e518hy')
 if studio: studio.decompose()
 left=main.find('div',class_='framer-1ks6g9s'); wrap=left.parent
 wrap['class']=wrap.get('class',[])+['bw-cwrap']
