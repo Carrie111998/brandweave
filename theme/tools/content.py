@@ -42,7 +42,7 @@ for a,b in [("01 — Sprint","01 — One-time package"),("One focused problem, s
   ("A two to three week engagement for a naming sprint, a positioning reset or a campaign idea. Small team, quick decisions.","Websites, logos and brand identities delivered as clear packages, with launch pricing for our first 5 customers on each package."),
   ("2–3 weeks","Fixed price"),("02 — Full brand","02 — Startup Kit"),("From first workshop to launch day.","Brand, website and launch in one."),
   ("Strategy, identity, website and launch assets delivered by one senior team, with no handoffs in between.","Logo, website, business email and launch posts from one team, for students and first-time founders. Pay 50% to start and 50% at launch."),
-  ("8–14 weeks","From $449"),("03 — Partnership","03 — Monthly plan"),("Ongoing support after launch.","Ongoing support, month to month."),
+  ("8–14 weeks","Starting from $449"),("03 — Partnership","03 — Monthly plan"),("Ongoing support after launch.","Ongoing support, month to month."),
   ("A monthly retainer for teams that need regular design, motion and web updates without hiring in-house.","SEO & GEO and social media plans with no long contracts. Change or stop whenever your needs change.")]: add(a,b)
 # ---- Legal page (text from the old privacy policy and service terms; adapted to what this site actually does)
 add("Template placeholder text. Replace every section with your own policies, reviewed by a qualified adviser. This page is not legal advice.",
@@ -91,7 +91,7 @@ for p in glob.glob(root+'/**/*',recursive=True):
 print(len(M),'rules;',len(cnt),'matched')
 print([k for k in [m[0][:40] for m in M] if k not in cnt])
 # ---- word-split headings in the server-rendered HTML (each word is its own span)
-SEQ=[(['Brand','Websites'],['Development']),(['Visual','Branding'],['Branding']),(['Web','Design','&amp;','Dev'],['SEO','&amp;','GEO']),(['Motion','Systems'],['Social','Media'])]
+SEQ=[(['Brand','Websites'],['Website']),(['Visual','Branding'],['Branding']),(['Web','Design','&amp;','Dev'],['SEO','&amp;','GEO']),(['Motion','Systems'],['Social','Media'])]
 def reseq(s,olds,news):
     sp=r'<span style="[^"]*">'
     pat=r'(?:'+sp+re.escape(olds[0])+r'</span>)'+''.join(r' (?:'+sp+re.escape(w)+r'</span>)' for w in olds[1:])
