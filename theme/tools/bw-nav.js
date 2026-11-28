@@ -38,9 +38,11 @@
   '.bwsub{display:flex;flex-direction:column;gap:0;width:calc(100vw - 56px);max-width:440px;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .25s ease,margin .35s ease;margin:0}'+
   '.bwsub.on{max-height:400px;opacity:1;margin:6px 0 10px}'+
   '.bwsub a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;color:#f4efe8;text-decoration:none;font:400 13px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid #f4efe814}.bwsub a span:last-child{color:#ff4d1d;white-space:nowrap}'+
-  '.bwmp{position:fixed;inset:0;z-index:2147483001;background:#0b0b0b;display:none;flex-direction:column;padding:96px 24px 32px;font-family:"Inter Tight",sans-serif;overflow:auto}.bwmp.on{display:flex}.bwmp .big{color:#f4efe8;text-decoration:none;font-size:40px;font-weight:600;letter-spacing:-.05em;padding:8px 0}'+
-  '.bwmp .cta{margin-top:18px;align-self:flex-start;display:inline-flex;align-items:center;gap:16px;background:#ff4d1d;color:#0b0b0b;text-decoration:none;border-radius:10px;padding:8px 8px 8px 18px;font:500 13px "Geist Mono",monospace;text-transform:uppercase}.bwmp .cta i{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:#f4efe8;font-style:normal}'+
-  '.bwmp .x{position:absolute;top:28px;right:28px;width:44px;height:44px;border-radius:10px;background:#f4efe8;color:#0b0b0b;border:0;font-size:22px}';
+  '.bwmp{position:fixed;top:66px;left:10px;right:10px;z-index:2147483000;background:rgba(11,11,11,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:0 0 14px 14px;box-shadow:0 30px 40px -20px rgba(0,0,0,.25);display:none;flex-direction:column;align-items:flex-start;padding:22px 18px 28px;font-family:"Inter Tight",sans-serif;max-height:calc(100vh - 86px);overflow:auto}.bwmp.on{display:flex}'+
+  '.bwmp .big{color:#f4efe8;text-decoration:none;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.04em;padding:1px 0}.bwmp .big.or{color:#ff4d1d}'+
+  'body.bwm-open [data-framer-name=Bar]{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}'+
+  'body.bwm-open [data-framer-name="Menu Button"] [data-framer-name=Top],body.bwm-open [data-framer-name="Menu Button"] [data-framer-name=Bottom]{top:calc(50% - 1px)!important;bottom:auto!important;transition:transform .25s}'+
+  'body.bwm-open [data-framer-name="Menu Button"] [data-framer-name=Top]{transform:rotate(45deg)!important}body.bwm-open [data-framer-name="Menu Button"] [data-framer-name=Bottom]{transform:rotate(-45deg)!important}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   function subHTML(){return S.map(function(s){return '<a href="'+s[2]+'"><span>'+s[1]+'</span><span>'+s[3]+'</span></a>'}).join('')}
   // ---- desktop dropdown ----
@@ -151,12 +153,17 @@
   window.__bwbind=bind;function start(){bind();setTimeout(function(){kitServicesPage();kitHome()},1200);mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-framer-name']})}
   // static pages (no Framer runtime): own phone menu
   if(!FR){
-    document.addEventListener('click',function(ev){var m=ev.target.closest&&ev.target.closest('[data-framer-name="Menu Button"]');if(!m)return;ev.preventDefault();
-      var p=document.querySelector('.bwmp');if(!p){p=document.createElement('div');p.className='bwmp';
-        p.innerHTML='<button class="x" aria-label="Close menu">✕</button><a class="big" href="/work">Work</a><div class="bwrow"><a class="big" href="/services">Services</a></div><a class="big" href="/blogs">Blog</a><a class="big" href="/contact">Contact</a><a class="cta" href="'+(DASH||'/signup.html')+'"><span>'+(DASH?'Dashboard':'Signup')+'</span><i>'+AR+'</i></a>';
-        document.body.appendChild(p);p.querySelector('.x').onclick=function(){p.classList.remove('on')};
-        var row=p.querySelector('.bwrow');var box=row.firstChild;row.parentNode.insertBefore(box,row);row.parentNode.removeChild(row);mountMobile(p,box)}
-      p.classList.add('on')});
+    var close=function(){var p=document.querySelector('.bwmp');if(p)p.classList.remove('on');document.body.classList.remove('bwm-open')};
+    document.addEventListener('click',function(ev){var m=ev.target.closest&&ev.target.closest('[data-framer-name="Menu Button"]');var p=document.querySelector('.bwmp');
+      if(!m){if(p&&p.classList.contains('on')&&!ev.target.closest('.bwmp'))close();return}
+      ev.preventDefault();
+      if(!p){p=document.createElement('div');p.className='bwmp';
+        p.innerHTML='<a class="big" href="/work">Work</a><div class="bwrow"><a class="big" href="/services">Services</a></div><a class="big" href="/blogs">Blog</a><a class="big" href="/contact">Contact</a><a class="big or" href="'+(DASH||'/signup.html')+'">'+(DASH?'Dashboard':'Signup')+'</a>';
+        document.body.appendChild(p);
+        var row=p.querySelector('.bwrow');var box=row.firstChild;row.parentNode.insertBefore(box,row);row.parentNode.removeChild(row);mountMobile(p,box);
+        p.addEventListener('click',function(e){if(e.target.closest('a[href]')&&!e.target.closest('.bwtg'))close()})}
+      if(p.classList.contains('on'))close();else{p.classList.add('on');document.body.classList.add('bwm-open')}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
