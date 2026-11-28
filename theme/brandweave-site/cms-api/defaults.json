@@ -1,0 +1,704 @@
+{
+ "version": 1,
+ "home": {
+  "about_photo": "",
+  "logos": [
+   {
+    "name": "halden",
+    "img": ""
+   },
+   {
+    "name": "NORRA/LABS",
+    "img": ""
+   },
+   {
+    "name": "Pulse",
+    "img": ""
+   },
+   {
+    "name": "ORBIT RECORDS",
+    "img": ""
+   },
+   {
+    "name": "ember",
+    "img": ""
+   },
+   {
+    "name": "FIELDNOTE",
+    "img": ""
+   },
+   {
+    "name": "Kiln&Co",
+    "img": ""
+   },
+   {
+    "name": "VELA",
+    "img": ""
+   }
+  ],
+  "testimonials": [
+   {
+    "logo": "/media/client-halden.webp",
+    "title": "Quiet confidence in every decision.",
+    "message": "We arrived unsure of what we needed and left with a direction that felt obvious in hindsight. Nothing was rushed, and nothing was wasted.",
+    "name": "Ines Albarran",
+    "company": "Founder, Halden"
+   },
+   {
+    "logo": "/media/client-norra.webp",
+    "title": "Clarity where we had only noise.",
+    "message": "They took a tangle of half-formed ideas and shaped it into something our whole team could rally behind within a single week.",
+    "name": "Tobias Wrenfield",
+    "company": "Head of Brand, Norra Labs"
+   },
+   {
+    "logo": "/media/client-pulse.webp",
+    "title": "Patient, sharp and genuinely kind.",
+    "message": "Feedback was welcomed rather than tolerated. Each round came back better than we asked for, and always right on time.",
+    "name": "Nadia Okonkwo-Reyes",
+    "company": "CEO, Pulse Finance"
+   },
+   {
+    "logo": "/media/client-orbit.webp",
+    "title": "The craft shows in the small things.",
+    "message": "Spacing, timing, the way a page settles as it loads — the details nobody asks for are the ones our visitors keep mentioning.",
+    "name": "Rafael Montclair",
+    "company": "Creative Director, Orbit Records"
+   },
+   {
+    "logo": "/media/client-ember.webp",
+    "title": "A launch we are still proud of.",
+    "message": "Months later the result still feels fresh. It was a rare project where the plan, the people and the outcome all lined up.",
+    "name": "Yuki Halvorsen",
+    "company": "Marketing Lead, Ember Energy"
+   }
+  ],
+  "faq": [
+   {
+    "q": "What services does Brandweave provide?",
+    "a": "Web design & development, visual identity, search visibility, content creatives and a Startup Launch Kit for founders, for businesses anywhere in the world. Choose one service or combine them."
+   },
+   {
+    "q": "How long does a project take?",
+    "a": "It depends on the package. Our Logo Essentials package is delivered in 5–7 days; websites and larger brand projects take longer. Your official quotation always includes a clear timeline."
+   },
+   {
+    "q": "What does a project cost?",
+    "a": "Prices start from $199 for visual identity, $349 for web design & development, $179 per month for search visibility and $149 per month for content creatives. All prices are in USD."
+   },
+   {
+    "q": "Do you work with early-stage startups?",
+    "a": "Yes. The Startup Launch Kit, starting from $449, brings brand, website, business email and launch content together for students, young entrepreneurs and first-time founders."
+   },
+   {
+    "q": "Do you work with clients in other countries?",
+    "a": "Yes. We work with clients worldwide, with calls, reviews and approvals online."
+   }
+  ]
+ },
+ "work": [
+  {
+   "slug": "asterisk",
+   "image": "/media/work-asterisk.webp",
+   "category": "Search Visibility"
+  },
+  {
+   "slug": "grotesks",
+   "image": "/media/work-grotesks.webp",
+   "category": "Visual Identity"
+  },
+  {
+   "slug": "kroma",
+   "image": "/media/work-kroma.webp",
+   "category": "Content Creatives"
+  },
+  {
+   "slug": "lunar",
+   "image": "/media/work-lunar.webp",
+   "category": "Web Design & Dev"
+  },
+  {
+   "slug": "things",
+   "image": "/media/work-things.webp",
+   "category": "Visual Identity"
+  },
+  {
+   "slug": "zypher",
+   "image": "/media/work-zypher.webp",
+   "category": "Startup Kit"
+  }
+ ],
+ "services": [
+  {
+   "slug": "web-design",
+   "name": "Web Design & Dev",
+   "image": "/media/svc-web.webp",
+   "included": [
+    "Free domain for 1 year",
+    "Free business email",
+    "Free Hostinger hosting with SSL",
+    "Mobile-responsive design",
+    "On-page SEO setup"
+   ],
+   "note": "Free domain, business email and Hostinger hosting are included for the first 12 months, then renew at standard provider rates. We’ll remind you before anything renews. All prices in USD.",
+   "faq": [
+    {
+     "q": "How much does a website cost?",
+     "a": "Our packages start from $349 for Starter, $699 for Business and $1,499 for E-commerce, all in USD. The final price depends on the number of pages, whether you need an online store and extras such as multilingual content. We confirm everything in an official quotation before we start."
+    },
+    {
+     "q": "How long does it take to build a website?",
+     "a": "The Starter package is delivered in 7–10 days once we have your content. Larger sites with more pages or an online store take longer, and the timeline is written into your quotation."
+    },
+    {
+     "q": "What is included in the free domain, email and hosting?",
+     "a": "Every website package includes a domain name, business email and Hostinger hosting with SSL, free for the first 12 months. After that they renew at the provider’s standard rates, and we remind you before anything renews."
+    },
+    {
+     "q": "Can you build a multilingual website?",
+     "a": "Yes. We build sites in more than one language, including right-to-left layouts such as Arabic. Tell us which languages you need when you ask for a quote, because translation and content affect the timeline."
+    },
+    {
+     "q": "Will my website work on mobile phones?",
+     "a": "Yes. Every site is mobile-responsive and tested on iPhone and Android as well as on desktop browsers before launch."
+    },
+    {
+     "q": "Can I sell products online from my website?",
+     "a": "Yes. The E-commerce package includes an online store with up to 100 products, secure checkout, shipping and tax settings. Payment options depend on your payment provider, so tell us which one you plan to use."
+    },
+    {
+     "q": "Will I be able to update the website myself?",
+     "a": "Yes. The Business package includes a blog / news section you can manage, and we show you how to edit text and images. Post-launch support runs for 30–60 days depending on the package."
+    },
+    {
+     "q": "Do you work with clients outside your country?",
+     "a": "Yes. We work with clients worldwide. Calls, reviews and approvals all happen online."
+    }
+   ],
+   "packages": [
+    {
+     "tag": "",
+     "title": "Starter",
+     "subtitle": "For new businesses",
+     "line": "A professional online presence for new businesses.",
+     "price": 349.0,
+     "discount": "",
+     "ptype": "one-time",
+     "terms": "100% fixed price · No hidden costs",
+     "cta": "Start with Starter",
+     "features": [
+      "Free domain for 1 year",
+      "Free business email (1 account)",
+      "Free Hostinger hosting for 1 year",
+      "Up to 5 pages",
+      "Mobile-responsive design",
+      "Contact form & WhatsApp button",
+      "Basic on-page SEO",
+      "2 rounds of revisions",
+      "Delivered in 7–10 days"
+     ]
+    },
+    {
+     "tag": "Most popular",
+     "title": "Business",
+     "subtitle": "For growing businesses",
+     "line": "More pages, a blog and better results for growing businesses.",
+     "price": 699.0,
+     "discount": "",
+     "ptype": "one-time",
+     "terms": "100% fixed price · No hidden costs",
+     "cta": "Choose Business",
+     "features": [
+      "Free domain for 1 year",
+      "Free business email (5 accounts)",
+      "Free Hostinger hosting for 1 year",
+      "Free Google Analytics & Search Console setup",
+      "Up to 12 pages",
+      "Custom design to match your brand",
+      "Blog / news section (CMS)",
+      "Speed & SEO optimisation",
+      "30 days of post-launch support"
+     ]
+    },
+    {
+     "tag": "",
+     "title": "E-commerce",
+     "subtitle": "For online stores",
+     "line": "For brands ready to sell products online.",
+     "price": 1499.0,
+     "discount": "",
+     "ptype": "one-time",
+     "terms": "100% fixed price · No hidden costs",
+     "cta": "Start selling",
+     "features": [
+      "Free domain for 1 year",
+      "Free business email (10 accounts)",
+      "Free Hostinger hosting for 1 year",
+      "Free training session for your team",
+      "Online store with up to 100 products",
+      "Secure payments & checkout",
+      "Shipping & tax settings",
+      "Advanced SEO setup",
+      "60 days of post-launch support"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "visual-identity",
+   "name": "Visual Identity",
+   "image": "/media/svc-identity.webp",
+   "included": [
+    "Brand consultation",
+    "Logo design",
+    "Colour palette and fonts",
+    "All file formats (PNG, SVG, PDF)"
+   ],
+   "note": "Need naming, packaging or signage production? We’ll quote these separately. All prices in USD.",
+   "faq": [
+    {
+     "q": "How much does logo and brand design cost?",
+     "a": "Logo Essentials starts from $199, Brand Identity from $549 and Complete Brand from $1,299, all in USD. Larger packages cost more because they include guidelines, stationery and templates."
+    },
+    {
+     "q": "What do I receive at the end of a project?",
+     "a": "Every project includes your final logo in all common file formats (PNG, SVG, PDF) plus your colour palette and fonts. Brand Identity and Complete Brand also include brand guidelines and templates."
+    },
+    {
+     "q": "What is the difference between a logo and a brand identity?",
+     "a": "A logo is one mark. A brand identity is the complete system around it: colours, typography, imagery style, tone of voice and the rules for using them, so your business looks consistent everywhere."
+    },
+    {
+     "q": "How long does a branding project take?",
+     "a": "Logo Essentials is delivered in 5–7 days. Larger identity and rebrand projects take longer, and the timeline is set out in your quotation."
+    },
+    {
+     "q": "How many logo concepts and revisions are included?",
+     "a": "Logo Essentials includes 3 initial concepts and 2 rounds of revisions. Brand Identity includes 3 rounds of revisions."
+    },
+    {
+     "q": "Do you offer rebranding for an existing business?",
+     "a": "Yes. We start with a brand audit, keep the elements your customers already recognise and modernise the rest, so you don’t lose existing recognition."
+    },
+    {
+     "q": "Can you design a logo in more than one language?",
+     "a": "Yes. We can design logo versions for different scripts, such as English and Arabic, and a combined lockup so your brand reads clearly in each."
+    },
+    {
+     "q": "Do you also design packaging and signage?",
+     "a": "The Complete Brand package includes packaging or signage mock-ups. Production of packaging and signage is quoted separately."
+    }
+   ],
+   "packages": [
+    {
+     "tag": "",
+     "title": "Logo Essentials",
+     "subtitle": "For start-ups",
+     "line": "A strong, professional logo, fast.",
+     "price": 199.0,
+     "discount": "",
+     "ptype": "one-time",
+     "terms": "100% fixed price · No hidden costs",
+     "cta": "Get your logo",
+     "features": [
+      "Free 30-min brand consultation",
+      "3 initial logo concepts",
+      "Primary & secondary logo",
+      "Colour palette & fonts",
+      "All file formats (PNG, SVG, PDF)",
+      "2 rounds of revisions",
+      "Delivered in 5–7 days"
+     ]
+    },
+    {
+     "tag": "Most popular",
+     "title": "Brand Identity",
+     "subtitle": "For established businesses",
+     "line": "A complete, consistent look across everything you do.",
+     "price": 549.0,
+     "discount": "",
+     "ptype": "one-time",
+     "terms": "100% fixed price · No hidden costs",
+     "cta": "Build your identity",
+     "features": [
+      "Free 30-min brand consultation",
+      "Free social media profile kit",
+      "Everything in Logo Essentials",
+      "Full logo suite & icon",
+      "Colour & typography system",
+      "Brand guidelines (PDF)",
+      "Business card, letterhead & email signature",
+      "3 rounds of revisions"
+     ]
+    },
+    {
+     "tag": "",
+     "title": "Complete Brand",
+     "subtitle": "For new ventures & rebrands",
+     "line": "A full brand, or a full refresh of an existing one.",
+     "price": 1299.0,
+     "discount": "",
+     "ptype": "one-time",
+     "terms": "100% fixed price · No hidden costs",
+     "cta": "Start your brand",
+     "features": [
+      "Free brand audit (rebrands)",
+      "Free social media launch kit",
+      "Brand strategy workshop",
+      "Positioning & messaging",
+      "Full visual identity",
+      "Extended brand guidelines",
+      "Stationery & marketing templates",
+      "Packaging or signage mock-ups",
+      "Priority support"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "search-visibility",
+   "name": "Search Visibility",
+   "image": "/media/svc-search.webp",
+   "included": [
+    "Free SEO and AI visibility audit",
+    "Keyword research and targeting",
+    "On-page optimisation",
+    "Regular progress reports"
+   ],
+   "note": "Search visibility builds over time — most clients see meaningful movement within 3–6 months. Month-to-month, no long contracts. All prices in USD.",
+   "faq": [
+    {
+     "q": "What is the difference between SEO and GEO?",
+     "a": "SEO (search engine optimisation) helps your pages rank in Google results. GEO (generative engine optimisation) helps AI assistants such as ChatGPT, Gemini and Perplexity understand your business well enough to mention it in their answers. They share foundations, so we plan them together."
+    },
+    {
+     "q": "How long does it take to see results?",
+     "a": "Search visibility builds over time. Many sites see meaningful movement within 3–6 months, but nobody can promise a ranking, and results depend on your market and competitors. We report progress regularly."
+    },
+    {
+     "q": "What does the free SEO and AI visibility audit include?",
+     "a": "We review your website, competitors, rankings and how AI assistants currently describe your business, then tell you the most valuable fixes. It’s free with every plan."
+    },
+    {
+     "q": "Do you help with Google Business Profile and Google Maps?",
+     "a": "Yes. The Local plan includes Google Business Profile optimisation and local citations, which help you appear in Maps and “near me” searches."
+    },
+    {
+     "q": "Can you target customers in more than one country or language?",
+     "a": "Yes. We can plan separate pages and keywords for each country and language you serve, so every audience finds a page written for them."
+    },
+    {
+     "q": "Are there long contracts?",
+     "a": "No. All search visibility plans are month-to-month."
+    },
+    {
+     "q": "What will I see in the reports?",
+     "a": "A plain-language summary of the work completed, ranking and traffic movement, and the next steps we recommend."
+    }
+   ],
+   "packages": [
+    {
+     "tag": "",
+     "title": "Local",
+     "subtitle": "For local businesses",
+     "line": "More calls and visits from people nearby.",
+     "price": 179.0,
+     "discount": "",
+     "ptype": "monthly",
+     "terms": "Month-to-month · Cancel anytime",
+     "cta": "Start with Local",
+     "features": [
+      "Free SEO & AI visibility audit",
+      "Google Business Profile optimisation",
+      "Up to 10 target keywords",
+      "On-page SEO for up to 10 pages",
+      "Local citations & listings",
+      "Monthly ranking report"
+     ]
+    },
+    {
+     "tag": "Most popular",
+     "title": "Growth",
+     "subtitle": "For growing businesses",
+     "line": "Steady growth on Google and in AI answers.",
+     "price": 349.0,
+     "discount": "",
+     "ptype": "monthly",
+     "terms": "Month-to-month · Cancel anytime",
+     "cta": "Choose Growth",
+     "features": [
+      "Free SEO & AI visibility audit",
+      "Free schema & structured data setup",
+      "Up to 25 target keywords",
+      "AI-friendly content & FAQs",
+      "Full technical audit & fixes",
+      "2 optimised articles per month",
+      "Quality link building",
+      "Monthly report & strategy call"
+     ]
+    },
+    {
+     "tag": "",
+     "title": "Authority",
+     "subtitle": "For competitive markets",
+     "line": "For ambitious growth targets in crowded markets.",
+     "price": 649.0,
+     "discount": "",
+     "ptype": "monthly",
+     "terms": "Month-to-month · Cancel anytime",
+     "cta": "Go for Authority",
+     "features": [
+      "Free SEO & AI visibility audit",
+      "Free competitor analysis report",
+      "50+ target keywords",
+      "AI citation tracking",
+      "4 optimised articles per month",
+      "Advanced link building",
+      "Conversion recommendations",
+      "Dedicated account manager",
+      "Bi-weekly reporting"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "content-creatives",
+   "name": "Content Creatives",
+   "image": "/media/svc-content.webp",
+   "included": [
+    "Free content calendar",
+    "Static post designs every month",
+    "Designs for multiple platforms",
+    "Captions and hashtags"
+   ],
+   "note": "Covers static posts and carousels. Paid ad spend is billed directly by the platform. All prices in USD.",
+   "faq": [
+    {
+     "q": "What is included in a monthly plan?",
+     "a": "Each plan includes a set number of static post designs per month, captions and hashtags, and a free content calendar. Higher plans add carousels, profile covers, static ad creatives and scheduling."
+    },
+    {
+     "q": "Which social platforms do you design for?",
+     "a": "The Starter plan covers 2 platforms, Growth covers 3 and Premium covers all major platforms such as Instagram, Facebook, LinkedIn and X."
+    },
+    {
+     "q": "Can you plan content around key dates?",
+     "a": "Yes. We build your calendar around the seasonal moments, holidays and key dates that matter in your market."
+    },
+    {
+     "q": "Do you create posts in more than one language?",
+     "a": "Yes. Tell us which languages you want, and we design and caption accordingly."
+    },
+    {
+     "q": "Do you manage my accounts and reply to comments?",
+     "a": "Our plans cover design, captions and planning, and the Premium plan includes scheduling and posting. Community management and paid advertising management are not included."
+    },
+    {
+     "q": "How many revisions do I get?",
+     "a": "The Starter plan includes 1 round of revisions. Revision limits for other plans are set out in your quotation."
+    },
+    {
+     "q": "Do you create videos or reels?",
+     "a": "Our plans focus on static posts and carousels. Contact us if you need video and we’ll tell you whether we can help."
+    },
+    {
+     "q": "Can I cancel any time?",
+     "a": "Yes. Monthly plans are billed at the start of each month with no long-term contract."
+    }
+   ],
+   "packages": [
+    {
+     "tag": "",
+     "title": "Starter",
+     "subtitle": "For small businesses",
+     "line": "Get consistent on social, without the stress.",
+     "price": 149.0,
+     "discount": "",
+     "ptype": "monthly",
+     "terms": "Month-to-month · Cancel anytime",
+     "cta": "Start with Starter",
+     "features": [
+      "Free content calendar",
+      "Free branded post templates",
+      "12 static post designs per month",
+      "2 platforms",
+      "Captions & hashtags",
+      "1 round of revisions"
+     ]
+    },
+    {
+     "tag": "Most popular",
+     "title": "Growth",
+     "subtitle": "For growing brands",
+     "line": "More reach and more variety every month.",
+     "price": 249.0,
+     "discount": "",
+     "ptype": "monthly",
+     "terms": "Month-to-month · Cancel anytime",
+     "cta": "Choose Growth",
+     "features": [
+      "Free content calendar",
+      "Free profile & highlight covers",
+      "20 static posts per month",
+      "Includes 4 carousel posts",
+      "3 platforms",
+      "Captions & hashtags",
+      "Monthly performance insights"
+     ]
+    },
+    {
+     "tag": "",
+     "title": "Premium",
+     "subtitle": "For hands-off brands",
+     "line": "A complete presence, handled for you.",
+     "price": 429.0,
+     "discount": "",
+     "ptype": "monthly",
+     "terms": "Month-to-month · Cancel anytime",
+     "cta": "Go Premium",
+     "features": [
+      "Free content calendar",
+      "Free profile & highlight covers",
+      "30 static posts per month",
+      "Includes 8 carousel posts",
+      "Static ad creatives",
+      "All major platforms",
+      "Scheduling & posting",
+      "Monthly strategy call"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "startup-launch-kit",
+   "name": "Startup Launch Kit",
+   "image": "/media/work-zypher.webp",
+   "included": [
+    "Free startup consultation",
+    "Free domain, business email & hosting for 1 year",
+    "Logo and brand colours",
+    "Launch-ready website",
+    "Launch social media posts"
+   ],
+   "note": "Every Startup Launch Kit can be paid in 2 instalments: 50% to start and 50% at launch. Free domain, email and hosting renew at standard provider rates after the first year. All prices in USD.",
+   "faq": [
+    {
+     "q": "What is included in the Startup Launch Kit?",
+     "a": "Every kit combines a logo and brand basics, a website, a free domain, business email and Hostinger hosting for the first year, and launch social media content. The Grow and Scale kits add search visibility setup, more pages and extra support."
+    },
+    {
+     "q": "Who is the Startup Launch Kit for?",
+     "a": "Students, young entrepreneurs and first-time founders who want a brand, website, business email and social presence in one affordable package."
+    },
+    {
+     "q": "Can I pay in instalments?",
+     "a": "Yes. Every kit can be paid in 2 instalments: 50% to start and 50% at launch."
+    },
+    {
+     "q": "How long does it take to launch?",
+     "a": "It depends on the kit and how quickly you send us content and feedback. The timeline is set out in your quotation before work begins."
+    },
+    {
+     "q": "Do I need a registered business before I start?",
+     "a": "Not to begin the design work. Registration rules differ in every country, so check the requirements for your business with the relevant authority, and tell us if you need your registration details on the website."
+    },
+    {
+     "q": "Can you build my brand and website in more than one language?",
+     "a": "Yes. Tell us which languages you need and we will plan the logo and website layouts for each."
+    },
+    {
+     "q": "What happens after the first year of free hosting and domain?",
+     "a": "The domain, email and hosting renew at the provider’s standard rates. We remind you before anything renews."
+    },
+    {
+     "q": "Can I upgrade later?",
+     "a": "Yes. You can add services such as Search Visibility or monthly Content Creatives as your business grows."
+    }
+   ],
+   "packages": [
+    {
+     "tag": "",
+     "title": "Launch",
+     "subtitle": "For testing an idea",
+     "line": "For founders testing an idea or launching a side business.",
+     "price": 449.0,
+     "discount": "",
+     "ptype": "one-time",
+     "terms": "100% fixed price · No hidden costs",
+     "cta": "Start with Launch",
+     "features": [
+      "Free 30-min startup consultation",
+      "Free domain for 1 year",
+      "Free business email (1 account)",
+      "Free Hostinger hosting for 1 year",
+      "Logo & colour palette",
+      "1-page landing website",
+      "Social media profile kit",
+      "8 launch posts (static)"
+     ]
+    },
+    {
+     "tag": "Most popular",
+     "title": "Grow",
+     "subtitle": "For young businesses",
+     "line": "For young businesses ready to launch with confidence.",
+     "price": 899.0,
+     "discount": "",
+     "ptype": "one-time",
+     "terms": "100% fixed price · No hidden costs",
+     "cta": "Choose Grow",
+     "features": [
+      "Free 30-min startup consultation",
+      "Free domain for 1 year",
+      "Free business email (3 accounts)",
+      "Free Hostinger hosting for 1 year",
+      "Free Google Business Profile setup",
+      "Logo & mini brand guide",
+      "Up to 5-page website",
+      "Basic SEO setup",
+      "12 launch posts (static)"
+     ]
+    },
+    {
+     "tag": "",
+     "title": "Scale",
+     "subtitle": "For ambitious founders",
+     "line": "For ambitious founders preparing to grow and pitch.",
+     "price": 1599.0,
+     "discount": "",
+     "ptype": "one-time",
+     "terms": "100% fixed price · No hidden costs",
+     "cta": "Go for Scale",
+     "features": [
+      "Free 30-min startup consultation",
+      "Free domain for 1 year",
+      "Free business email (5 accounts)",
+      "Free Hostinger hosting for 1 year",
+      "Free 1:1 mentoring call after launch",
+      "Full brand identity",
+      "Up to 10-page website or small store",
+      "Search visibility setup (SEO & AI search)",
+      "1 month of social media (20 posts)",
+      "Pitch deck template"
+     ]
+    }
+   ]
+  }
+ ],
+ "footer": {
+  "resources": [
+   {
+    "name": "Blog",
+    "url": "/blogs"
+   },
+   {
+    "name": "Website cost guide",
+    "url": "/blogs/website-cost-business-budget"
+   },
+   {
+    "name": "Launch checklist",
+    "url": "/blogs/start-a-business-digital-launch-checklist"
+   }
+  ]
+ }
+}

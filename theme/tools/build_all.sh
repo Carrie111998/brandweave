@@ -23,4 +23,6 @@ python3 -I tools/gen_contact.py deploy3
 python3 -I tools/post_services.py deploy3
 python3 -I tools/decountry.py deploy3
 python3 -I tools/footer.py deploy3
+python3 -I tools/cms_defaults.py deploy3
+python3 -I tools/install_cms.py deploy3
 echo BUILD OK

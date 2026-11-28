@@ -1,0 +1,6 @@
+<Files "_lib.php">
+Require all denied
+</Files>
+<Files "defaults.json">
+Header set Cache-Control "no-cache"
+</Files>

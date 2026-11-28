@@ -1,6 +1,9 @@
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 # Brandweave — Framer theme site (Apache / LiteSpeed)
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 # One canonical host: https://brandweave.digital (no www, always HTTPS)
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://brandweave.digital%{REQUEST_URI} [L,R=301]
