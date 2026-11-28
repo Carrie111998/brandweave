@@ -1,7 +1,7 @@
 # Homepage intro: "Studio." -> "Approach." with new lead and eyebrow
 import sys,glob,re
 root=sys.argv[1]
-EY_O='[ Hey, just an intro ]'; EY_N='[ Global reach · Personal attention · Quality first ]'
+EY_O='[ Hey, just an intro ]'; EY_N='[ Global reach · Quality first ]'
 n=0
 for p in glob.glob(root+'/framerusercontent.com/**/*.mjs',recursive=True):
     s=open(p,encoding='utf8').read()
@@ -22,4 +22,4 @@ if s!=o: open(f,'w',encoding='utf8').write(s); n+=1
 print('approach updated in',n,'files')
 s=open(f,encoding='utf8').read()
 if 'bw-approach-css' not in s:
-    s=s.replace('</head>','<style id="bw-approach-css">@media (max-width:809.98px){.framer-12weew8{white-space:normal!important;width:100%!important;max-width:100%!important}.framer-12weew8 p{white-space:normal!important}}</style></head>',1); open(f,'w',encoding='utf8').write(s)
+    s=s.replace('</head>','<style id="bw-approach-css">.framer-xkdek4 .framer-styles-preset-hqlvnw{--framer-font-size:128px!important;--framer-letter-spacing:-.06em!important;--framer-line-height:.92em!important}@media (max-width:1199.98px) and (min-width:810px){.framer-xkdek4 .framer-styles-preset-hqlvnw{--framer-font-size:88px!important}}@media (max-width:809.98px){.framer-xkdek4 .framer-styles-preset-hqlvnw{--framer-font-size:40px!important}}@media (max-width:809.98px){.framer-12weew8{white-space:normal!important;width:100%!important;max-width:100%!important}.framer-12weew8 p{white-space:normal!important}}</style></head>',1); open(f,'w',encoding='utf8').write(s)
