@@ -13,3 +13,9 @@ Preview locally from `theme/brandweave-framer`: `python3 -m http.server 8765`, t
 - Footer socials (Framer / Contra / X) and the "Made in Framer" badge
 - `/services` page was exported as Framer's not-found page; `/blogs` is a copy of the home page
 - Nav label "Studio" (live site uses "About")
+
+## Deployable site (`theme/brandweave-site/`)
+Full site build deployed to brandweave.digital: rebranded Framer pages (work, services, studio, blogs, contact, legal)
+plus the portal restored from the 2026-11-27 backup (login, signup, reset, account, admin, css, js, assets).
+Nav: Work, Services, Blog, Contact, Signup (Signup -> /signup.html). `.htaccess` has no Content-Security-Policy on purpose.
+Images and CMS data (work, blog posts) still load from the Framer CDN and are template content.
