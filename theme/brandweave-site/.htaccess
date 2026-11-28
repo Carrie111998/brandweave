@@ -13,25 +13,28 @@ RewriteRule ^tools(/(.*))?$ https://tools.brandweave.digital/$2 [L,R=301]
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://brandweave.digital/ [L,R=301]
 
-# Old file-style URLs -> clean URLs
-RewriteRule ^privacy_policy\.html$ https://brandweave.digital/privacy-policy/ [L,R=301]
-RewriteRule ^service_terms\.html$ https://brandweave.digital/service-terms/ [L,R=301]
-RewriteRule ^portfolio(/.*)?$ https://brandweave.digital/work/ [L,R=301]
-RewriteCond %{THE_REQUEST} \s/(blog|resources|work)/index\.html[\s?] [NC]
-RewriteRule ^(blog|resources|work)/index\.html$ https://brandweave.digital/$1/ [L,R=301]
+# Old URLs -> the matching page of the new site (keeps existing links and rankings working)
+RewriteRule ^blog/?$ https://brandweave.digital/blogs [L,R=301]
+RewriteRule ^blog/.+$ https://brandweave.digital/blogs [L,R=301]
+RewriteRule ^services\.html$ https://brandweave.digital/services [L,R=301]
+RewriteRule ^services/[A-Za-z0-9-]+\.html$ https://brandweave.digital/services [L,R=301]
+RewriteRule ^contact\.html$ https://brandweave.digital/contact [L,R=301]
+RewriteRule ^(privacy-policy|service-terms)/?$ https://brandweave.digital/legal [L,R=301]
+RewriteRule ^(privacy_policy|service_terms)\.html$ https://brandweave.digital/legal [L,R=301]
+RewriteRule ^work/[A-Za-z0-9-]+\.html$ https://brandweave.digital/work [L,R=301]
+RewriteRule ^portfolio(/.*)?$ https://brandweave.digital/work [L,R=301]
+RewriteRule ^resources(/.*)?$ https://brandweave.digital/ [L,R=301]
 
-# Template-only pages: send visitors to the real Brandweave pages
-RewriteRule ^services/?$ https://brandweave.digital/services.html [L,R=301]
-RewriteRule ^blogs/?$ https://brandweave.digital/blog/ [L,R=301]
-RewriteRule ^contact/?$ https://brandweave.digital/contact.html [L,R=301]
-RewriteRule ^legal/?$ https://brandweave.digital/privacy-policy/ [L,R=301]
+# Framer pages are served without a trailing slash (links inside the pages are relative to that)
+RewriteRule ^(work|services|blogs|contact|legal|studio)(/[A-Za-z0-9-]+)?/$ https://brandweave.digital/$1$2 [L,R=301]
+RewriteRule ^(work|services|blogs|contact|legal|studio)(/[A-Za-z0-9-]+)?$ $1$2/index.html [L]
 </IfModule>
 
 ErrorDocument 404 /404.html
 ErrorDocument 403 /404.html
 ErrorDocument 410 /404.html
-
 AddDefaultCharset UTF-8
+AddCharset UTF-8 .txt .xml .csv
 Options -Indexes -MultiViews
 ServerSignature Off
 
@@ -47,23 +50,19 @@ ServerSignature Off
 <IfModule mod_deflate.c>
 AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/xml application/xml text/plain
 </IfModule>
-
 <IfModule mod_mime.c>
 AddType image/webp .webp
 AddType font/woff2 .woff2
 AddType application/javascript .js .mjs
 </IfModule>
-
 <IfModule mod_expires.c>
 ExpiresActive On
-# Framer files are content-hashed, so they can be cached long; HTML is always revalidated
 ExpiresByType application/javascript "access plus 1 year"
 ExpiresByType text/css "access plus 1 year"
 ExpiresByType image/webp "access plus 1 year"
 ExpiresByType image/png "access plus 1 year"
 ExpiresByType image/svg+xml "access plus 1 year"
 ExpiresByType font/woff2 "access plus 1 year"
-ExpiresByType application/pdf "access plus 1 month"
 ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 

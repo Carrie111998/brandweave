@@ -1,50 +1,17 @@
 # Brandweave
 
-> Brandweave is a digital agency in Bahrain — serving the GCC and clients worldwide. Websites, branding, SEO & GEO (search and AI visibility), social media content and an all-in-one Startup Kit for small businesses and first-time founders. Packages and prices (USD) are listed on each service page.
+> Brandweave is a digital agency in Bahrain — serving the GCC and clients worldwide. Websites, branding, SEO & GEO (search and AI visibility), social media content and an all-in-one Startup Kit for small businesses and first-time founders. Prices are in USD.
 
 ## Services
-- [Development](https://brandweave.digital/services/development.html): Fast, modern websites for businesses in Bahrain and across the GCC — launched with a free domain, business email and Hostinger hosting for the first year.
-- [Branding](https://brandweave.digital/services/branding.html): A complete identity for a new business — or a considered rebrand — with logos that work in English and Arabic, ready-to-use guidelines and a brand kit.
-- [SEO & GEO](https://brandweave.digital/services/seo-geo.html): Be found on Google — and recommended by AI assistants like ChatGPT, Gemini and Perplexity — by customers in Bahrain, the UAE, Kuwait and Oman.
-- [Startup Kit](https://brandweave.digital/services/startup-kit.html): Brand, website, business email and launch content in one package for students, young entrepreneurs and first-time founders in Bahrain and the GCC.
-- [Social Media](https://brandweave.digital/services/social-media.html): Static posts and carousels designed for your brand, with captions and a content calendar — for businesses in Bahrain, the UAE, Kuwait and Oman.
+- Development: fast, modern websites with a free domain, business email and hosting for the first year. From $349.
+- Branding: logos that work in English and Arabic, brand guidelines and a ready-to-use brand kit. From $199.
+- SEO & GEO: be found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity. From $179 per month.
+- Social Media: static posts and carousels with captions and a content calendar. From $149 per month.
+- Startup Kit: brand, website, business email and launch content in one package for young founders. From $449.
 
-## Guides
-- [Website Speed for GCC Businesses: Core Web Vitals Explained Simply](https://brandweave.digital/blog/website-speed-core-web-vitals-gcc.html): Why website speed matters for GCC businesses, what Google's Core Web Vitals measure, and simple fixes that make your site load faster on mobile.
-- [How Much Does a Website Cost in Bahrain? A Business Budget Guide](https://brandweave.digital/blog/website-cost-bahrain-business-budget.html): What a business website costs in Bahrain, what drives the price, and what a fair quote should include. A practical budget guide for GCC business owners.
-- [How to Choose a Web Design Company in Bahrain, UAE, Kuwait or Oman](https://brandweave.digital/blog/choose-web-design-company-bahrain-uae-kuwait-oman.html): A practical checklist for choosing a web design company in Bahrain, the UAE, Kuwait or Oman: questions to ask, portfolio checks and red flags to avoid.
-- [How to Use WhatsApp on Your Business Website in the GCC](https://brandweave.digital/blog/whatsapp-business-website-gcc.html): How GCC businesses can add WhatsApp to their website the right way: click-to-chat buttons, pre-filled messages, opening hours and tracking enquiries.
-- [Arabic and English Website: Why GCC Businesses Need a Bilingual Site](https://brandweave.digital/blog/bilingual-arabic-english-website-gcc.html): Why GCC businesses benefit from an Arabic and English website, how right-to-left design works, and what to plan before building a bilingual site.
-- [Logo Design in the GCC: Creating a Brand That Works in Arabic and English](https://brandweave.digital/blog/arabic-english-logo-design-gcc-brands.html): How to design a logo and brand identity that works in both Arabic and English for GCC businesses, plus what to ask a designer before you start.
-- [SEO in the GCC: A Practical Guide for Bahrain, UAE, Kuwait and Oman](https://brandweave.digital/blog/seo-guide-gcc-businesses-bahrain-uae-kuwait-oman.html): A practical SEO guide for businesses in Bahrain, UAE, Kuwait and Oman: keyword research, Arabic search, local pages, technical basics and measuring results.
-- [How to Get More Google Reviews for Your Business in the GCC](https://brandweave.digital/blog/google-reviews-gcc-businesses.html): How GCC businesses can get more genuine Google reviews: when to ask, how to make it easy, how to reply, and what to avoid so your profile stays trusted.
-- [Local SEO for Gulf Businesses: Google Business Profile and “Near Me” Searches](https://brandweave.digital/blog/local-seo-gulf-google-business-profile.html): How Gulf businesses can appear in Google Maps and “near me” searches with a complete Google Business Profile, consistent listings and genuine reviews.
-- [Website Maintenance Checklist: What to Check Every Month](https://brandweave.digital/blog/website-maintenance-checklist.html): A simple monthly website maintenance checklist for GCC businesses: updates, backups, forms, speed, content and security checks that keep your site healthy.
-- [GEO for Gulf Businesses: Getting Recommended by ChatGPT, Gemini and Perplexity](https://brandweave.digital/blog/geo-ai-search-gcc-chatgpt-gemini.html): How GCC businesses can be understood and recommended by AI assistants like ChatGPT, Gemini and Perplexity, in English and Arabic. A practical GEO guide.
-- [Starting a Business in the GCC: The Digital Launch Checklist](https://brandweave.digital/blog/start-a-business-gcc-digital-launch-checklist.html): A step-by-step digital launch checklist for first-time founders in Bahrain and the GCC: brand name, logo, domain, business email, website and social profiles.
-- [Brand Guidelines for Small Businesses: What to Include and Why](https://brandweave.digital/blog/brand-guidelines-small-business.html): What small businesses in the GCC should put in their brand guidelines: logo rules, colours, fonts, imagery and tone of voice, in a short and practical format.
-- [Starting an Online Store in the GCC: Payments, Delivery and Customer Trust](https://brandweave.digital/blog/ecommerce-website-gcc-payments-delivery-trust.html): What to plan before launching an online store in the GCC: local payment methods, delivery, Arabic support, mobile checkout and building customer trust.
-- [Arabic SEO in the GCC: How to Research Keywords Customers Really Use](https://brandweave.digital/blog/arabic-seo-keywords-gcc.html): How to research Arabic keywords for SEO in Bahrain, the UAE, Kuwait and Oman: dialect, mixed-language searches and building pages for each language.
-- [Social Media Content Calendar for GCC Brands: Ramadan, Eid and National Days](https://brandweave.digital/blog/social-media-content-calendar-ramadan-national-days-gcc.html): How to plan social media content for GCC brands around Ramadan, Eid, national days and seasonal sales, with practical tips for posts and carousels.
-- [Instagram or LinkedIn? Choosing the Right Platform for Your GCC Business](https://brandweave.digital/blog/instagram-vs-linkedin-gcc-b2b.html): Instagram or LinkedIn for your GCC business? How to choose the right social platform for B2C or B2B, what to post on each, and how to stay consistent.
-- [Website Security Basics for Small Businesses in the GCC](https://brandweave.digital/blog/website-security-ssl-gcc.html): Website security basics for small businesses in Bahrain, UAE, Kuwait and Oman: HTTPS, updates, passwords, backups and protecting customer data.
-- [7 Signs Your Business Needs a Rebrand (and When It Doesn’t)](https://brandweave.digital/blog/signs-you-need-a-rebrand.html): Seven signs your business needs a rebrand, when a smaller refresh is enough, and how GCC businesses can update their brand without losing loyal customers.
-- [Mobile-First Websites: Why GCC Businesses Should Design for Phones First](https://brandweave.digital/blog/mobile-first-website-gcc.html): Why GCC businesses need mobile-first websites: what mobile-first design means, how Google indexes mobile pages, and details that turn visitors into leads.
-- [What Is GEO? How to Get Your Business Recommended by AI](https://brandweave.digital/blog/what-is-geo-generative-engine-optimization.html): What is GEO (Generative Engine Optimization)? Learn how to help ChatGPT, Gemini and Perplexity understand and recommend your business, step by step.
-- [7 SEO Quick Wins for Small Business Websites](https://brandweave.digital/blog/seo-quick-wins-for-small-business.html): Seven simple SEO changes small businesses can make this week: Google Business Profile, page titles, mobile speed, service pages, FAQs, links and Search Console.
-- [Why Your Business Needs a Professional Email Address](https://brandweave.digital/blog/why-your-business-needs-a-professional-email.html): Why a branded business email address builds trust, promotes your brand and keeps your team organised, and how easy it is to set one up.
-- [How to Plan a Month of Social Media Content in One Afternoon](https://brandweave.digital/blog/plan-a-month-of-social-media-content.html): A simple, repeatable system to plan a month of social media content in one afternoon: themes, key dates, templates, captions and a monthly review.
-- [Inside the Studio: How We Create a Standout Brand Identity](https://brandweave.digital/blog/inside-the-studio.html): A look inside how Brandweave builds a brand identity: listening first, exploring ideas with AI, refining by hand and documenting it all in guidelines.
-- [From Sketch to Screen: How a Website Design Comes Together](https://brandweave.digital/blog/from-sketch-to-screen.html): Follow how a business website goes from a rough sketch to a fast, clear design that performs, and what to expect at each stage of the process.
-- [Why Every Brand Needs a Signature Visual Language](https://brandweave.digital/blog/signature-visual-language.html): Why a logo alone does not make a brand, and how a small set of consistent visual rules makes your business recognisable even without it.
-
-## Free tools
-- [Brand Colour Palette Generator](https://brandweave.digital/resources/colour-palette-generator.html): Pick one brand colour and instantly get a full palette of tints, shades and accents — with hex codes you can copy in one click.
-- [SEO & GEO Snippet Previewer](https://brandweave.digital/resources/seo-geo-snippet-previewer.html): See how your page title and description look in Google, with live character counts and tips to make AI assistants understand your page.
-- [Email Signature Generator](https://brandweave.digital/resources/email-signature-generator.html): Create a clean, professional email signature for your business email in under a minute. Copy and paste it into Gmail or Outlook.
-
-## Company
-- [Our work](https://brandweave.digital/work/): sample projects for each service
-- [Contact and quotes](https://brandweave.digital/contact.html): hello@brandweave.agency
-- [Privacy policy](https://brandweave.digital/privacy-policy/)
-- [Service terms](https://brandweave.digital/service-terms/)
+## Pages
+- [Home](https://brandweave.digital/)
+- [Work](https://brandweave.digital/work)
+- [Services](https://brandweave.digital/services)
+- [Blog](https://brandweave.digital/blogs)
+- [Contact](https://brandweave.digital/contact): hello@brandweave.agency
