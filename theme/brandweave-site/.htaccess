@@ -1,0 +1,54 @@
+# Brandweave — Framer theme site (Apache / LiteSpeed)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# One canonical host: https://brandweave.digital (no www, always HTTPS)
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://brandweave.digital%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# tools.brandweave.digital is served from /tools: send that folder to the subdomain
+RewriteCond %{HTTP_HOST} ^brandweave\.digital$ [NC]
+RewriteRule ^tools(/(.*))?$ https://tools.brandweave.digital/$2 [L,R=301]
+# The home page lives at / only
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://brandweave.digital/ [L,R=301]
+</IfModule>
+
+AddDefaultCharset UTF-8
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_authz_core.c>
+<FilesMatch "^\.(?!well-known)">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|py|md|log|bak|old|orig|swp|env|ini|sh|zip|tar|gz|7z|rar|yml|yaml|lock)$">
+  Require all denied
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/javascript .js .mjs
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+# Framer files are content-hashed, so they can be cached long; HTML is always revalidated
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# No Content-Security-Policy on purpose: the Framer runtime needs inline scripts and loads fonts, images and CMS data from framerusercontent.com
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+Header unset X-Powered-By
+</IfModule>
