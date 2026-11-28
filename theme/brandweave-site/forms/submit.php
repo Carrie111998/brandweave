@@ -22,8 +22,10 @@ $name = oneline(v('name', 120)); $email = oneline(v('email', 160)); $msg = v('me
 if ($name === '' || $msg === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 'Please add your name, a valid email and your message.', 422);
 
 // simple rate limit: 1 submission per 20 s and 20 per day per IP
-$dataDir = __DIR__ . '/data';
+// stored outside public_html so it survives site deploys and is never web-accessible
+$dataDir = dirname(__DIR__, 2) . '/bw-forms-data';
 if (!is_dir($dataDir)) { @mkdir($dataDir, 0750, true); }
+if (!is_dir($dataDir) || !is_writable($dataDir)) { $dataDir = __DIR__ . '/data'; if (!is_dir($dataDir)) @mkdir($dataDir, 0750, true); }
 if (!file_exists("$dataDir/.htaccess")) @file_put_contents("$dataDir/.htaccess", "Require all denied\nDeny from all\n");
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
 $rlf = "$dataDir/rl_" . substr(hash('sha256', $ip . date('Ymd')), 0, 24);
