@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+S=/tmp/claude-0/-home-user-brandweave/22f7d1cb-0249-518a-9daa-0b3a07b2abb6/scratchpad
+cd $S && python3 -I tools/build_site.py
+python3 -I tools/content.py deploy3 >/dev/null
+cd cmsb && python3 -I build_cms.py
+mkdir -p ../deploy3/media && cp media/* ../deploy3/media/
+python3 -I gen_pages.py
+cd .. && python3 -I tools/finish_site.py
+cp tools/range.php deploy3/cms/range.php
+echo BUILD OK

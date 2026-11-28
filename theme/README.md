@@ -14,15 +14,16 @@ Preview locally from `theme/brandweave-framer`: `python3 -m http.server 8765`, t
 - `/services` page was exported as Framer's not-found page; `/blogs` is a copy of the home page
 - Nav label "Studio" (live site uses "About")
 
-## Deployable site (`theme/brandweave-site/`)
-Full site build deployed to brandweave.digital: rebranded Framer pages (work, services, studio, blogs, contact, legal)
-plus the portal restored from the 2026-11-27 backup (login, signup, reset, account, admin, css, js, assets).
-Nav: Work, Services, Blog, Contact, Signup (Signup -> /signup.html). `.htaccess` has no Content-Security-Policy on purpose.
-Images and CMS data (work, blog posts) still load from the Framer CDN and are template content.
+## Site build (`theme/brandweave-site/`, deployed to brandweave.digital)
+The site is the Framer template (Home, Work, Services, Blogs, Contact, Legal, Studio) with Brandweave text and content:
+- Services page, Contact, Legal (privacy + terms) and the FAQ/about/process text come from the old site's copy.
+- Work (6 case studies) and Blog (27 articles) are real CMS content: `/work/<slug>` and `/blogs/<slug>`. Images were recoloured to the orange palette once (`/media`).
+- Old URLs redirect to the new pages (see `.htaccess`), e.g. `/blog/<slug>.html` -> `/blogs/<slug>`, `/work/things.html` -> `/work/things`.
+- Nav: Work, Services, Blog, Contact, Signup (Signup -> `/signup.html`, the client portal kept from the old site).
+- CMS data lives in `cms/bw/*.framercms` and is read by byte range; `cms/range.php` serves the slices (needs PHP).
+- `theme/tools/` holds the build scripts (`build_all.sh`); they expect the template mirror and extracted content outside the repo.
 
-## SEO and content map (live)
-- Real Brandweave content restored at its original URLs: /blog/ (28 posts), /services.html and /services/*.html, /work/ and /work/*.html, /resources/, /privacy-policy/, /service-terms/, /contact.html, portal pages.
-- Nav (Work, Services, Blog, Contact, Signup) and all CTAs point to those pages.
-- Framer template pages that have no Brandweave content yet (/studio/, /blogs/<post>/, /work/<template case study>/) are `noindex`; /services/, /blogs/, /contact/ and /legal/ 301 to the real pages (see `.htaccess`).
-- robots.txt, sitemap.xml (49 URLs), llms.txt and the ahrefs / IndexNow key files restored. Home has Organization JSON-LD, brand favicon and og:image.
-- Footer socials are generic placeholders (instagram.com, linkedin.com, behance.net) until real profile URLs are supplied.
+## Still template content
+- Studio page (team, address, hours), client logos/marquee, testimonial, awards table, template photos on Home/Studio.
+- Footer socials are generic instagram.com / linkedin.com / behance.net until real profile URLs are supplied.
+- Case-study "Duration" shows a dash (no duration in the old pages); gallery images repeat the cover and brand imagery.

@@ -13,14 +13,19 @@ RewriteRule ^tools(/(.*))?$ https://tools.brandweave.digital/$2 [L,R=301]
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://brandweave.digital/ [L,R=301]
 
+# CMS data files are read by byte range (?range=from-to); a tiny PHP script serves the slice
+RewriteRule ^cms/bw/([A-Za-z0-9._-]+\.framercms)$ cms/range.php?f=$1 [QSA,L]
+
 # Old URLs -> the matching page of the new site (keeps existing links and rankings working)
 RewriteRule ^blog/?$ https://brandweave.digital/blogs [L,R=301]
+RewriteRule ^blog/([A-Za-z0-9-]+)\.html$ https://brandweave.digital/blogs/$1 [L,R=301]
 RewriteRule ^blog/.+$ https://brandweave.digital/blogs [L,R=301]
 RewriteRule ^services\.html$ https://brandweave.digital/services [L,R=301]
 RewriteRule ^services/[A-Za-z0-9-]+\.html$ https://brandweave.digital/services [L,R=301]
 RewriteRule ^contact\.html$ https://brandweave.digital/contact [L,R=301]
 RewriteRule ^(privacy-policy|service-terms)/?$ https://brandweave.digital/legal [L,R=301]
 RewriteRule ^(privacy_policy|service_terms)\.html$ https://brandweave.digital/legal [L,R=301]
+RewriteRule ^work/(things|lunar|asterisk|kroma|zypher|grotesks)\.html$ https://brandweave.digital/work/$1 [L,R=301]
 RewriteRule ^work/[A-Za-z0-9-]+\.html$ https://brandweave.digital/work [L,R=301]
 RewriteRule ^portfolio(/.*)?$ https://brandweave.digital/work [L,R=301]
 RewriteRule ^resources(/.*)?$ https://brandweave.digital/ [L,R=301]
