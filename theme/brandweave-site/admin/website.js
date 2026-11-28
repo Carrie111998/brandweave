@@ -11,6 +11,7 @@ const TERMS = ['100% fixed price · No hidden costs', '20% advance · 80% upon s
 const S = {
   pages: [
     { id: 'home', title: 'Home', sub: 'Homepage sections, top to bottom.', sections: [
+      { key: 'home.hero', title: 'Main banner', hint: 'Headline (two lines), text and button at the top of the homepage.', type: 'object', item: [{ k: 'line1', t: 'text', l: 'Headline line 1' }, { k: 'line2', t: 'text', l: 'Headline line 2' }, { k: 'text', t: 'textarea', l: 'Text beside the headline' }, { row: [{ k: 'button', t: 'text', l: 'Button label' }, { k: 'url', t: 'text', l: 'Button URL (e.g. /services or https://…)' }] }] },
       { key: 'home.logos', title: 'Trusted by 40+ ambitious brands', hint: 'Client logos in the moving strip. Add, remove or reorder.', type: 'list', label: i => i.name || 'Logo',
         item: [{ k: 'name', t: 'text', l: 'Brand name (shown if no logo image)' }, { k: 'img', t: 'image', l: 'Logo image', size: '400 × 160 px · transparent PNG or SVG' }], blank: { name: '', img: '' } },
       { key: 'home.about_photo', title: 'About us photo', hint: 'The polaroid photo in the About us section.', type: 'image', size: '900 × 1200 px · JPG or WebP' },
@@ -118,6 +119,7 @@ function renderPage(id) {
   const pg = S.pages.find(p => p.id === id); const m = $('[data-main]'); m.innerHTML = `<h2 class="pg">${esc(pg.title)}</h2><p class="pg-sub">${esc(pg.sub)}</p>`;
   pg.sections.forEach(sec => { const box = document.createElement('section'); box.className = 'sec'; box.innerHTML = `<h3>${esc(sec.title)}</h3><p class="hint">${esc(sec.hint || '')}</p>`;
     if (sec.type === 'list') { let arr = get(DATA, sec.key); if (!Array.isArray(arr)) { arr = []; set(DATA, sec.key, arr); } box.appendChild(list(sec, arr)); }
+    else if (sec.type === 'object') { let o = get(DATA, sec.key); if (!o || typeof o !== 'object') { o = {}; set(DATA, sec.key, o); } sec.item.forEach(f => box.appendChild(field(f, o))); }
     else if (sec.type === 'image') { const parts = sec.key.split('.'); const holder = get(DATA, parts.slice(0, -1).join('.')); box.appendChild(image(sec, holder, parts.at(-1))); }
     m.appendChild(box); });
   document.querySelectorAll('[data-tabs] button').forEach(b => b.classList.toggle('on', b.dataset.p === id));

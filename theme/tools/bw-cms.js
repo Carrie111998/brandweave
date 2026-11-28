@@ -29,6 +29,7 @@
    '.bwfq .n{flex:none;width:16px;font:400 13px "Geist Mono",monospace;color:#6b6a66}.bwfq .q{flex:1;font-size:clamp(20px,2.1vw,29px);font-weight:600;letter-spacing:-.045em;line-height:1.15;color:#0b0b0b}.bwfq .i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1px solid rgba(12,12,12,.12)}.bwfq .i svg{transition:transform .25s}'+
    '.bwfq details[open] .i{background:#ff4d1d;border-color:#ff4d1d}.bwfq details[open] .i svg{transform:rotate(45deg)}.bwfq .a{padding:0 64px 26px 46px;margin:0;font-size:17px;line-height:1.55;color:#6b6a66}@media (max-width:809px){.bwfq summary{gap:16px}.bwfq .a{padding:0 0 22px 32px}}'+
    '[data-framer-name="Body"] a{color:#ff4d1d;text-decoration:underline;text-underline-offset:3px}[data-framer-name="Body"] strong{font-weight:600;color:inherit}'+
+   '@media (min-width:1101px){.bw-grid[data-n="2"]{grid-template-columns:repeat(2,1fr)!important;max-width:800px}.bw-grid[data-n="1"]{grid-template-columns:1fr!important;max-width:420px}}'+
    '.bw-price .bw-act{font-size:20px;color:#6b6a66;text-decoration:line-through;padding-bottom:7px;font-weight:500}.bw-pop .bw-price .bw-act{color:#f4efe880}';
   document.head.appendChild(css);
   // ---------- images: swap defaults for CMS images wherever they appear ----------
@@ -58,7 +59,7 @@
       '<a class="bw-btn" href="/contact?service='+encodeURIComponent(s.slug)+'&package='+encodeURIComponent(p.title)+'#quote"><span>'+e(p.cta||'Get started')+'</span><i>'+ARROW+'</i></a><p class="bw-fine">'+e(p.terms||'')+'</p></div>'+
       '<div class="bw-feats"><p class="bw-fh">What’s included</p><ul>'+(p.features||[]).filter(Boolean).map(function(f){var t=/^Free /.test(f)?'<b class="bw-free">Free</b> '+e(f.slice(5)):e(f);return '<li><span class="bw-ck">'+CHECK+'</span><span>'+t+'</span></li>'}).join('')+'</ul></div></article>'}
   function servicePage(){var m=location.pathname.match(/^\/services\/([\w-]+)\/?$/);if(!m)return;var s=svc(m[1]);if(!s)return;
-    var g=document.querySelector('.bw-grid');if(g){g.innerHTML=(s.packages||[]).map(function(p){return card(p,s)}).join('');g.style.gridTemplateColumns='repeat('+Math.min(3,Math.max(1,(s.packages||[]).length))+',1fr)'}
+    var g=document.querySelector('.bw-grid');if(g){g.innerHTML=(s.packages||[]).map(function(p){return card(p,s)}).join('');g.setAttribute('data-n',String(Math.min(3,Math.max(1,(s.packages||[]).length))));g.style.removeProperty('grid-template-columns')}
     var n=document.querySelector('.bw-note');if(n&&s.note!=null)n.textContent=s.note;
     var f=document.querySelector('.bw-faq-r');if(f&&s.faq)f.innerHTML=s.faq.map(function(q,i){return '<details class="bw-q"'+(i?'':' open')+'><summary><span class="bw-qn">'+String(i+1).padStart(2,'0')+'</span><span class="bw-qt">'+e(q.q)+'</span><span class="bw-qi">'+PLUS+'</span></summary><div class="bw-qa"><p>'+e(q.a)+'</p></div></details>'}).join('')}
   // ---------- home: logos, testimonials, FAQ, about photo ----------
@@ -81,6 +82,14 @@
     d.addEventListener('toggle',function(ev){if(ev.target.open)d.querySelectorAll('details[open]').forEach(function(x){if(x!==ev.target)x.open=false})},true);
     [].forEach.call(holder.children,function(c){c.style.display='none'});holder.appendChild(d)}
   function aboutPhoto(){var u=D.home&&D.home.about_photo;if(!u)return;document.querySelectorAll('img').forEach(function(im){if((im.getAttribute('src')||'').indexOf('kRNPBVSC0t5bEu7xwcPgNBTjnc')>-1){im.removeAttribute('srcset');im.src=abs(u)}})}
+  function hero(){var H=D.home&&D.home.hero;if(!H||!(location.pathname==='/'||location.pathname==='/index.html'))return;
+    document.querySelectorAll('h1').forEach(function(h){if(!/Weaving|data-bw-hero/.test(h.textContent+(h.getAttribute('data-bw-hero')!=null?'data-bw-hero':'')))return;var sp=h.querySelector('span.framer-text')||h.firstElementChild;if(!sp)return;
+      var key=(H.line1||'')+'|'+(H.line2||'');if(h.__bw===key)return;h.__bw=key;h.setAttribute('data-bw-hero','');
+      var w=function(t){return String(t||'').split(/\s+/).filter(Boolean).map(function(x){return '<span style="display:inline-block">'+e(x)+'</span>'}).join(' ')};
+      sp.innerHTML=w(H.line1)+(H.line2?'<br>'+w(H.line2):'')});
+    if(H.text)document.querySelectorAll('p').forEach(function(p){if(p.__bwh||!/builds websites, brands and search visibility/.test(p.textContent)&&p.getAttribute('data-bw-herotext')==null)return;p.__bwh=1;p.setAttribute('data-bw-herotext','');p.textContent=H.text});
+    document.querySelectorAll('[data-framer-name="Hero"] a[name="Button"],[data-framer-name="Hero"] a[data-framer-name="Dark"]').forEach(function(a){if(H.button){var p=a.querySelector('p');if(p&&p.textContent!==H.button)p.textContent=H.button}
+      if(H.url){a.setAttribute('href',H.url);if(!a.__bwu){a.__bwu=1;a.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var u=(D.home.hero||{}).url||'/services';if(/^https?:/.test(u)&&u.indexOf('brandweave.digital')<0)window.open(u,'_blank','noopener');else location.href=u},true)}}})}
   // ---------- work cards: category from CMS ----------
   function work(){(D.work||[]).forEach(function(w){document.querySelectorAll('a[href$="/work/'+w.slug+'"]').forEach(function(a){var tg=a.querySelector('[data-framer-name="Tags"]');if(tg&&w.category){var p=tg.querySelector('p');if(p&&p.textContent!==w.category)p.textContent=w.category}})})}
   // ---------- footer resources ----------
@@ -91,8 +100,8 @@
   // ---------- contact form packages ----------
   function contact(){var el=document.getElementById('cf-packages');if(!el||el.__bw)return;el.__bw=1;var pk={};(D.services||[]).forEach(function(s){pk[s.slug]=(s.packages||[]).map(function(p){return p.title+' — '+money(eff(p))+(p.ptype==='monthly'?'/month':p.ptype==='yearly'?'/year':'')})});el.textContent=JSON.stringify(pk);
     var sv=document.querySelector('[data-service]');if(sv){[].forEach.call(sv.options,function(o){var s=svc(o.value);if(s&&s.name)o.textContent=s.name});if(sv.value){var ev=new Event('change');sv.dispatchEvent(ev)}}}
-  function apply(){if(!D)return;try{buildImgMap();swapImgs();swapPrices();detail();servicePage();logos();testimonials();homeFaq();aboutPhoto();work();footer();contact()}catch(err){console.warn('cms',err)}}
+  function apply(){if(!D)return;try{hero();buildImgMap();swapImgs();swapPrices();detail();servicePage();logos();testimonials();homeFaq();aboutPhoto();work();footer();contact()}catch(err){console.warn('cms',err)}}
   window.__bwcms=function(){return D};
   fetch('/cms-api/get.php',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){D=j;apply();setTimeout(apply,900);setTimeout(apply,2500);
-    var pend=0;new MutationObserver(function(){if(pend)return;pend=setTimeout(function(){pend=0;swapImgs();swapPrices();detail();logos();testimonials();homeFaq();work();footer()},250)}).observe(document.body,{childList:true,subtree:true})}).catch(function(){});
+    var pend=0;new MutationObserver(function(){if(pend)return;pend=setTimeout(function(){pend=0;hero();swapImgs();swapPrices();detail();logos();testimonials();homeFaq();work();footer()},250)}).observe(document.body,{childList:true,subtree:true})}).catch(function(){});
 })();

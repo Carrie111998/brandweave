@@ -1,6 +1,13 @@
 {
  "version": 1,
  "home": {
+  "hero": {
+   "line1": "Weaving Ideas Into",
+   "line2": "Digital Excellence",
+   "text": "Brandweave builds websites, brands and search visibility for ambitious businesses worldwide. Free domain, email and hosting in year one.",
+   "button": "View services",
+   "url": "/services"
+  },
   "about_photo": "",
   "logos": [
    {

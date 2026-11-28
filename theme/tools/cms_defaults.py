@@ -39,7 +39,7 @@ blog=[{'slug':b['slug'],'title':b['title'],'category':b['cat'],'date':b['date'],
 LEAD={'web-design':('Fast, modern websites for growing businesses, launched with a free domain, business email and hosting for the first year.','We design and build fast, secure, mobile-first websites for businesses around the world. Whether you need a company website, an online store or a multilingual site, every package includes your domain name, a business email address and Hostinger hosting — free for the first year — so you can launch without juggling providers.')}
 
 D={'version':1,
- 'home':{'about_photo':'','logos':[{'name':n,'img':''} for n in ['halden','NORRA/LABS','Pulse','ORBIT RECORDS','ember','FIELDNOTE','Kiln&Co','VELA']],
+ 'home':{'hero':{'line1':'Weaving Ideas Into','line2':'Digital Excellence','text':'Brandweave builds websites, brands and search visibility for ambitious businesses worldwide. Free domain, email and hosting in year one.','button':'View services','url':'/services'},'about_photo':'','logos':[{'name':n,'img':''} for n in ['halden','NORRA/LABS','Pulse','ORBIT RECORDS','ember','FIELDNOTE','Kiln&Co','VELA']],
    'testimonials':[
     {'logo':'/media/client-halden.webp','title':'Quiet confidence in every decision.','message':'We arrived unsure of what we needed and left with a direction that felt obvious in hindsight. Nothing was rushed, and nothing was wasted.','name':'Ines Albarran','company':'Founder, Halden'},
     {'logo':'/media/client-norra.webp','title':'Clarity where we had only noise.','message':'They took a tangle of half-formed ideas and shaped it into something our whole team could rally behind within a single week.','name':'Tobias Wrenfield','company':'Head of Brand, Norra Labs'},
