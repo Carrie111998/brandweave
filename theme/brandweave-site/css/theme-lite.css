@@ -1,0 +1,18 @@
+@font-face { font-family: "Geist Mono"; src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KJ5W7ihaO_CS.woff2"); font-style: normal; font-weight: 400 }
+@font-face { font-family: "Geist Mono"; src: url("https://fonts.gstatic.com/s/geistmono/v6/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeHaL55W7ihaO_CS.woff2"); font-style: normal; font-weight: 700 }
+@font-face { font-family: "Inter Tight"; src: url("https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mj0QiqWSRToK8EPg.woff2"); font-display: swap; font-style: normal; font-weight: 600 }
+@font-face { font-family: "Inter Tight"; src: url("https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjpgiqWSRToK8EPg.woff2"); font-style: normal; font-weight: 900 }
+@font-face { font-family: "Inter Tight"; src: url("https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjDw-qWSRToK8EPg.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
+@font-face { font-family: "Inter Tight"; src: url("https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mj6AiqWSRToK8EPg.woff2"); font-display: swap; font-style: normal; font-weight: 700 }
+@font-face { font-family: "Inter Tight"; src: url("https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjPQ-qWSRToK8EPg.woff2"); font-display: swap; font-style: normal; font-weight: 500 }
+:root{--background:37 38% 94%;--foreground:0 0% 4%;--card:37 40% 97%;--card-foreground:0 0% 4%;--popover:37 40% 97%;--popover-foreground:0 0% 4%;--primary:14 100% 55%;--primary-foreground:0 0% 100%;--secondary:37 25% 89%;--secondary-foreground:0 0% 4%;--muted:37 25% 90%;--muted-foreground:30 6% 36%;--accent:14 100% 55%;--accent-foreground:0 0% 100%;--destructive:0 72% 45%;--destructive-foreground:0 0% 100%;--border:0 0% 4% / .14;--input:0 0% 4% / .18;--ring:14 100% 55%;--radius:.75rem;
+--ink:#0b0b0b;--paper:#f4efe8;--blue:#ff4d1c;--muted:rgb(11 11 11 / .66);--line:rgb(11 11 11 / .14);
+--c-tech:#ff4d1c;--c-navy:#0b0b0b;--c-grey:#f4efe8;--c-white:#fff;--btn-blue:#ff4d1c;--btn-dark:#0b0b0b;--btn-radius:12px;
+--labsus:radial-gradient(120% 90% at 12% 85%,rgb(255 77 28 / .95) 0%,rgb(255 77 28 / .55) 28%,transparent 60%),linear-gradient(135deg,#ff4d1c 0%,#0b0b0b 55%,#0b0b0b 100%);
+--font-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-heading:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-title:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-body:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+html,body{background:#f4efe8;color:#0b0b0b}
+body,button,input,select,textarea{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif}
+.font-mono,.ff-h,.row-badge,[class*="font-mono"]{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace!important}
+h1,h2,h3,h4,.font-display,.page-title{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.045em!important;text-transform:none!important}
+h1,.page-title{line-height:.92!important}
+::selection{background:#ff4d1c;color:#fff}

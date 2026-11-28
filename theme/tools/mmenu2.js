@@ -1,0 +1,13 @@
+const { chromium, devices } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const ctx=await b.newContext({...devices['iPhone 13']}); const p=await ctx.newPage();
+ await p.goto(process.argv[2]+process.argv[4],{waitUntil:'load'}); await p.waitForTimeout(3000);
+ await p.click('[data-framer-name="Menu Button"]'); await p.waitForTimeout(1200);
+ await p.screenshot({path:process.argv[3]+'mm1.png'});
+ const links=await p.evaluate(()=>[...document.querySelectorAll('a')].filter(a=>{const r=a.getBoundingClientRect();return r.width>0&&r.top>60&&r.top<700&&/^(Work|Services|Blog|Contact|Signup)$/i.test(a.innerText.trim())}).map(a=>[a.innerText.trim(),a.getAttribute('href')]));
+ console.log('menu links visible:',JSON.stringify(links));
+ const target=process.argv[5]||'Services';
+ await p.locator('a',{hasText:new RegExp('^'+target+'$','i')}).filter({visible:true}).first().click(); await p.waitForTimeout(2500);
+ console.log('url after click:',p.url());
+ const open=await p.evaluate(()=>[...document.querySelectorAll('a')].filter(a=>{const r=a.getBoundingClientRect();return r.width>0&&r.top>60&&r.top<700&&/^(Work|Services|Blog|Contact)$/i.test(a.innerText.trim())}).length);
+ console.log('menu links still visible after navigation:',open);
+ await p.screenshot({path:process.argv[3]+'mm2.png'}); await b.close(); })();

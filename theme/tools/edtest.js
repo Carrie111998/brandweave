@@ -1,0 +1,12 @@
+const { chromium } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const B='http://127.0.0.1:8799'; const errs=[];
+ const p=await b.newPage({viewport:{width:1300,height:900}}); p.on('pageerror',e=>errs.push(e.message.slice(0,150)));
+ await p.goto(B+'/admin/website.html'); await p.waitForTimeout(2500); await p.screenshot({path:'ED_gate.png'});
+ const sess={access_token:'fake',refresh_token:'r',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,token_type:'bearer',user:{id:'u',email:'admin@brandweave.digital',aud:'authenticated'}};
+ await p.evaluate(s=>localStorage.setItem('sb-rlcijvatywomigbxizop-auth-token',JSON.stringify(s)),sess);
+ await p.reload(); await p.waitForTimeout(3000); await p.screenshot({path:'ED_home.png',fullPage:false});
+ await p.click('[data-tabs] button[data-p="services"]'); await p.waitForTimeout(500); await p.locator('.item .ih b').first().click(); await p.waitForTimeout(400); await p.screenshot({path:'ED_svc.png',fullPage:true});
+ await p.locator('.add').first().click(); await p.waitForTimeout(200);
+ console.log('save enabled',await p.$eval('[data-save]',b=>!b.disabled));
+ await p.click('[data-save]'); await p.waitForTimeout(2500); console.log('status',await p.$eval('[data-status]',e=>e.textContent));
+ console.log('errs',errs); await b.close(); })();

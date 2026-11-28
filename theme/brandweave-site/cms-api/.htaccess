@@ -1,0 +1,9 @@
+<FilesMatch "^(_.*\.php|tpl_.*|.*\.json)$">
+Require all denied
+</FilesMatch>
+<Files "get.php">
+Require all granted
+</Files>
+<Files "defaults.json">
+Header set Cache-Control "no-cache"
+</Files>

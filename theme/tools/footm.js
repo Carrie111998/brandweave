@@ -1,0 +1,5 @@
+const { chromium } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:390,height:844}}); await p.goto('https://brandweave.digital/',{waitUntil:'load',timeout:60000}); await p.waitForTimeout(3500);
+ console.log(await p.evaluate(()=>{const col=[...document.querySelectorAll('[data-framer-name="Socials"]')].find(e=>e.getBoundingClientRect().height>0);const par=col.parentElement;const cs=getComputedStyle(par);
+  const head=col.querySelector('p');return 'par '+par.className+' ['+(par.dataset.framerName||'')+'] '+cs.display+' '+cs.flexDirection+' wrap:'+cs.flexWrap+' gap:'+cs.gap+' w:'+par.getBoundingClientRect().width+'\nkids '+[...par.children].map(k=>k.dataset.framerName+':'+Math.round(k.getBoundingClientRect().width)).join(',')+'\nhead '+head.outerHTML.slice(0,300)+'\nlogo h5 '+[...document.querySelectorAll('[data-framer-name="Studio"] h5')].map(h=>h.parentElement.className+'/'+h.getBoundingClientRect().width).join(' ')}));
+ await b.close(); })();

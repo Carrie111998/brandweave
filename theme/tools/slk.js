@@ -1,0 +1,10 @@
+const { chromium } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const errs=[];
+ const p=await b.newPage({viewport:{width:1440,height:900}}); p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://127.0.0.1:8799/services/startup-launch-kit',{waitUntil:'load'}); await p.waitForTimeout(1200);
+ await p.screenshot({path:'SLK_top.png'});
+ const y=await p.evaluate(()=>document.querySelector('#packages').getBoundingClientRect().top+scrollY); await p.evaluate(y=>scrollTo(0,y+150),y); await p.waitForTimeout(300); await p.screenshot({path:'SLK_pk.png'});
+ const y2=await p.evaluate(()=>document.querySelector('.bw-more').getBoundingClientRect().top+scrollY); await p.evaluate(y=>scrollTo(0,y-200),y2); await p.waitForTimeout(300); await p.screenshot({path:'SLK_more.png'});
+ await p.goto('http://127.0.0.1:8799/services',{waitUntil:'load'}); await p.waitForTimeout(3000);
+ const y3=await p.evaluate(()=>document.querySelector('[data-framer-name="Service Index"]').getBoundingClientRect().top+scrollY); await p.evaluate(y=>scrollTo(0,y-300),y3); await p.waitForTimeout(1200); await p.screenshot({path:'SV_index.png'});
+ console.log('errs',errs); await b.close(); })();

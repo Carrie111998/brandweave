@@ -1,0 +1,8 @@
+const { chromium } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const logs=[];
+ const e='client@example.com'; const u={id:'00000000-0000-0000-0000-000000000001',email:e,aud:'authenticated',user_metadata:{full_name:'Test Client'}};
+ const p=await b.newPage({viewport:{width:1440,height:900}}); p.on('console',m=>logs.push(m.type()+' '+m.text().slice(0,160))); p.on('pageerror',x=>logs.push('ERR '+x.message));
+ const reqs=[]; await p.route('**/rlcijvatywomigbxizop.supabase.co/**',r=>{const url=r.request().url(); reqs.push(r.request().method()+' '+url.split('.co')[1].slice(0,120)); if(url.includes('/auth/v1/user'))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(u)}); if(url.includes('/rest/v1/profiles'))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify([{id:u.id,name:'Test Client',email:e,country:'Germany',phone:'+49 1',company:'TestCo'}])}); r.fulfill({status:200,contentType:'application/json',body:'[]'})});
+ await p.goto('https://brandweave.digital/account/',{waitUntil:'domcontentloaded'}); await p.evaluate(s=>localStorage.setItem('sb-rlcijvatywomigbxizop-auth-token',JSON.stringify(s)),{access_token:'f',refresh_token:'r',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,token_type:'bearer',user:u}); await p.reload({waitUntil:'domcontentloaded'}); await p.waitForTimeout(5000);
+ console.log(await p.evaluate(()=>[...document.querySelectorAll('main section, main [data-view], [data-view]')].map(s=>(s.dataset.view||s.id||s.className)+':'+(s.hidden?'hidden':'shown')+':'+s.textContent.trim().slice(0,40)).slice(0,30).join('\n')));
+ console.log(logs.slice(0,15).join('\n')); console.log(reqs.slice(0,25).join('\n')); await b.close(); })();

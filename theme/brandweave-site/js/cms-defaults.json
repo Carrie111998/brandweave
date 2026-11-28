@@ -1,0 +1,331 @@
+{
+ "services": [
+  {
+   "slug": "development",
+   "title": "Development",
+   "text": {
+    "svc-development-headline": "A website that works as hard as you do.",
+    "svc-development-intro": "We design and build fast, secure, mobile-first websites for businesses around the world. Whether you need a company website, an online store or a multilingual site, every package includes your domain name, a business email address and Hostinger hosting — free for the first year — so you can launch without juggling providers."
+   },
+   "image": {
+    "key": "svc-development-image",
+    "src": "assets/images/svc-development.webp"
+   },
+   "packages": [
+    {
+     "key": "development-0",
+     "name": "Starter",
+     "for": "For new businesses that need a professional online presence.",
+     "was": "499",
+     "now": "349",
+     "features": [
+      "Free domain for 1 year",
+      "Free business email (1 account)",
+      "Free Hostinger hosting for 1 year",
+      "Up to 5 pages",
+      "Mobile-responsive design",
+      "Contact form & WhatsApp button",
+      "Basic on-page SEO",
+      "2 rounds of revisions",
+      "Delivered in 7–10 days"
+     ]
+    },
+    {
+     "key": "development-1",
+     "name": "Business",
+     "for": "For growing businesses that want more pages, a blog and better results.",
+     "was": "999",
+     "now": "699",
+     "features": [
+      "Free domain for 1 year",
+      "Free business email (5 accounts)",
+      "Free Hostinger hosting for 1 year",
+      "Free Google Analytics & Search Console setup",
+      "Up to 12 pages",
+      "Custom design to match your brand",
+      "Blog / news section (CMS)",
+      "Speed & SEO optimisation",
+      "30 days of post-launch support"
+     ]
+    },
+    {
+     "key": "development-2",
+     "name": "E-commerce",
+     "for": "For brands ready to sell products online.",
+     "was": "1999",
+     "now": "1499",
+     "features": [
+      "Free domain for 1 year",
+      "Free business email (10 accounts)",
+      "Free Hostinger hosting for 1 year",
+      "Free training session for your team",
+      "Online store with up to 100 products",
+      "Secure payments & checkout",
+      "Shipping & tax settings",
+      "Advanced SEO setup",
+      "60 days of post-launch support"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "branding",
+   "title": "Branding",
+   "text": {
+    "svc-branding-headline": "A brand people remember — and trust.",
+    "svc-branding-intro": "Whether you’re launching something new or your current brand no longer reflects who you are, we create clear, distinctive identities that make your business instantly recognisable. We treat every brand as if it were our own — and every project ends with a ready-to-use brand kit and guidelines."
+   },
+   "image": {
+    "key": "svc-branding-image",
+    "src": "assets/images/svc-branding.webp"
+   },
+   "packages": [
+    {
+     "key": "branding-0",
+     "name": "Logo Essentials",
+     "for": "For start-ups that need a strong, professional logo fast.",
+     "was": "299",
+     "now": "199",
+     "features": [
+      "Free 30-min brand consultation",
+      "3 initial logo concepts",
+      "Primary & secondary logo",
+      "Colour palette & fonts",
+      "All file formats (PNG, SVG, PDF)",
+      "2 rounds of revisions",
+      "Delivered in 5–7 days"
+     ]
+    },
+    {
+     "key": "branding-1",
+     "name": "Brand Identity",
+     "for": "For businesses that want a complete, consistent look.",
+     "was": "799",
+     "now": "549",
+     "features": [
+      "Free 30-min brand consultation",
+      "Free social media profile kit",
+      "Everything in Logo Essentials",
+      "Full logo suite & icon",
+      "Colour & typography system",
+      "Brand guidelines (PDF)",
+      "Business card, letterhead & email signature",
+      "3 rounds of revisions"
+     ]
+    },
+    {
+     "key": "branding-2",
+     "name": "Complete Brand / Rebrand",
+     "for": "For new ventures or established businesses ready for a full refresh.",
+     "was": "1799",
+     "now": "1299",
+     "features": [
+      "Free brand audit (rebrands)",
+      "Free social media launch kit",
+      "Brand strategy workshop",
+      "Positioning & messaging",
+      "Full visual identity",
+      "Extended brand guidelines",
+      "Stationery & marketing templates",
+      "Packaging or signage mock-ups",
+      "Priority support"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "seo-geo",
+   "title": "SEO & GEO",
+   "text": {
+    "svc-seo-geo-headline": "Be found on Google. Be recommended by AI.",
+    "svc-seo-geo-intro": "Search has changed. Your customers now ask Google and AI assistants for recommendations, in their own language. SEO helps you rank in traditional search results; GEO (Generative Engine Optimization) helps AI tools understand, trust and recommend your business. We do both — and report on progress in plain language every month."
+   },
+   "image": {
+    "key": "svc-seo-geo-image",
+    "src": "assets/images/svc-seo-geo.webp"
+   },
+   "packages": [
+    {
+     "key": "seo-geo-0",
+     "name": "Local",
+     "for": "For local businesses that want more calls and visits.",
+     "was": "249",
+     "now": "179",
+     "features": [
+      "Free SEO & AI visibility audit",
+      "Google Business Profile optimisation",
+      "Up to 10 target keywords",
+      "On-page SEO for up to 10 pages",
+      "Local citations & listings",
+      "Monthly ranking report"
+     ]
+    },
+    {
+     "key": "seo-geo-1",
+     "name": "Growth",
+     "for": "For businesses ready to grow steadily on search and AI.",
+     "was": "499",
+     "now": "349",
+     "features": [
+      "Free SEO & AI visibility audit",
+      "Free schema & structured data setup",
+      "Up to 25 target keywords",
+      "GEO: AI-friendly content & FAQs",
+      "Full technical audit & fixes",
+      "2 optimised articles per month",
+      "Quality link building",
+      "Monthly report & strategy call"
+     ]
+    },
+    {
+     "key": "seo-geo-2",
+     "name": "Authority",
+     "for": "For competitive markets and ambitious growth targets.",
+     "was": "899",
+     "now": "649",
+     "features": [
+      "Free SEO & AI visibility audit",
+      "Free competitor analysis report",
+      "50+ target keywords",
+      "Advanced GEO: AI citation tracking",
+      "4 optimised articles per month",
+      "Advanced link building",
+      "Conversion recommendations",
+      "Dedicated account manager",
+      "Bi-weekly reporting"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "startup-kit",
+   "title": "Startup Kit",
+   "text": {
+    "svc-startup-kit-headline": "Your business, launched properly — from day one.",
+    "svc-startup-kit-intro": "Starting a business is exciting — and overwhelming. The Startup Kit is built for students, young entrepreneurs and first-time founders. We bring your brand, website, business email and social media together in one affordable package, and guide you through every step so you can focus on your idea."
+   },
+   "image": {
+    "key": "svc-startup-kit-image",
+    "src": "assets/images/svc-startup-kit.webp"
+   },
+   "packages": [
+    {
+     "key": "startup-kit-0",
+     "name": "Launch",
+     "for": "For founders testing an idea or launching a side business.",
+     "was": "699",
+     "now": "449",
+     "features": [
+      "Free 30-min startup consultation",
+      "Free domain for 1 year",
+      "Free business email (1 account)",
+      "Free Hostinger hosting for 1 year",
+      "Logo & colour palette",
+      "1-page landing website",
+      "Social media profile kit",
+      "8 launch posts (static)"
+     ]
+    },
+    {
+     "key": "startup-kit-1",
+     "name": "Grow",
+     "for": "For young businesses ready to launch with confidence.",
+     "was": "1299",
+     "now": "899",
+     "features": [
+      "Free 30-min startup consultation",
+      "Free domain for 1 year",
+      "Free business email (3 accounts)",
+      "Free Hostinger hosting for 1 year",
+      "Free Google Business Profile setup",
+      "Logo & mini brand guide",
+      "Up to 5-page website",
+      "Basic SEO setup",
+      "12 launch posts (static)"
+     ]
+    },
+    {
+     "key": "startup-kit-2",
+     "name": "Scale",
+     "for": "For ambitious founders preparing to grow and pitch.",
+     "was": "2199",
+     "now": "1599",
+     "features": [
+      "Free 30-min startup consultation",
+      "Free domain for 1 year",
+      "Free business email (5 accounts)",
+      "Free Hostinger hosting for 1 year",
+      "Free 1:1 mentoring call after launch",
+      "Full brand identity",
+      "Up to 10-page website or small store",
+      "SEO & GEO setup",
+      "1 month of social media (20 posts)",
+      "Pitch deck template"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "social-media",
+   "title": "Social Media",
+   "text": {
+    "svc-social-media-headline": "Static content that stops the scroll.",
+    "svc-social-media-intro": "Great social media starts with great design. Every month we create on-brand static posts and carousels for your business, write the captions and plan your calendar — including the holidays and key dates that matter in your market — so you always have something worth sharing, without the last-minute stress."
+   },
+   "image": {
+    "key": "svc-social-media-image",
+    "src": "assets/images/svc-social.webp"
+   },
+   "packages": [
+    {
+     "key": "social-media-0",
+     "name": "Starter",
+     "for": "For small businesses getting consistent on social.",
+     "was": "199",
+     "now": "149",
+     "features": [
+      "Free content calendar",
+      "Free branded post templates",
+      "12 static post designs per month",
+      "2 platforms",
+      "Captions & hashtags",
+      "1 round of revisions"
+     ]
+    },
+    {
+     "key": "social-media-1",
+     "name": "Growth",
+     "for": "For brands that want more reach and variety.",
+     "was": "349",
+     "now": "249",
+     "features": [
+      "Free content calendar",
+      "Free profile & highlight covers",
+      "20 static posts per month",
+      "Includes 4 carousel posts",
+      "3 platforms",
+      "Captions & hashtags",
+      "Monthly performance insights"
+     ]
+    },
+    {
+     "key": "social-media-2",
+     "name": "Premium",
+     "for": "For brands that want a complete, hands-off presence.",
+     "was": "599",
+     "now": "429",
+     "features": [
+      "Free content calendar",
+      "Free profile & highlight covers",
+      "30 static posts per month",
+      "Includes 8 carousel posts",
+      "Static ad creatives",
+      "All major platforms",
+      "Scheduling & posting",
+      "Monthly strategy call"
+     ]
+    }
+   ]
+  }
+ ]
+}

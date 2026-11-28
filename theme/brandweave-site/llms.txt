@@ -1,0 +1,17 @@
+# Brandweave
+
+> Brandweave is a digital agency working with clients worldwide. Web design & development, visual identity, search visibility (SEO and AI search), content creatives and an all-in-one Startup Kit for small businesses and first-time founders. Prices are in USD.
+
+## Services
+- Web Design & Dev: fast, modern websites with a free domain, business email and hosting for the first year. Starting from $349.
+- Visual Identity: logos, brand guidelines and a ready-to-use brand kit. Starting from $199.
+- Search Visibility: be found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity. Starting from $179 per month.
+- Content Creatives: static posts and carousels with captions and a content calendar. Starting from $149 per month.
+- Startup Kit: brand, website, business email and launch content in one package for young founders. Starting from $449.
+
+## Pages
+- [Home](https://brandweave.digital/)
+- [Work](https://brandweave.digital/work)
+- [Services](https://brandweave.digital/services)
+- [Blog](https://brandweave.digital/blogs)
+- [Contact](https://brandweave.digital/contact): hello@brandweave.agency

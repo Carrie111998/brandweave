@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Admin console — Brandweave</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400..500,0..1,0&display=block">
+  <link rel="stylesheet" href="../css/portal.css?v=1795780000">
+  <script type="module" src="../js/admin.js?v=c20261127"></script>
+  <script type="module" src="../js/price-editor.js?v=1"></script>
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="VtTD9MPQabOLSjpBEh9DGg" async></script>
+<link rel="stylesheet" href="/css/theme-lite.css?v=74058eca"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="/bw-portal.css?v=63847279"></head>
+<body class="pa">
+<a class="skip" href="#pa-main">Skip to content</a>
+<div class="pa-shell">
+<aside class="pa-side" id="pa-side" aria-label="Sections">
+<a class="pa-logo" href="../" aria-label="Brandweave website"><img src="../assets/brandweave-logo.svg" alt="Brandweave" width="1973" height="201"></a>
+<p class="pa-side__lbl">Admin console</p>
+<nav class="pa-nav" data-app-nav hidden><a href="#overview" data-nav="overview"><span class="ms" aria-hidden="true">analytics</span>Overview</a><a href="#clients" data-nav="clients"><span class="ms" aria-hidden="true">group</span>Client directory</a><a href="#client" data-nav="client"><span class="ms" aria-hidden="true">manage_accounts</span>Client details</a><a href="#services" data-nav="services"><span class="ms" aria-hidden="true">inventory_2</span>Services<span class=badge data-badge=services hidden></span></a><a href="#methods" data-nav="methods"><span class="ms" aria-hidden="true">account_balance</span>Payment methods</a><a href="#prices" data-nav="prices"><span class="ms" aria-hidden="true">sell</span>Prices</a><a href="#upload" data-nav="upload"><span class="ms" aria-hidden="true">upload_file</span>Upload deliverables</a><a href="#requests" data-nav="requests"><span class="ms" aria-hidden="true">inbox</span>Renewals &amp; requests<span class=badge data-badge=requests hidden></span></a><a href="#chats" data-nav="chats"><span class="ms" aria-hidden="true">forum</span>Chats &amp; tickets<span class=badge data-badge=chats hidden></span></a></nav>
+
+<button type="button" class="pa-logout" data-signout data-app-only hidden><span class="ms" aria-hidden="true">logout</span>Log out</button>
+<div class="pa-me" data-me hidden><span class="av" data-me-av></span><div><p data-me-name></p><p data-me-sub></p></div></div>
+<a class="pa-site" href="../"><span class="ms" aria-hidden="true">arrow_back</span>Back to website</a>
+</aside>
+<div class="pa-scrim" data-scrim hidden></div>
+<div>
+<header class="pa-top"><button type="button" class="btn btn--ghost btn--icon" data-menu aria-label="Open menu" aria-controls="pa-side" aria-expanded="false"><span class="ms" aria-hidden="true">menu</span></button><a href="../" aria-label="Brandweave website"><img src="../assets/brandweave-logo.svg" alt="Brandweave" width="1973" height="201"></a><button type="button" class="btn btn--ghost btn--icon bell" data-bell data-app-only hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications"><span class="ms" aria-hidden="true">notifications</span><span class="bell__badge" data-bell-badge hidden>0</span></button></header>
+<main id="pa-main" class="pa-main">
+<div class="pa-bar"><button type="button" class="btn btn--ghost btn--icon bell" data-bell data-app-only hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications"><span class="ms" aria-hidden="true">notifications</span><span class="bell__badge" data-bell-badge hidden>0</span></button></div>
+<div class="gate" data-state="loading" role="status"><div class="spin"></div><p>Loading…</p></div>
+<div class="gate" data-state="signin" hidden><span class="av av--lg av--blue"><span class="ms" aria-hidden="true">lock</span></span><h1>Please log in</h1><p>Log in with your email or Google account to continue.</p>
+<div class="pa-head__actions"><a class="btn btn--primary" data-login-link href="../login.html">Log in</a><a class="btn btn--ghost" href="../signup.html">Create an account</a></div></div>
+<div class="gate" data-state="denied" hidden><span class="av av--lg"><span class="ms" aria-hidden="true">block</span></span><h1 data-denied-title>Access restricted</h1><p data-denied-text></p>
+<div class="pa-head__actions"><button type="button" class="btn btn--ghost" data-signout>Sign out</button><a class="btn btn--ghost" href="../">Back to website</a></div></div>
+<div data-state="app" hidden style="display:contents">
+
+<header class="pa-head" id="dash-head"><div><h1>Admin console</h1><p>Signed in as <strong data-me-email></strong>. Client accounts, service quotes, payments and deliveries.</p></div></header>
+
+<section id="overview" aria-label="Overview"><div class="stats" data-stats></div></section>
+<section id="attention" class="card" aria-label="Needs attention"><div class="card__head"><div><h2>Needs your attention</h2><p>New requests, payments to verify, open tickets.</p></div></div><div class="reqs" data-attention></div></section>
+
+<section id="clients" class="card card--flush"><div class="card__head"><div><h2>Client directory</h2><p>Everyone who has signed up. Select a client to manage their account.</p></div>
+<div class="iw" style="min-width:260px"><span class="ms" aria-hidden="true">search</span><label class="sr" for="q">Search clients</label><input id="q" class="ctl" type="search" placeholder="Search name, company, email or CR" data-search></div></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Client &amp; company</th><th>CR No.</th><th>Soonest expiry</th><th>Services</th><th><span class="sr">Actions</span></th></tr></thead><tbody data-client-rows></tbody></table></div></section>
+
+<section id="client" class="card" data-client-empty><div class="card__head"><div><h2>Client details</h2><p>Select a client in the directory to see their details, subscriptions and services.</p></div></div></section>
+<div data-client-detail hidden style="display:contents">
+<section id="client-profile" class="card">
+<div class="prof"><div class="prof__id"><span class="av av--lg" data-c-av></span><div><h2 data-c-title></h2><p class="sub" data-c-subtitle></p></div></div>
+<div class="pa-head__actions"><button type="button" class="btn btn--ghost" data-c-reset><span class="ms" aria-hidden="true">lock_reset</span>Send password reset</button><button type="button" class="btn btn--ghost" data-c-suspend><span class="ms" aria-hidden="true">block</span><span>Suspend access</span></button><button type="button" class="btn btn--danger" data-c-delete><span class="ms" aria-hidden="true">delete</span>Delete user</button></div></div>
+<dl class="kv" data-c-kv></dl><p class="msg" data-c-msg role="status" style="margin-top:10px"></p></section>
+
+<section class="card card--flush" id="client-subs"><div class="card__head"><div><h2>Subscriptions &amp; payment status</h2><p>Changes show straight away on the client’s dashboard.</p></div></div>
+<form class="form" data-sub-form style="padding:0 24px 20px">
+<label class="f f--4"><span>Service</span><select name="service" required><option>Website Development</option><option>Graphic Design</option><option>Business Email</option><option>Domain Hosting</option><option>Branding</option><option>SEO</option><option>GEO</option><option>Social Media</option><option>Startup Kit</option></select></label>
+<label class="f f--8"><span>Detail (domain, mailboxes, plan…)</span><input name="detail" placeholder="e.g. example.com · SSL active" maxlength="120"></label>
+<label class="f f--3"><span>Register date</span><input type="date" name="registerDate" required></label>
+<label class="f f--3"><span>Expiry date</span><input type="date" name="expiryDate" required></label>
+<label class="f f--3"><span>Renewal price</span><input name="price" inputmode="decimal" placeholder="0.00"></label>
+<label class="f f--3"><span>Billing</span><select name="period"><option value="yr">Per year</option><option value="mo">Per month</option><option value="once">One-time</option></select></label>
+<div class="actions"><button class="btn btn--primary" type="submit"><span class="ms" aria-hidden="true">add</span>Add service</button><span class="msg" data-sub-msg role="status"></span></div></form>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Service</th><th>Register date</th><th>Expiry date</th><th>Renewal price</th><th>Milestone</th><th>Payment status</th><th><span class="sr">Remove</span></th></tr></thead><tbody data-sub-rows></tbody></table></div></section>
+
+<div class="split">
+<section class="card"><div class="card__head"><div><h3>Milestone timeline</h3><p>Added automatically when you change a milestone or a service status.</p></div></div><ul class="tl" data-timeline></ul></section>
+<section class="card"><div class="card__head"><div><h3>Services &amp; chats</h3><p>This client’s service requests and conversations.</p></div></div><div class="reqs" data-c-links></div></section>
+</div>
+</div>
+
+<section id="services" aria-label="Services">
+<div class="card card--flush" data-orders-wrap><div class="card__head"><div><h2>Services</h2><p>Requests, quotes, payments and active jobs from your clients.</p></div>
+<div class="pa-head__actions"><select class="ctl" data-order-filter aria-label="Filter services"><option value="action">Needs action</option><option value="all">All</option><option value="requested">Requested</option><option value="quoted">Quote sent</option><option value="accepted">Awaiting payment</option><option value="payment_review">Payment to verify</option><option value="in_progress">In progress</option><option value="delivered">Delivered</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+<div class="iw" style="min-width:220px"><span class="ms" aria-hidden="true">search</span><label class="sr" for="oq">Search services</label><input id="oq" class="ctl" type="search" placeholder="Search client or service" data-order-search></div></div></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Client</th><th>Service</th><th>Status</th><th>Quote</th><th>Requested</th><th><span class="sr">Open</span></th></tr></thead><tbody data-order-rows></tbody></table></div></div>
+<div class="detail" data-order-detail hidden></div>
+</section>
+
+<section id="methods" class="card"><div class="card__head"><div><h2>Payment methods</h2><p>What customers see when they pay a quote: bank details, wallet details and a QR code.</p></div></div>
+<form class="form" data-method-form novalidate>
+<label class="f f--4"><span>Payment type</span><select name="type"><option value="bank">Bank transfer</option><option value="wallet">Wallet / app</option><option value="card">Card payment link</option><option value="cash">Cash</option><option value="other">Other</option></select></label>
+<label class="f f--4"><span>Currency</span><select name="currency"><option>BHD</option><option>SAR</option><option>AED</option><option>KWD</option><option>OMR</option><option>QAR</option><option>USD</option></select></label>
+<label class="f f--4"><span>Name shown to customers</span><input name="label" required maxlength="120" placeholder="e.g. Bank transfer (USD)"></label>
+<label class="f"><span>Account name</span><input name="account_name" maxlength="160"></label>
+<label class="f"><span>Bank name</span><input name="bank_name" maxlength="160"></label>
+<label class="f"><span>Account number</span><input name="account_number" maxlength="80"></label>
+<label class="f"><span>IBAN</span><input name="iban" maxlength="60"></label>
+<label class="f f--12"><span>Instructions (optional)</span><textarea name="instructions" rows="2" maxlength="1500" placeholder="e.g. Put your name as the transfer reference."></textarea></label>
+<div class="f f--8"><label for="qrfile"><span>Payment QR code (optional)</span></label><input id="qrfile" type="file" name="qr" accept="image/png,image/jpeg,image/webp"><span class="hint">PNG or JPG. Maximum 1 MB.</span></div>
+<label class="f f--4 chk-row"><span>Visible to customers</span><span class="chk"><input type="checkbox" name="active" checked> Active</span></label>
+<div class="actions"><button class="btn btn--primary" type="submit" data-method-save><span class="ms" aria-hidden="true">save</span>Save payment method</button><button class="btn btn--ghost" type="button" data-method-cancel hidden>Cancel edit</button><span class="msg" data-method-msg role="status"></span></div></form>
+<h3 class="h3" style="margin:24px 0 12px">Your payment methods</h3><div class="pms" data-method-list></div></section>
+
+<section id="upload" class="card"><div class="card__head"><div><h2>Upload file for client</h2><p>Upload a file (up to 10 MB), or paste a link to a file stored elsewhere. The client gets a download button either way.</p></div></div>
+<form class="form" data-file-form>
+<label class="f"><span>Client</span><select name="uid" required data-file-user></select></label>
+<label class="f"><span>For which service (optional)</span><select name="order" data-file-order><option value="">General / not tied to a service</option></select></label>
+<label class="f"><span>Category</span><select name="category"><option>Brand kits &amp; logos</option><option>Social &amp; graphic design</option><option>SEO / GEO reports</option><option>Invoices &amp; contracts</option><option>Website assets</option><option>Other</option></select></label>
+<label class="f"><span>Title</span><input name="title" required maxlength="120" placeholder="Brand guidelines & logo kit"></label>
+<div class="f"><label for="dfile"><span>Upload a file</span></label><input id="dfile" type="file" name="file"><span class="hint">Up to 10 MB.</span></div>
+<label class="f"><span>…or a download link</span><input name="url" type="url" placeholder="https://drive.google.com/file/d/…"></label>
+<label class="f f--12"><span>Description</span><textarea name="note" rows="2" maxlength="400" placeholder="What’s inside, formats included…"></textarea></label>
+<div class="actions"><button class="btn btn--primary" type="submit"><span class="ms" aria-hidden="true">upload_file</span>Publish to client library</button><span class="msg" data-file-msg role="status"></span></div></form>
+<h3 class="h3" style="margin:24px 0 12px">Files for this client</h3><div class="files" data-file-list><p class="empty">Choose a client above.</p></div></section>
+
+<section id="prices" class="card"><div class="card__head"><div><h2>Service prices</h2><p>Packages and prices shown on the website service pages and in the client request form. Saving updates both straight away.</p></div></div><div data-price-editor></div></section>
+
+<section id="requests" class="card"><div class="card__head"><div><h2>Renewals &amp; other requests</h2><p>Renewal payment confirmations and older requests. New services are under Services.</p></div>
+<div class="pa-head__actions"><select class="ctl" data-req-filter aria-label="Filter requests"><option value="open">Open</option><option value="all">All</option><option value="closed">Closed</option></select></div></div>
+<div class="reqs" data-req-list></div></section>
+
+<section id="chats" class="card card--flush chatpage" aria-label="Chats and tickets">
+<div class="chatpage__list"><div class="chatpage__bar"><h2>Chats &amp; tickets</h2><select class="ctl" data-thread-filter aria-label="Filter"><option value="open">Open</option><option value="unread">Unread</option><option value="all">All</option></select></div><ul data-thread-list></ul></div>
+<div class="chatpage__main"><div class="chat__head" data-thread-head hidden><div><h3 data-thread-title></h3><p data-thread-sub></p></div><div class="pa-head__actions"><select class="ctl" data-thread-status aria-label="Ticket status"><option value="open">Open</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select><button type="button" class="btn btn--ghost btn--sm" data-thread-order hidden>View service</button></div></div>
+<p class="empty chatpage__empty" data-chat-empty>Select a conversation on the left.</p><div class="chat chat--embed" data-chatbox hidden><div class="chat__log" data-chat-log aria-live="polite"></div>
+<form class="chat__send" data-chat-form>
+<div class="chat__file" data-chat-file hidden><span class="ms" aria-hidden="true">attach_file</span><span data-chat-file-name></span><button type="button" class="btn btn--ghost btn--icon btn--sm" data-chat-file-x aria-label="Remove attachment"><span class="ms" aria-hidden="true">close</span></button></div>
+<textarea name="text" aria-label="Message" rows="1" placeholder="Write a message…" maxlength="3900"></textarea>
+<label class="btn btn--ghost btn--icon" title="Attach a file (max 1 MB)"><span class="ms" aria-hidden="true">attach_file</span><span class="sr">Attach a file, maximum 1 MB</span><input type="file" name="file" hidden></label>
+<button class="btn btn--primary btn--icon" type="submit" aria-label="Send"><span class="ms" aria-hidden="true">send</span></button></form></div></div>
+</section>
+
+</div>
+</main>
+</div>
+</div>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<a href="/admin/website.html" style="position:fixed;right:18px;bottom:18px;z-index:9999;background:#ff4d1d;color:#0b0b0b;font:500 12px ui-monospace,monospace;text-transform:uppercase;text-decoration:none;padding:12px 16px;border-radius:10px;box-shadow:0 10px 30px -10px #0008">Website CMS →</a><script src="/bw-portal.js?v=e8a7a68b" defer></script><script src="/bw-home.js?v=b80cff8a" defer></script></body>
+</html>

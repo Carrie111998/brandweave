@@ -1,0 +1,127 @@
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+# Brandweave — Framer theme site (Apache / LiteSpeed)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+# One canonical host: https://brandweave.digital (no www, always HTTPS)
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://brandweave.digital%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# tools.brandweave.digital is served from /tools: send that folder to the subdomain
+RewriteCond %{HTTP_HOST} ^brandweave\.digital$ [NC]
+RewriteRule ^tools(/(.*))?$ https://tools.brandweave.digital/$2 [L,R=301]
+# The home page lives at / only
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://brandweave.digital/ [L,R=301]
+
+# CMS data files are read by byte range (?range=from-to); a tiny PHP script serves the slice
+RewriteRule ^cms/bw/([A-Za-z0-9._-]+\.framercms)$ cms/range.php?f=$1 [QSA,L]
+
+# Old URLs -> the matching page of the new site (keeps existing links and rankings working)
+RewriteRule ^blogs/arabic-english-logo-design-gcc-brands/?$ https://brandweave.digital/blogs/multilingual-logo-design [L,R=301]
+RewriteRule ^blog/arabic-english-logo-design-gcc-brands\.html$ https://brandweave.digital/blogs/multilingual-logo-design [L,R=301]
+RewriteRule ^blogs/arabic-seo-keywords-gcc/?$ https://brandweave.digital/blogs/multilingual-seo-keywords [L,R=301]
+RewriteRule ^blog/arabic-seo-keywords-gcc\.html$ https://brandweave.digital/blogs/multilingual-seo-keywords [L,R=301]
+RewriteRule ^blogs/bilingual-arabic-english-website-gcc/?$ https://brandweave.digital/blogs/bilingual-website-guide [L,R=301]
+RewriteRule ^blog/bilingual-arabic-english-website-gcc\.html$ https://brandweave.digital/blogs/bilingual-website-guide [L,R=301]
+RewriteRule ^blogs/choose-web-design-company-bahrain-uae-kuwait-oman/?$ https://brandweave.digital/blogs/choose-a-web-design-company [L,R=301]
+RewriteRule ^blog/choose-web-design-company-bahrain-uae-kuwait-oman\.html$ https://brandweave.digital/blogs/choose-a-web-design-company [L,R=301]
+RewriteRule ^blogs/ecommerce-website-gcc-payments-delivery-trust/?$ https://brandweave.digital/blogs/ecommerce-website-payments-delivery-trust [L,R=301]
+RewriteRule ^blog/ecommerce-website-gcc-payments-delivery-trust\.html$ https://brandweave.digital/blogs/ecommerce-website-payments-delivery-trust [L,R=301]
+RewriteRule ^blogs/geo-ai-search-gcc-chatgpt-gemini/?$ https://brandweave.digital/blogs/geo-ai-search-chatgpt-gemini [L,R=301]
+RewriteRule ^blog/geo-ai-search-gcc-chatgpt-gemini\.html$ https://brandweave.digital/blogs/geo-ai-search-chatgpt-gemini [L,R=301]
+RewriteRule ^blogs/google-reviews-gcc-businesses/?$ https://brandweave.digital/blogs/get-more-google-reviews [L,R=301]
+RewriteRule ^blog/google-reviews-gcc-businesses\.html$ https://brandweave.digital/blogs/get-more-google-reviews [L,R=301]
+RewriteRule ^blogs/instagram-vs-linkedin-gcc-b2b/?$ https://brandweave.digital/blogs/instagram-vs-linkedin-b2b [L,R=301]
+RewriteRule ^blog/instagram-vs-linkedin-gcc-b2b\.html$ https://brandweave.digital/blogs/instagram-vs-linkedin-b2b [L,R=301]
+RewriteRule ^blogs/local-seo-gulf-google-business-profile/?$ https://brandweave.digital/blogs/local-seo-google-business-profile [L,R=301]
+RewriteRule ^blog/local-seo-gulf-google-business-profile\.html$ https://brandweave.digital/blogs/local-seo-google-business-profile [L,R=301]
+RewriteRule ^blogs/mobile-first-website-gcc/?$ https://brandweave.digital/blogs/mobile-first-website [L,R=301]
+RewriteRule ^blog/mobile-first-website-gcc\.html$ https://brandweave.digital/blogs/mobile-first-website [L,R=301]
+RewriteRule ^blogs/seo-guide-gcc-businesses-bahrain-uae-kuwait-oman/?$ https://brandweave.digital/blogs/seo-guide-for-small-businesses [L,R=301]
+RewriteRule ^blog/seo-guide-gcc-businesses-bahrain-uae-kuwait-oman\.html$ https://brandweave.digital/blogs/seo-guide-for-small-businesses [L,R=301]
+RewriteRule ^blogs/social-media-content-calendar-ramadan-national-days-gcc/?$ https://brandweave.digital/blogs/social-media-content-calendar-key-dates [L,R=301]
+RewriteRule ^blog/social-media-content-calendar-ramadan-national-days-gcc\.html$ https://brandweave.digital/blogs/social-media-content-calendar-key-dates [L,R=301]
+RewriteRule ^blogs/start-a-business-gcc-digital-launch-checklist/?$ https://brandweave.digital/blogs/start-a-business-digital-launch-checklist [L,R=301]
+RewriteRule ^blog/start-a-business-gcc-digital-launch-checklist\.html$ https://brandweave.digital/blogs/start-a-business-digital-launch-checklist [L,R=301]
+RewriteRule ^blogs/website-cost-bahrain-business-budget/?$ https://brandweave.digital/blogs/website-cost-business-budget [L,R=301]
+RewriteRule ^blog/website-cost-bahrain-business-budget\.html$ https://brandweave.digital/blogs/website-cost-business-budget [L,R=301]
+RewriteRule ^blogs/website-security-ssl-gcc/?$ https://brandweave.digital/blogs/website-security-basics [L,R=301]
+RewriteRule ^blog/website-security-ssl-gcc\.html$ https://brandweave.digital/blogs/website-security-basics [L,R=301]
+RewriteRule ^blogs/website-speed-core-web-vitals-gcc/?$ https://brandweave.digital/blogs/website-speed-core-web-vitals [L,R=301]
+RewriteRule ^blog/website-speed-core-web-vitals-gcc\.html$ https://brandweave.digital/blogs/website-speed-core-web-vitals [L,R=301]
+RewriteRule ^blogs/whatsapp-business-website-gcc/?$ https://brandweave.digital/blogs/whatsapp-business-website [L,R=301]
+RewriteRule ^blog/whatsapp-business-website-gcc\.html$ https://brandweave.digital/blogs/whatsapp-business-website [L,R=301]
+RewriteRule ^blog/?$ https://brandweave.digital/blogs [L,R=301]
+RewriteRule ^blog/([A-Za-z0-9-]+)\.html$ https://brandweave.digital/blogs/$1 [L,R=301]
+RewriteRule ^forms/data(/.*)?$ - [F,L]
+RewriteRule ^blog/.+$ https://brandweave.digital/blogs [L,R=301]
+RewriteRule ^services\.html$ https://brandweave.digital/services [L,R=301]
+RewriteRule ^services/development\.html$ https://brandweave.digital/services/web-design [L,R=301]
+RewriteRule ^services/branding\.html$ https://brandweave.digital/services/visual-identity [L,R=301]
+RewriteRule ^services/seo-geo\.html$ https://brandweave.digital/services/search-visibility [L,R=301]
+RewriteRule ^services/social-media\.html$ https://brandweave.digital/services/content-creatives [L,R=301]
+RewriteRule ^services/[A-Za-z0-9-]+\.html$ https://brandweave.digital/services [L,R=301]
+RewriteRule ^contact\.html$ https://brandweave.digital/contact [L,R=301]
+RewriteRule ^(privacy-policy|service-terms)/?$ https://brandweave.digital/legal [L,R=301]
+RewriteRule ^(privacy_policy|service_terms)\.html$ https://brandweave.digital/legal [L,R=301]
+RewriteRule ^work/(things|lunar|asterisk|kroma|zypher|grotesks)\.html$ https://brandweave.digital/work [L,R=301]
+RewriteRule ^work/[A-Za-z0-9-]+/?$ https://brandweave.digital/work [L,R=301]
+RewriteRule ^work/[A-Za-z0-9-]+\.html$ https://brandweave.digital/work [L,R=301]
+RewriteRule ^portfolio(/.*)?$ https://brandweave.digital/work [L,R=301]
+RewriteRule ^resources(/.*)?$ https://brandweave.digital/ [L,R=301]
+
+# Framer pages are served without a trailing slash (links inside the pages are relative to that)
+RewriteRule ^(work|services|blogs|contact|legal|studio)(/[A-Za-z0-9-]+)?/$ https://brandweave.digital/$1$2 [L,R=301]
+RewriteRule ^blogs/?$ cms-api/blogs.php [L]
+RewriteRule ^blogs/([a-z0-9-]+)$ cms-api/blog.php?slug=$1 [L,QSA]
+RewriteRule ^sitemap\.xml$ cms-api/sitemap.php [L]
+RewriteRule ^(work|services|blogs|contact|legal|studio)(/[A-Za-z0-9-]+)?$ $1$2/index.html [L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+ErrorDocument 410 /404.html
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .txt .xml .csv
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_authz_core.c>
+<FilesMatch "^\.(?!well-known)">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|py|md|log|bak|old|orig|swp|env|ini|sh|zip|tar|gz|7z|rar|yml|yaml|lock)$">
+  Require all denied
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+<IfModule mod_mime.c>
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/javascript .js .mjs
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# No Content-Security-Policy on purpose: the Framer runtime needs inline scripts and loads fonts, images and CMS data from framerusercontent.com
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+Header unset X-Powered-By
+</IfModule>
