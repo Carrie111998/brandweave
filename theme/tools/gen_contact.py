@@ -35,6 +35,7 @@ FORMS=f'''<div class="cf" id="forms">
    {field('Country','<select name="country" required data-countries><option value="">Select country</option></select>',True)}
    {field('Service','<select name="service" required data-service><option value="">Select a service</option>'+svc_opts+'</select>',True)}
    {field('Package','<select name="package" required data-package disabled><option value="">Choose a service first</option></select>',True)}
+   <div class="cf-extra cf-full" data-extra></div>
    <div class="cf-f cf-full"><span class="cf-l">Supporting documents</span>
     <label class="cf-drop">{CLIP}<span class="cf-drop-t"><b>Attach files</b> or drop them here<br><small>PDF, Word, Excel, PowerPoint, images or ZIP · up to 5 files, 10 MB total</small></span>
      <input type="file" name="files[]" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.webp,.zip"></label>

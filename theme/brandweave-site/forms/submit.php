@@ -70,11 +70,12 @@ $dir = "$dataDir/" . date('Y-m') . "/$id";
 @mkdir($dir, 0750, true);
 $saved = [];
 foreach ($files as $f) { $dest = "$dir/" . $f['name']; if (@move_uploaded_file($f['tmp'], $dest)) $saved[] = ['path' => $dest, 'name' => $f['name'], 'size' => $f['size']]; }
-@file_put_contents("$dir/submission.json", json_encode(['id' => $id, 'form' => $form, 'at' => date('c'), 'ip' => $ip, 'fields' => $rows, 'message' => $msg, 'files' => array_column($saved, 'name')], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+@file_put_contents("$dir/submission.json", json_encode(['id' => $id, 'form' => $form, 'at' => date('c'), 'ip' => $ip, 'fields' => $rows, 'message' => $msg, 'extra' => v('extra', 3000), 'files' => array_column($saved, 'name')], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
 // email
 $text = '';
 foreach ($rows as $r) $text .= $r[0] . ': ' . $r[1] . "\n";
+$extra = v('extra', 3000); if ($extra !== '') $text .= "\n" . $extra . "\n";
 $text .= "\n" . ($form === 'quote' ? 'Project details' : 'Question') . ":\n" . $msg . "\n";
 if ($saved) $text .= "\nAttachments: " . implode(', ', array_column($saved, 'name')) . "\n";
 $text .= "\nReference: $id\nSent from the contact page on brandweave.digital\n";
