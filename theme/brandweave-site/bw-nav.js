@@ -33,6 +33,11 @@
       if(box.nextSibling)host.insertBefore(sub,box.nextSibling);else host.appendChild(sub);}}
   }
 
+
+  // /services detail CTAs "View all packages" -> that service's page
+  var SEC={"Website - Detail":0,"Branding - Detail":1,"SEO & GEO - Detail":2,"Social Media - Detail":3};
+  document.addEventListener('click',function(ev){if(!FR)return;var a=ev.target.closest&&ev.target.closest('a');if(!a||!/View all packages/i.test(a.textContent))return;
+    var sec=a.closest('section[data-framer-name]');if(!sec||!(sec.getAttribute('data-framer-name') in SEC))return;ev.preventDefault();ev.stopPropagation();location.href=S[SEC[sec.getAttribute('data-framer-name')]][2]},true);
   // Home services "Explore" -> the open service's own page
   document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a');if(!a||!isSvc(a)||!/^\s*Explore/i.test(a.textContent))return;
     var sec=a.closest('section')||document;var best=null;var tags=sec.querySelectorAll('p,span');

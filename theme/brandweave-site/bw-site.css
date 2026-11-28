@@ -18,7 +18,7 @@
 .bw-badge{display:inline-flex;align-items:center;gap:6px;background:var(--bw-or);color:#fff;border-radius:100px;padding:6px 12px 6px 10px;font-size:13px;font-weight:600;letter-spacing:-.01em}
 .bw-name{margin:14px 0 6px;font-size:24px;font-weight:600;letter-spacing:-.03em}
 .bw-blurb{margin:0;font-size:15px;line-height:1.5;color:var(--bw-mut);min-height:45px}
-.bw-price{display:flex;align-items:flex-end;gap:6px;margin-top:26px}
+.bw-price{display:flex;align-items:flex-end;gap:6px;margin-top:26px;margin-bottom:4px}
 .bw-amt{font-size:56px;font-weight:600;letter-spacing:-.06em;line-height:.9}
 .bw-per{font-size:15px;color:var(--bw-mut);padding-bottom:6px}
 .bw-was{margin:10px 0 0;font:400 12px/1.4 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.01em;color:var(--bw-mut)}

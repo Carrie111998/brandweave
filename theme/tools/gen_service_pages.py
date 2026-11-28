@@ -23,7 +23,6 @@ def card(p,svc):
   <h3 class="bw-name">{e(p['name'])}</h3>
   <p class="bw-blurb">{e(p['blurb'])}</p>
   <div class="bw-price"><span class="bw-amt">{e(p['price'])}</span><span class="bw-per">{e(svc['period'])}</span></div>
-  <p class="bw-was"><s>{e(p['was'])}</s> · Save {e(p['save'])} · First 5 customers</p>
   <a class="bw-btn" href="/contact"><span>{e(p['cta'])}</span><i>{ARROW}</i></a>
   <p class="bw-fine">{'Month-to-month · Cancel anytime' if svc['period']=='/month' else 'Fixed price · No hidden costs'}</p>
  </div>
@@ -36,7 +35,6 @@ def pricing(svc):
   <p class="bw-eyebrow">[ Packages &amp; pricing ]</p>
   <h2 id="bw-ph">Choose your package<span class="bw-dot">.</span></h2>
   <p class="bw-sub">Three clear packages for {e(svc['name'].lower())}. Pick one, or talk to us and we’ll shape it around you.</p>
-  <div class="bw-offer"><span class="bw-pill">Launch offer</span><span>Special pricing for our first 5 customers on every package</span></div>
  </div>
  <div class="bw-grid">{''.join(card(p,svc) for p in svc['packages'])}</div>
  <p class="bw-note">{e(svc['note'])}</p>
