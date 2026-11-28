@@ -11,9 +11,9 @@ open(OUT+'/404.html','w',encoding='utf8').write(raw)
 OG='https://brandweave.digital/og-image.png'
 LD=json.dumps({"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://brandweave.digital/#organization","name":"Brandweave","url":"https://brandweave.digital/","logo":"https://brandweave.digital/favicon-192.png","email":"hello@brandweave.agency",
-  "description":"Brandweave is a digital agency in Bahrain offering website development, branding, SEO and GEO, social media and startup packages for businesses across the GCC.",
+  "description":"Brandweave is a digital agency offering web design & development, visual identity, search visibility, content creatives and startup packages for businesses worldwide.",
   "address":{"@type":"PostalAddress","addressCountry":"BH"},
-  "areaServed":[{"@type":"Country","name":"Bahrain"},{"@type":"Country","name":"United Arab Emirates"},{"@type":"Country","name":"Kuwait"},{"@type":"Country","name":"Oman"}]},
+  "areaServed":"Worldwide"},
  {"@type":"WebSite","@id":"https://brandweave.digital/#website","url":"https://brandweave.digital/","name":"Brandweave","publisher":{"@id":"https://brandweave.digital/#organization"},"inLanguage":"en"}]},separators=(',',':'))
 ICONS=('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">')
 NOINDEX=('studio/','work/','blogs/')  # template items below these roots
@@ -53,13 +53,13 @@ urls=['/','/work','/services','/blogs','/contact','/legal']+['/work/'+x for x in
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://brandweave.digital{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 open(OUT+'/llms.txt','w').write("""# Brandweave
 
-> Brandweave is a digital agency in Bahrain — serving the GCC and clients worldwide. Websites, branding, SEO & GEO (search and AI visibility), social media content and an all-in-one Startup Kit for small businesses and first-time founders. Prices are in USD.
+> Brandweave is a digital agency based in Bahrain, working with clients worldwide. Web design & development, visual identity, search visibility (SEO and AI search), content creatives and an all-in-one Startup Kit for small businesses and first-time founders. Prices are in USD.
 
 ## Services
-- Website: fast, modern websites with a free domain, business email and hosting for the first year. Starting from $349.
-- Branding: logos that work in English and Arabic, brand guidelines and a ready-to-use brand kit. Starting from $199.
-- SEO & GEO: be found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity. Starting from $179 per month.
-- Social Media: static posts and carousels with captions and a content calendar. Starting from $149 per month.
+- Web Design & Dev: fast, modern websites with a free domain, business email and hosting for the first year. Starting from $349.
+- Visual Identity: logos, brand guidelines and a ready-to-use brand kit. Starting from $199.
+- Search Visibility: be found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity. Starting from $179 per month.
+- Content Creatives: static posts and carousels with captions and a content calendar. Starting from $149 per month.
 - Startup Kit: brand, website, business email and launch content in one package for young founders. Starting from $449.
 
 ## Pages
@@ -92,3 +92,4 @@ for p in glob.glob(OUT+'/**/index.html',recursive=True):
     s2=_fix_current(s,route)
     if s2!=s: open(p,'w',encoding='utf8').write(s2)
 print('current-link flags fixed')
+

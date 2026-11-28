@@ -1,12 +1,12 @@
 # Brandweave
 
-> Brandweave is a digital agency in Bahrain — serving the GCC and clients worldwide. Websites, branding, SEO & GEO (search and AI visibility), social media content and an all-in-one Startup Kit for small businesses and first-time founders. Prices are in USD.
+> Brandweave is a digital agency based in Bahrain, working with clients worldwide. Web design & development, visual identity, search visibility (SEO and AI search), content creatives and an all-in-one Startup Kit for small businesses and first-time founders. Prices are in USD.
 
 ## Services
-- Website: fast, modern websites with a free domain, business email and hosting for the first year. Starting from $349.
-- Branding: logos that work in English and Arabic, brand guidelines and a ready-to-use brand kit. Starting from $199.
-- SEO & GEO: be found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity. Starting from $179 per month.
-- Social Media: static posts and carousels with captions and a content calendar. Starting from $149 per month.
+- Web Design & Dev: fast, modern websites with a free domain, business email and hosting for the first year. Starting from $349.
+- Visual Identity: logos, brand guidelines and a ready-to-use brand kit. Starting from $199.
+- Search Visibility: be found on Google and recommended by AI assistants such as ChatGPT, Gemini and Perplexity. Starting from $179 per month.
+- Content Creatives: static posts and carousels with captions and a content calendar. Starting from $149 per month.
 - Startup Kit: brand, website, business email and launch content in one package for young founders. Starting from $449.
 
 ## Pages

@@ -39,6 +39,8 @@ def f2(p,s):
     s=s.replace('children:`'+LABEL+'`','children:``').replace('children:`Brands that refuse to blend in`','children:`Weaving Ideas Into Digital Excellence`')
     if p.endswith('.mjs'):
         for a,b in (("Strategy","Websites"),("Identity","Branding")): s=s.replace(f"children:`{a}`",f"children:`{b}`")
+        s=s.replace('s(d.div,{...y,...T,className:E(F,`framer-qxwusj`,g,C),','s(d.div,{...y,...T,onClickCapture:e=>{x===`mN17bHalv`&&e.target&&e.target.closest&&e.target.closest(`a`)&&j(`q6PQz0J39`)},className:E(F,`framer-qxwusj`,g,C),')
+        s=s.replace('g61oFsRY_:`Strategy`','g61oFsRY_:`Websites`').replace('Iw0FH5wsj:`Identity`','Iw0FH5wsj:`Branding`')
         return s
     for a,b in (("Strategy","Websites"),("Identity","Branding")): s=s.replace(f">{a}<",f">{b}<")
     s=s.replace('>'+LABEL+'<','><')

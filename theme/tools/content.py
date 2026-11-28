@@ -91,7 +91,7 @@ for p in glob.glob(root+'/**/*',recursive=True):
 print(len(M),'rules;',len(cnt),'matched')
 print([k for k in [m[0][:40] for m in M] if k not in cnt])
 # ---- word-split headings in the server-rendered HTML (each word is its own span)
-SEQ=[(['Brand','Websites'],['Website']),(['Visual','Branding'],['Branding']),(['Web','Design','&amp;','Dev'],['SEO','&amp;','GEO']),(['Motion','Systems'],['Social','Media'])]
+SEQ=[(['Web','Design','&amp;','Dev'],['Search','Visibility']),(['Brand','Websites'],['Web','Design','&amp;','Dev']),(['Visual','Branding'],['Visual','Identity']),(['Motion','Systems'],['Content','Creatives'])]
 def reseq(s,olds,news):
     sp=r'<span style="[^"]*">'
     pat=r'(?:'+sp+re.escape(olds[0])+r'</span>)'+''.join(r' (?:'+sp+re.escape(w)+r'</span>)' for w in olds[1:])
