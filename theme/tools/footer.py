@@ -21,12 +21,16 @@ print('footer updated',n)
 import re,os,shutil
 here=os.path.dirname(os.path.abspath(__file__))
 def cta_html(s):
-    out=[];i=0
-    for m in re.finditer(r'data-framer-name="CTA Block"',s):
-        a=m.start(); b=min(len(s),a+6000); seg=s[a:b]
+    # replace CTA text inside each CTA Block; segments end at the next block so nothing is duplicated
+    starts=[m.start() for m in re.finditer(r'data-framer-name="CTA Block"',s)]
+    if not starts: return s
+    out=[s[:starts[0]]]
+    for k,a in enumerate(starts):
+        b=starts[k+1] if k+1<len(starts) else len(s)
+        lim=min(b,a+6000); seg=s[a:lim]
         seg=seg.replace('[ Got a brief? ]','[ Got a project? ]').replace('>cut</span>','>make</span>',1).replace('>the</span>','>it</span>',1).replace('>noise.</span>','>happen.</span>',1)
-        out.append(s[i:a]); out.append(seg); i=b
-    out.append(s[i:]); return ''.join(out)
+        out.append(seg); out.append(s[lim:b])
+    return ''.join(out)
 c=0
 for p in glob.glob(root+'/**/*',recursive=True):
     if not p.endswith(('.html','.mjs')): continue
@@ -51,3 +55,9 @@ for p in glob.glob(root+'/**/*.html',recursive=True):
     s=s.replace('</head>','<template id="bw-sprites-tpl">'+m.group(1)+'</template></head>',1)
     open(p,'w',encoding='utf8').write(s); n+=1
 print('sprite backup added to',n)
+# Framer formats dates in the browser as "Sept"; server HTML says "Sep" -> hydration mismatch
+n=0
+for p in glob.glob(root+'/**/*.html',recursive=True)+glob.glob(root+'/cms-api/tpl_*',recursive=True):
+    s=open(p,encoding='utf8').read(); t=re.sub(r'(<time[^>]*>[^<]*?)\bSep (\d{4})',r'\1Sept \2',s)
+    if t!=s: open(p,'w',encoding='utf8').write(t); n+=1
+print('sept dates',n)

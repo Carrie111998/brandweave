@@ -106,7 +106,15 @@
     var sv=document.querySelector('[data-service]');if(sv){[].forEach.call(sv.options,function(o){var s=svc(o.value);if(s&&s.name)o.textContent=s.name});if(sv.value){var ev=new Event('change');sv.dispatchEvent(ev)}}}
   function apply(){if(!D)return;try{staticProcess();workCards();hero();buildImgMap();swapImgs();swapPrices();detail();servicePage();logos();testimonials();homeFaq();aboutPhoto();work();footer();contact()}catch(err){console.warn('cms',err)}}
   window.__bwcms=function(){return D};
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){staticProcess();workCards()});else{staticProcess();workCards()}
-  fetch('/cms-api/get.php',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){D=j;apply();setTimeout(apply,900);setTimeout(apply,2500);
+  // wait until Framer/React has hydrated the page before touching the DOM (avoids hydration mismatches)
+  function bwHydrated(cb){var m=document.getElementById('main');if(!m||!m.hasAttribute('data-framer-hydrate-v2')){cb();return}
+    var t0=Date.now(),hit=0,fib=function(el){for(var k in el){if(k.indexOf('__reactFiber')===0)return true}return false};
+    (function chk(){var all=m.querySelectorAll('[data-framer-name]'),ok=all.length>0;
+      for(var i=0;i<all.length&&ok;i++){if(!fib(all[i]))ok=false}
+      hit=ok?hit+1:0;
+      if(hit>=2||Date.now()-t0>8000)requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(cb,60)})});else setTimeout(chk,50)})()}
+  var HY=new Promise(function(res){var go=function(){bwHydrated(res)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()});
+  HY.then(function(){staticProcess();workCards()});
+  Promise.all([fetch('/cms-api/get.php',{cache:'no-store'}).then(function(r){return r.json()}),HY]).then(function(a){var j=a[0];D=j;apply();setTimeout(apply,900);setTimeout(apply,2500);
     var pend=0;new MutationObserver(function(){if(pend)return;pend=setTimeout(function(){pend=0;workCards();hero();swapImgs();swapPrices();detail();logos();testimonials();homeFaq();work();footer()},250)}).observe(document.body,{childList:true,subtree:true})}).catch(function(){});
 })();

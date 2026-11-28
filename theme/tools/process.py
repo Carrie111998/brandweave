@@ -16,7 +16,8 @@ def mjs(s):
         s=s[:st]+s[en:]
     s=s.replace('`Studio Method`','`Onboarding Process`').replace('`'+SUB[0]+'`','`'+SUB[1]+'`')
     for a,b,c,d,e,f in STEPS:
-        s=s.replace('`'+a+'`','`'+b+'`').replace('`'+c+'`','`'+d+'`').replace('`'+e+'`','`'+f+'`')
+        s=s.replace('`'+a+'`','`'+b+'`').replace('`'+c+'`','`'+d+'`')
+        s=re.sub(r'(?<!children:)`'+re.escape(e)+'`','`'+f+'`',s)  # step tags are props; leave plain text (e.g. Ways to work cards) alone
     return s
 def html(s):
     i=s.find('data-framer-name="Process"')

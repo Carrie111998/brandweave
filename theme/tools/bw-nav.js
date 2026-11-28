@@ -165,5 +165,13 @@
       if(p.classList.contains('on'))close();else{p.classList.add('on');document.body.classList.add('bwm-open')}});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  // wait until Framer/React has hydrated the page before touching the DOM (avoids hydration mismatches)
+  function bwHydrated(cb){var m=document.getElementById('main');if(!m||!m.hasAttribute('data-framer-hydrate-v2')){cb();return}
+    var t0=Date.now(),hit=0,fib=function(el){for(var k in el){if(k.indexOf('__reactFiber')===0)return true}return false};
+    (function chk(){var all=m.querySelectorAll('[data-framer-name]'),ok=all.length>0;
+      for(var i=0;i<all.length&&ok;i++){if(!fib(all[i]))ok=false}
+      hit=ok?hit+1:0;
+      if(hit>=2||Date.now()-t0>8000)requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(cb,60)})});else setTimeout(chk,50)})()}
+  var go=function(){bwHydrated(start)};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();

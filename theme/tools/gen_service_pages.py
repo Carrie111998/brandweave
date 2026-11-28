@@ -117,6 +117,17 @@ def build(svc,others):
         if c.get('class') and 'ssr-variant' in c.get('class'): continue  # spacers/footer gaps
         if c.get('data-framer-name','').startswith('Lenis'): c.decompose(); continue
         c.decompose()
+    # Framer's SSR markup mis-nests: phone CTA variant + Footer end up inside the tablet-only CTA variant.
+    # Without the Framer runtime that hides them on desktop/phone, so lift them back out.
+    def has(c,*k): return all(x in (c.get('class') or []) for x in k)
+    tab=next((c for c in inner.find_all(class_='ssr-variant',recursive=False) if has(c,'hidden-1bfkvow','hidden-1drdj80')),None)
+    foots=inner.find_all(attrs={'data-framer-name':'Footer'})
+    keepf=foots[0].extract() if foots else None
+    for f in foots[1:]: f.decompose()
+    if tab is not None:
+        ph=next((c for c in tab.find_all(class_='ssr-variant') if has(c,'hidden-1bfkvow','hidden-1qa3v35')),None)
+        if ph is not None: tab.insert_after(ph.extract())
+    if keepf is not None: inner.insert_after(keepf)
     num=keep_detail.find(attrs={'data-framer-name':'Number'})
     if num: num.decompose()
     # breadcrumb + pricing after detail
