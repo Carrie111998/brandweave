@@ -15,3 +15,9 @@ def fix(m):
 s2=re.sub(r'<a [^>]*href="/work"[^>]*>(?:(?!</a>).)*?>View projects<(?:(?!</a>).)*?</a>',fix,s,flags=re.S)
 if s2!=s: open(f,'w',encoding='utf8').write(s2); n+=1
 print('hero button updated in',n,'files; remaining "View projects":',s2.count('View projects'))
+# headline line break after "Into"
+for p in glob.glob(root+'/framerusercontent.com/**/*.mjs',recursive=True):
+    s=open(p,encoding='utf8').read()
+    if 'children:`Weaving Ideas Into Digital Excellence`' in s:
+        s=s.replace('children:`Weaving Ideas Into Digital Excellence`','children:[`Weaving Ideas Into`,/*#__PURE__*/ c(`br`,{}),`Digital Excellence`]'); open(p,'w',encoding='utf8').write(s)
+s=open(f,encoding='utf8').read(); s=s.replace('>Into</span> <span','>Into</span><br><span',1); open(f,'w',encoding='utf8').write(s)
